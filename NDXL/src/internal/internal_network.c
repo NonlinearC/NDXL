@@ -660,7 +660,7 @@ const int __ndxlNetworkSimulateRkck(NDXLNetwork* _Network, const double _Time, c
 			// Reset error sum
 			errsum = 0.0;
 
-			// DOPRI is a seven stage method
+			// Cash-Karp is a six stage method
 			if (__ndxlRkckStage0(_Network))
 			{
 				_Network->stage = 0;

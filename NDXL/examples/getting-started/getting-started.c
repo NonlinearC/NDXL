@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../../NDXL/include/ndxl.h"
+#define NDXL_STATIC
 
-int dynamics(NDXLVertex* vertex, double* dx, const double* x, double t, void* params)
+#include "../../include/ndxl.h"
+
+int dynamics(NDXLVertex* vertex, double* dx, double* x, double t, void* params)
 {
     double A = *(double*)params;
     dx[0] = A * x[0] * t;
@@ -13,7 +15,7 @@ int dynamics(NDXLVertex* vertex, double* dx, const double* x, double t, void* pa
 int cb(NDXLNetwork* net, double time, void* params)
 {
     FILE* csvfile = (FILE*)params;
-    NDXLVertex* vertex = ndxlGetNetworkFirstVertex(net);
+    NDXLVertex* vertex = ndxlNetworkVertex(net, 0);
     double x = ndxlVertexState(vertex)[0];
     fprintf(csvfile, "%f,%f\n", time, x);
     return 0;
@@ -21,8 +23,6 @@ int cb(NDXLNetwork* net, double time, void* params)
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-
 	// Create file handle, and write column headers if successful
     FILE* f_output = fopen("states.csv", "w");
     if (!f_output)
@@ -46,6 +46,8 @@ int main(int argc, char** argv)
         NULL,       // No noise channels (must be NULL if noise function is NULL)
         0,          // Number of noise channels (must be 0 if noise function is NULL)
         NULL,       // No discrete callback
+		0.0,		// No specific absolute tolerance (use network-wide when simulating)
+		0.0,		// No specific relative tolerance (use network-wide when simulating)
         &A          // User-defined `void* params`
     );
 	

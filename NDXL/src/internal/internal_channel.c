@@ -185,9 +185,9 @@ NDXLEdge* __ndxlChannelEdge(NDXLChannel* _Channel, const size_t _Idx)
 
 const double __ndxlChannelNormal(NDXLChannel* _Channel)
 {
-	_Channel->cache = !_Channel->cache;
-	if (_Channel->cache)
-		return _Channel->z;
+    _Channel->cache = !_Channel->cache;
+    if (_Channel->cache)
+        return _Channel->z;
 
 	double _U1 = __ndxlRandomDouble();
 	double _U2 = __ndxlRandomDouble();

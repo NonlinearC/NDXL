@@ -1,26 +1,19 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
-#include "../include/ndxl.h"
+#define NDXL_STATIC
 
-double randdbl(double low, double high)
-{
-	static struct timespec ts;
-	clock_gettime(CLOCK_REALTIME, &ts);
-	srand(ts.tv_nsec ^ ts.tv_sec);
-	return low + (high - low) * (double)rand() / (double)RAND_MAX;
-}
+#include "../../include/ndxl.h"
 
-int drift(NDXLVertex* particle, double* dx, const double* x, double t, void* p)
+int drift(NDXLVertex* particle, double* dx, double* x, double t, void* p)
 {
 	double Gamma = ((double*)p)[0];
 	dx[0] = -Gamma * x[0];
 	return 0;
 }
 
-int diffusion(NDXLVertex* particle, double* dg, const double* x, double t, void* p)
+int diffusion(NDXLVertex* particle, double* dg, double* x, double t, void* p)
 {
 	double sigma = ((double*)p)[1];
 	dg[0] = sigma;
@@ -34,8 +27,11 @@ int cb(NDXLNetwork* nwk, double t, void* p)
 	{
 		FILE* handle = (FILE*)p;
 		fprintf(handle, "%f", t);
-		for (NDXLVertex* body = ndxlGetNetworkFirstVertex(nwk); body; body = ndxlGetNetworkNextVertex(body))
-			fprintf(handle, ",%f", ndxlVertexState(body)[0]);
+		for (size_t i = 0; i < ndxlGetNetworkOrder(nwk); i++)
+		{
+			NDXLVertex* particle = ndxlNetworkVertex(nwk, i);
+			fprintf(handle, ",%f", ndxlVertexState(particle)[0]);
+		}
 		fprintf(handle, "\n");
 	}
 	return 0;
@@ -43,8 +39,6 @@ int cb(NDXLNetwork* nwk, double t, void* p)
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// Initialise custom params struct
 	FILE* fout = fopen("ou_1chan.csv", "w");
 	if (!fout)
@@ -71,6 +65,8 @@ int main(int argc, char** argv)
 			&channel,	// All particles use the same channel (this must be an array of NDXLChannel*, hence the use of the addressof operator)
 			1,			// Each particle is driven by only one Wiener process (channel)
 			NULL,
+			0.0,
+			0.0,
 			Gs
 		);
 		fprintf(fout, ",x%d", i);

@@ -120,11 +120,11 @@ class methodnames(type):
 
 	@property
 	def rkck(self):
-		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-6, 1e-3))
+		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-7, 1e-6))
 
 	@property
 	def cashkarp(self):
-		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-6, 1e-3))
+		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-7, 1e-6))
 
 	@property
 	def euler(self):

@@ -10,9 +10,9 @@ double __butcherRalstonC[4] = { 0.0, 0.4, 0.455737254218789431923, 1.0 };
 
 const int __ndxlRalstonStage0(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -66,9 +66,9 @@ const int __ndxlRalstonStage0(NDXLNetwork* _Network)
 
 const int __ndxlRalstonStage1(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -122,9 +122,9 @@ const int __ndxlRalstonStage1(NDXLNetwork* _Network)
 
 const int __ndxlRalstonStage2(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -178,9 +178,9 @@ const int __ndxlRalstonStage2(NDXLNetwork* _Network)
 
 const int __ndxlRalstonStage3(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)

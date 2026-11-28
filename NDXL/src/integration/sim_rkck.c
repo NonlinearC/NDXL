@@ -11,9 +11,9 @@ double __butcherCashKarpC[6] = { 0.0, 0.2, 0.3, 0.6, 1.0, 0.875 };
 
 const int __ndxlRkckStage0(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -67,9 +67,9 @@ const int __ndxlRkckStage0(NDXLNetwork* _Network)
 
 const int __ndxlRkckStage1(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -123,9 +123,9 @@ const int __ndxlRkckStage1(NDXLNetwork* _Network)
 
 const int __ndxlRkckStage2(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -179,9 +179,9 @@ const int __ndxlRkckStage2(NDXLNetwork* _Network)
 
 const int __ndxlRkckStage3(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -235,9 +235,9 @@ const int __ndxlRkckStage3(NDXLNetwork* _Network)
 
 const int __ndxlRkckStage4(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -291,10 +291,10 @@ const int __ndxlRkckStage4(NDXLNetwork* _Network)
 
 const int __ndxlRkckStage5(NDXLNetwork* _Network, double* _Errsum)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
-	static double atol, rtol, err;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
+	double atol, rtol, err;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)

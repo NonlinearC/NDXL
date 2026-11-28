@@ -4,9 +4,9 @@
 
 const int __ndxlEulerStage0(NDXLNetwork* _Network)
 {
-	static size_t i, j, k, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, k, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)

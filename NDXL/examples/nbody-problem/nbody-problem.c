@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
-#include "../../NDXL/include/ndxl.h"
+#define NDXL_STATIC
+
+#include "../../include/ndxl.h"
 
 typedef struct
 {
@@ -12,13 +13,13 @@ typedef struct
 
 double randdbl(double low, double high)
 {
-	static struct timespec ts;
-	clock_gettime(CLOCK_REALTIME, &ts);
-	srand(ts.tv_nsec ^ ts.tv_sec);
-	return low + (high - low) * (double)rand() / (double)RAND_MAX;
+	double time = uniTime();
+	size_t sec = (size_t)time;
+	srand(sec ^ (size_t)((time - sec) * 1e9));
+	return low + (high - low) * ((double)rand()) / ((double)RAND_MAX);
 }
 
-int dynamics(NDXLVertex* body, double* dr_i, const double* r_i, double t, void* p)
+int dynamics(NDXLVertex* body, double* dr_i, double* r_i, double t, void* p)
 {
     // Get parent network and unravel state vector components
     NDXLNetwork* parent = ndxlGetVertexNetwork(body);
@@ -29,8 +30,10 @@ int dynamics(NDXLVertex* body, double* dr_i, const double* r_i, double t, void* 
     
     // Iterate over all vertices in the parent network
     double coupling[2] = { 0.0, 0.0 };
-    for (NDXLVertex* vert = ndxlGetNetworkFirstVertex(parent); vert; vert = ndxlGetNetworkNextVertex(vert))
+    for (size_t i = 0; i < ndxlGetNetworkOrder(parent); i++)
     {
+		NDXLVertex* vert = ndxlNetworkVertex(parent, i);
+		
         // Ensure `vert` does not refer to the current vertex `body`
         if (body != vert)
         {
@@ -69,9 +72,12 @@ int cb(NDXLNetwork* nwk, double t, void* p)
         fprintf(handle, "%f", t);
         
         // Iterate over vertices and write output to the file
-        for (NDXLVertex* body = ndxlGetNetworkFirstVertex(nwk); body; body = ndxlGetNetworkNextVertex(body))
+        for (size_t i = 0; i < ndxlGetNetworkOrder(nwk); i++)
+		{
+			NDXLVertex* body = ndxlNetworkVertex(nwk, i);
             fprintf(handle, ",%f,%f,%f,%f", ndxlVertexState(body)[0], ndxlVertexState(body)[1], ndxlVertexState(body)[2], ndxlVertexState(body)[3]);
-        
+        }
+
         // Append newline
         fprintf(handle, "\n");
     }
@@ -81,8 +87,6 @@ int cb(NDXLNetwork* nwk, double t, void* p)
 
 int main(int argc, char** argv)
 {
-    ndxlInit();
-    
     // Initialise custom params struct
     nbody_params params;
     params.G = 1.0;
@@ -104,7 +108,7 @@ int main(int argc, char** argv)
         double dist = randdbl(8.0, 10.0);
         double ang = 0.2 * i * PI;
         double r0[4] = { dist * cos(ang), dist * sin(ang), 0.5 * dist * cos(ang + 0.5 * PI), 0.5 * dist * sin(ang + 0.5 * PI) };
-        ndxlCreateVertex(nwk, r0, 4, dynamics, NULL, NULL, 0, NULL, &mass);
+        ndxlCreateVertex(nwk, r0, 4, dynamics, NULL, NULL, 0, NULL, 0.0, 0.0, &mass);
         
         // Write headers to output file
         fprintf(params.f_output, ",x%d,y%d,vx%d,vy%d", i, i, i, i);
@@ -116,8 +120,8 @@ int main(int argc, char** argv)
 	// Define our time stops
     double tstops[2] = { 1.5, 3.0 };
     
-    // We will use the Cash-Karp method this time for variety :)
-    ndxlNetworkSimulateRkck(nwk, 4.5, 1e-6, 1e-3, tstops, 2, cb);
+    // We will use the Cash-Karp method this time for variety (notice the tighter tolerances)
+    ndxlNetworkSimulateRkck(nwk, 4.5, 1e-7, 1e-6, tstops, 2, cb);
     
     // Close the file handle before exiting
     fclose((*(nbody_params*)ndxlGetNetworkParams(nwk)).f_output);

@@ -1,18 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
-#include "../../NDXL/include/ndxl.h"
+#define NDXL_STATIC
+
+#include "../../include/ndxl.h"
 
 double randdbl(double low, double high)
 {
-	static struct timespec ts;
-	clock_gettime(CLOCK_REALTIME, &ts);
-	srand(ts.tv_nsec ^ ts.tv_sec);
-	return low + (high - low) * (double)rand() / (double)RAND_MAX;
+	double time = uniTime();
+	size_t sec = (size_t)time;
+	srand(sec ^ (size_t)((time - sec) * 1e9));
+	return low + (high - low) * ((double)rand()) / ((double)RAND_MAX);
 }
 
-int dynamics(NDXLVertex* vertex, double* dx, const double* x, double t, void* params)
+int dynamics(NDXLVertex* vertex, double* dx, double* x, double t, void* params)
 {
     double A = *(double*)params;
     dx[0] = A * x[0] * t;
@@ -24,11 +25,11 @@ int cb(NDXLNetwork* net, double time, void* params)
     FILE* csvfile = (FILE*)params;
     fprintf(csvfile, "%f", time);
     
-    // Iterate over vertices using network vertex iterators
-    for (NDXLVertex* vertex = ndxlGetNetworkFirstVertex(net); vertex; vertex = ndxlGetNetworkNextVertex(vertex))
+    // Iterate over vertices
+    for (size_t i = 0; i < ndxlGetNetworkOrder(net); i++)
     {
         // Get state of current vertex and write it out to the file, separated by a comma
-        double x = ndxlVertexState(vertex)[0];
+        double x = ndxlVertexState(ndxlNetworkVertex(net, i))[0];
         fprintf(csvfile, ",%f", x);
     }
     
@@ -39,8 +40,6 @@ int cb(NDXLNetwork* net, double time, void* params)
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-
 	// Modify the CSV file to capture outputs for three vertices
     FILE* f_output = fopen("states3.csv", "w");
     if (!f_output)
@@ -57,7 +56,7 @@ int main(int argc, char** argv)
     {
         // State is copied so x0 does not need to stay in memory, unlike `A`
         double x0 = randdbl(0.5, 1.5);
-        vertices[i] = ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, &A[i]);
+        vertices[i] = ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, 0.0, 0.0, &A[i]);
     }
 	
 	int result = ndxlNetworkSimulateDopri(nwk, 2.5, 1e-6, 1e-3, NULL, 0, cb);

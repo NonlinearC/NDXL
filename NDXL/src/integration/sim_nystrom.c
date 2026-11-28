@@ -10,9 +10,9 @@ double __butcherNystromC[6] = { 0.0, 0.333333333333333333333, 0.4, 1.0, 0.666666
 
 const int __ndxlNystromStage0(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -66,9 +66,9 @@ const int __ndxlNystromStage0(NDXLNetwork* _Network)
 
 const int __ndxlNystromStage1(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -122,9 +122,9 @@ const int __ndxlNystromStage1(NDXLNetwork* _Network)
 
 const int __ndxlNystromStage2(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -178,9 +178,9 @@ const int __ndxlNystromStage2(NDXLNetwork* _Network)
 
 const int __ndxlNystromStage3(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -234,9 +234,9 @@ const int __ndxlNystromStage3(NDXLNetwork* _Network)
 
 const int __ndxlNystromStage4(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -290,9 +290,9 @@ const int __ndxlNystromStage4(NDXLNetwork* _Network)
 
 const int __ndxlNystromStage5(NDXLNetwork* _Network)
 {
-	static size_t i, j, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)

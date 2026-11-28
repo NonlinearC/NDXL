@@ -4,9 +4,9 @@
 
 const int __ndxlHeunStage0(NDXLNetwork* _Network)
 {
-	static size_t i, j, k, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, k, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 
 	// Iterate over vertices
 	for (i = 0; i < _Network->nv; i++)
@@ -84,9 +84,9 @@ const int __ndxlHeunStage0(NDXLNetwork* _Network)
 
 const int __ndxlHeunStage1(NDXLNetwork* _Network, double* _Errsum)
 {
-	static size_t i, j, k, nidx;
-	static NDXLVertex* vert;
-	static NDXLEdge* edge;
+	size_t i, j, k, nidx;
+	NDXLVertex* vert;
+	NDXLEdge* edge;
 	double atol, rtol, err;
 
 	// Iterate over vertices
@@ -125,7 +125,6 @@ const int __ndxlHeunStage1(NDXLNetwork* _Network, double* _Errsum)
 			rtol = (vert->rtol ? vert->rtol : _Network->rtol);
 			err = (atol + rtol * fmax(fabs(_Network->stage_state[0][nidx]), fabs(_Network->state[nidx]))) / (_Network->stage_state[0][nidx] - _Network->stage_state[1][nidx]);
 			*_Errsum += (err * err);
-            printf("\n");
 		}
 	}
 

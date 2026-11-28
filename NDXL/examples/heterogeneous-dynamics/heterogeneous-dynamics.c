@@ -1,16 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../../NDXL/include/ndxl.h"
+#define NDXL_STATIC
 
-int dyn1(NDXLVertex* v1, double* dx1, const double* x1, double t, void* p)
+#include "../../include/ndxl.h"
+
+int dyn1(NDXLVertex* v1, double* dx1, double* x1, double t, void* p)
 {
     double A = *(double*)p;
     dx1[0] = A * x1[0] * t;
     return 0;
 }
  
-int dyn2(NDXLVertex* v2, double* dx2, const double* x2, double t, void* p)
+int dyn2(NDXLVertex* v2, double* dx2, double* x2, double t, void* p)
 {
     double B = ((double*)p)[0];
     double D = ((double*)p)[1];
@@ -19,7 +21,7 @@ int dyn2(NDXLVertex* v2, double* dx2, const double* x2, double t, void* p)
     return 0;
 }
  
-int dyn3(NDXLVertex* v3, double* dx3, const double* x3, double t, void* p)
+int dyn3(NDXLVertex* v3, double* dx3, double* x3, double t, void* p)
 {
     // Piecewise function
     if (t >= 1.0)
@@ -33,17 +35,18 @@ int cb(NDXLNetwork* net, double time, void* params)
 {
     FILE* csvfile = (FILE*)params;
     fprintf(csvfile, "%f", time);
-    for (NDXLVertex* vertex = ndxlGetNetworkFirstVertex(net); vertex; vertex = ndxlGetNetworkNextVertex(vertex))
-		for (size_t i = 0; i < ndxlGetVertexOrder(vertex); i++)
-			fprintf(csvfile, ",%f", ndxlVertexState(vertex)[i]);
+    for (size_t i = 0; i < ndxlGetNetworkOrder(net); i++)
+	{
+		NDXLVertex* vertex = ndxlNetworkVertex(net, i);
+		for (size_t j = 0; j < ndxlGetVertexDimension(vertex); j++)
+			fprintf(csvfile, ",%f", ndxlVertexState(vertex)[j]);
+	}
     fprintf(csvfile, "\n");
     return 0;
 }
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-
 	FILE* f_output = fopen("hetero.csv", "w");
     if (!f_output)
         return 1;
@@ -64,9 +67,9 @@ int main(int argc, char** argv)
     // However, NDXL enforces a minimum size of 1, so even passing 0 for the length would give the desired result
     
     // Sine ABD is already a double*, we can use pointer arithmetic to get the position in ABD where the `void* params` of vertices 1 and 2 are
-    ndxlCreateVertex(nwk, &x1_0, 1, dyn1, NULL, NULL, 0, NULL, ABD);
-    ndxlCreateVertex(nwk, x2_0, 2, dyn2, NULL, NULL, 0, NULL, ABD + 1);
-    ndxlCreateVertex(nwk, NULL, 1, dyn3, NULL, NULL, 0, NULL, NULL);
+    ndxlCreateVertex(nwk, &x1_0, 1, dyn1, NULL, NULL, 0, NULL, 0.0, 0.0, ABD);
+    ndxlCreateVertex(nwk, x2_0, 2, dyn2, NULL, NULL, 0, NULL, 0.0, 0.0, ABD + 1);
+    ndxlCreateVertex(nwk, NULL, 1, dyn3, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
 
 	double tstop = 1.0;
     ndxlNetworkSimulateRkck(nwk, 5.0, 1e-6, 1e-3, &tstop, 1, cb);
