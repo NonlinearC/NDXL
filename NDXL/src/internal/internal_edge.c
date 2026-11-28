@@ -280,6 +280,11 @@ NDXLEdgeDynamics __ndxlGetEdgeDynamics(NDXLEdge* _Edge)
 	return _Edge->dynamics;
 }
 
+const size_t __ndxlGetEdgeIndex(NDXLEdge* _Edge)
+{
+    return _Edge->idx;
+}
+
 const double* __ndxlGetEdgeInitialState(NDXLEdge* _Edge)
 {
 	return _Edge->state0;
@@ -309,6 +314,11 @@ const size_t __ndxlGetEdgeNoiseDimension(NDXLEdge* _Edge)
 void* __ndxlGetEdgeParams(NDXLEdge* _Edge)
 {
 	return _Edge->params;
+}
+
+const size_t __ndxlGetEdgePosition(NDXLEdge* _Edge)
+{
+    return _Edge->eidx;
 }
 
 const double* __ndxlGetEdgeRelativeState(NDXLEdge* _Edge, NDXLVertex* _Vertex)

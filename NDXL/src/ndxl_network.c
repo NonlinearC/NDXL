@@ -35,6 +35,14 @@ _NDXLEXP_ const int ndxlDestroyNetwork(NDXLNetwork* _Network)
 
 // ^^^^^ Constructor and destructor | getters vvvvv
 
+_NDXLEXP_ const size_t ndxlGetNetworkIndex(NDXLNetwork* _Network)
+{
+    if (_Network)
+        return __ndxlGetNetworkIndex(_Network);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetNetworkIndex: null network.");
+    return 0;
+}
+
 _NDXLEXP_ const size_t ndxlGetNetworkNoiseDimension(NDXLNetwork* _Network)
 {
 	if (_Network)
@@ -57,6 +65,14 @@ _NDXLEXP_ void* ndxlGetNetworkParams(NDXLNetwork* _Network)
 		return __ndxlGetNetworkParams(_Network);
 	__ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetNetworkParams: null network");
 	return 0;
+}
+
+_NDXLEXP_ const size_t ndxlGetNetworkPosition(NDXLNetwork* _Network)
+{
+    if (_Network)
+        return __ndxlGetNetworkPosition(_Network);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetNetworkPosition: null network.");
+    return 0;
 }
 
 _NDXLEXP_ const size_t ndxlGetNetworkSize(NDXLNetwork* _Network)

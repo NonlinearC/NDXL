@@ -36,7 +36,7 @@
  * Flat output vector containing the time derivative of the calling vertex. ndxlGetVertexOrder(calling_vertex) total elements must be written to it, even if those elements are zero.
  *
  * @param[in] _Y
- * Flat input vector containing the current Runge-Kutta stage of the calling vertex. Is guaranteed to have ndxlGetVertexOrder(calling_vertex) elements.
+ * Flat input vector containing the current Runge-Kutta stage of the calling vertex. Is guaranteed to have ndxlGetVertexOrder(calling_vertex) elements. Can be modified in-place to supply an analytical solution, in which case the corresponding elements in `_dY` must be zero.
  *
  * @param[in] _Time
  * Local simulation time of the calling vertex, offset by a fraction of the step size corresponding to the next Runge-Kutta stage. Note that this is generally NOT equivalent to ndxlGetVertexTime(calling_vertex), which only updates on a successful step.
@@ -55,7 +55,7 @@
  *
  * @see ndxlGetVertexOrder
 */
-typedef int(*NDXLVertexDynamics)(NDXLVertex* _Vertex, double* _dY, const double* _Y, double _Time, void* _Params);
+typedef int(*NDXLVertexDynamics)(NDXLVertex* _Vertex, double* _dY, double* _Y, double _Time, void* _Params);
 
 /**
  * @brief Vertex noise function.
@@ -89,7 +89,7 @@ typedef int(*NDXLVertexDynamics)(NDXLVertex* _Vertex, double* _dY, const double*
  * @see ndxlGetVertexOrder
  * @see ndxlGetVertexChannelCount
 */
-typedef int(*NDXLVertexNoise)(NDXLVertex* _Vertex, double* _dG, const double* _Y, double _Time, void* _Params);
+typedef int(*NDXLVertexNoise)(NDXLVertex* _Vertex, double* _dG, double* _Y, double _Time, void* _Params);
 
 /**
  * @brief Vertex callback function.
@@ -370,6 +370,27 @@ _NDXLIMP_ NDXLVertexDynamics _CDECL ndxlGetVertexDynamics(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the unique id (absolute index) of a vertex.
+ *
+ * @param[in] _Vertex
+ * Target vertex to retrieve the index of.
+ *
+ * @return
+ * If _Vertex is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Vertex (the "how manieth" vertex created over its host network's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetVertexPosition, which returns the relative index of _Vertex (position in host network's vertices array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Vertex is NULL.
+ *
+ * @see ndxlGetVertexPosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetVertexIndex(
+    _In_ _Notnull_ NDXLVertex* _Vertex
+) _NOEXCEPT;
+
+/**
  * @brief Gets the initial state vector of a vertex.
  *
  * @param[in] _Vertex
@@ -511,6 +532,27 @@ _NDXLIMP_ NDXLVertexNoise _CDECL ndxlGetVertexNoise(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the number of noise channels affecting a vertex.
+ *
+ * @param[in] _Vertex
+ * Target vertex to retrieve the noise dimension of.
+ *
+ * @return
+ * If _Vertex is NULL, returns @ref NDXL_ERR, otherwise returns the number of noise channels affecting _Vertex (number of columns in diffusion matrix).
+ *
+ * @note
+ * If _Noise is NULL, this function returns zero (unless _Vertex is also NULL). If both _Channels was NULL and _Nchannels was 0 during construction, the vertex is assigned a single, independent noise channel.
+ *
+ * @par Errors raised
+ * - @ref  NDXL_ARG_ERR : _Vertex is NULL.
+ *
+ * @see ndxlCreateVertex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetVertexNoiseDimension(
+    _In_ _Notnull_ NDXLVertex* _Vertex
+) _NOEXCEPT;
+
+/**
  * @brief Gets the user-defined `void* _Params` of a vertex.
  *
  * @param[in] _Vertex
@@ -530,6 +572,27 @@ _NDXLIMP_ NDXLVertexNoise _CDECL ndxlGetVertexNoise(
 */
 _NDXLIMP_ void* _CDECL ndxlGetVertexParams(
 	_In_ _Notnull_ NDXLVertex* _Vertex
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the element position (relative index) of a vertex.
+ *
+ * @param[in] _Vertex
+ * Target vertex to retrieve the position of.
+ *
+ * @return
+ * If _Vertex is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Vertex (the position in its host network's vertices array).
+ *
+ * @note
+ * Not to be confused with ndxlGetVertexIndex, which returns the absolute index of _Vertex ("how manieth" vertex created over its host network's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Vertex is NULL.
+ *
+ * @see ndxlGetVertexIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetVertexPosition(
+    _In_ _Notnull_ NDXLVertex* _Vertex
 ) _NOEXCEPT;
 
 /**

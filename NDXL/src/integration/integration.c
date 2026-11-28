@@ -160,6 +160,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 	double _D2drift = 0.0, _D2diff = 0.0;
 
 	// Iterate over vertices to determine state L2 d0 and derivative L2 d1
+    printf("Determining d0 and d1\n");
 	for (i = 0; i < _Network->nv; i++)
 	{
 		vert = _Network->vertices[i];
@@ -232,11 +233,13 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 	}
 
 	// Compute d0, d1, and initial step guess h0
+    printf("Determining h0 = ");
 	_D0 = sqrt(_D0 / _Network->jacn);
 	_D1drift = sqrt(_D1drift / _Network->jacn);
 	_D1diff = sqrt(_D1diff / _Network->jacn);
 	h0 = fmin(((_D0 < 1e-5) || (_D1drift < 1e-5)) ? 1e-6 : 1e-2 * (_D0 / _D1drift), ((_D0 < 1e-5) || (_D1diff < 1e-5)) ? 1e-6 : __ndxlSquare(1e-2 * (_D0 / _D1diff)));
 	s0 = sqrt(h0);
+    printf("%f\n", h0);
 	_Network->stage = 1;
 	for (i = 0; i < _Network->nv; i++)
 	{
@@ -244,9 +247,8 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 		for (j = 0; j < vert->dimension; j++)
 		{
 			_Network->stage_state[1][vert->nidx + j] = _Network->state[vert->nidx + j] + h0 * _Network->rkf[0][vert->nidx + j];
-			_Network->rkf[2][vert->nidx + j] = 0.0;
 			for (k = 0; k < vert->nc; k++)
-				_Network->rkf[2][vert->nidx + j] += _Network->stage_state[1][vert->nidx + j] + s0 * vert->rkg[0][j * vert->nc + k];
+				_Network->stage_state[1][vert->nidx + j] += s0 * vert->rkg[0][j * vert->nc + k];
 		}
 	}
 	for (i = 0; i < _Network->ne; i++)
@@ -255,13 +257,13 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 		for (j = 0; j < edge->dimension; j++)
 		{
 			_Network->stage_state[1][edge->nidx + j] = _Network->state[edge->nidx + j] + h0 * _Network->rkf[0][edge->nidx + j];
-			_Network->rkf[2][edge->nidx + j] = 0.0;
 			for (k = 0; k < edge->nc; k++)
-				_Network->rkf[2][edge->nidx + j] += _Network->stage_state[1][edge->nidx + j] + s0 * edge->rkg[0][j * edge->nc + k];
+				_Network->stage_state[1][edge->nidx + j] += s0 * edge->rkg[0][j * edge->nc + k];
 		}
 	}
 
-	// Iterate over vertices to determine Euler state L2
+	// Iterate over vertices to determine Euler state d2
+    printf("Determining d2\n");
 	for (i = 0; i < _Network->nv; i++)
 	{
 		vert = _Network->vertices[i];
@@ -296,7 +298,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 		}
 	}
 
-	// Iterate over edges to determine Euler state L2
+	// Iterate over edges to determine Euler state d2
 	for (i = 0; i < _Network->ne; i++)
 	{
 		edge = _Network->edges[i];

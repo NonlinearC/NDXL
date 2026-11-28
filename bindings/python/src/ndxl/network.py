@@ -1,107 +1,91 @@
 from __future__ import annotations
+from . import core
 
-from .core import *
+__all__ = ["methods", "network", "create_network"]
 
 # Callbacks vvvvv
 
-NDXLNetworkCallback = ctypes.CFUNCTYPE(ctypes.c_int, NDXLNetwork_p, ctypes.c_double, ctypes.c_void_p)
+NDXLNetworkCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_void_p)
 NoneNCb = NDXLNetworkCallback(0)
 
 # ^^^^^ Callbacks | constructor and destructor vvvvv
 
-lib.ndxlCreateNetwork.restype = NDXLNetwork_p
-lib.ndxlCreateNetwork.argtypes = [ctypes.c_void_p]
-ndxlCreateNetwork = lib.ndxlCreateNetwork
+core.ndxlCreateNetwork.restype = core.NDXLNetwork_p
+core.ndxlCreateNetwork.argtypes = [core.ctypes.c_void_p]
 
-lib.ndxlDestroyNetwork.restype = ctypes.c_int
-lib.ndxlDestroyNetwork.argtypes = [ctypes.POINTER(NDXLNetwork_p)]
-ndxlDestroyNetwork = lib.ndxlDestroyNetwork
+core.ndxlDestroyNetwork.restype = core.ctypes.c_int
+core.ndxlDestroyNetwork.argtypes = [core.NDXLNetwork_p]
 
 # ^^^^^ Constructor and destructor | getters vvvvv
 
-lib.ndxlGetNetworkNoiseDimension.restype = ctypes.c_size_t
-lib.ndxlGetNetworkNoiseDimension.argtypes = [NDXLNetwork_p]
-ndxlGetNetworkNoiseDimension = lib.ndxlGetNetworkNoiseDimension
+core.ndxlGetNetworkNoiseDimension.restype = core.ctypes.c_size_t
+core.ndxlGetNetworkNoiseDimension.argtypes = [core.NDXLNetwork_p]
 
-lib.ndxlGetNetworkOrder.restype = ctypes.c_size_t
-lib.ndxlGetNetworkOrder.argtypes = [NDXLNetwork_p]
-ndxlGetNetworkOrder = lib.ndxlGetNetworkOrder
+core.ndxlGetNetworkOrder.restype = core.ctypes.c_size_t
+core.ndxlGetNetworkOrder.argtypes = [core.NDXLNetwork_p]
 
-lib.ndxlGetNetworkParams.restype = ctypes.c_void_p
-lib.ndxlGetNetworkParams.argtypes = [NDXLNetwork_p]
-ndxlGetNetworkParams = lib.ndxlGetNetworkParams
+core.ndxlGetNetworkParams.restype = core.ctypes.c_void_p
+core.ndxlGetNetworkParams.argtypes = [core.NDXLNetwork_p]
 
-lib.ndxlGetNetworkSize.restype = ctypes.c_size_t
-lib.ndxlGetNetworkSize.argtypes = [NDXLNetwork_p]
-ndxlGetNetworkSize = lib.ndxlGetNetworkSize
+core.ndxlGetNetworkSize.restype = core.ctypes.c_size_t
+core.ndxlGetNetworkSize.argtypes = [core.NDXLNetwork_p]
 
-lib.ndxlGetNetworkTime.restype = ctypes.c_double
-lib.ndxlGetNetworkTime.argtypes = [NDXLNetwork_p]
-ndxlGetNetworkTime = lib.ndxlGetNetworkTime
+core.ndxlGetNetworkTime.restype = core.ctypes.c_double
+core.ndxlGetNetworkTime.argtypes = [core.NDXLNetwork_p]
 
 # ^^^^^ Getters | setters vvvvv
 
-lib.ndxlSetNetworkParams.restype = ctypes.c_int
-lib.ndxlSetNetworkParams.argtypes = [NDXLNetwork_p, ctypes.c_void_p]
-ndxlSetNetworkParams = lib.ndxlSetNetworkParams
+core.ndxlSetNetworkParams.restype = core.ctypes.c_int
+core.ndxlSetNetworkParams.argtypes = [core.NDXLNetwork_p, core.ctypes.c_void_p]
 
 # ^^^^^ Setters | functions vvvvv
 
-lib.ndxlNetworkChannel.restype = NDXLChannel_p
-lib.ndxlNetworkChannel.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
-ndxlNetworkChannel = lib.ndxlNetworkChannel
+core.ndxlNetworkChannel.restype = core.NDXLChannel_p
+core.ndxlNetworkChannel.argtypes = [core.NDXLNetwork_p, core.ctypes.c_size_t]
 
-lib.ndxlNetworkChannelByIndex.restype = NDXLChannel_p
-lib.ndxlNetworkChannelByIndex.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
-ndxlNetworkChannelByIndex = lib.ndxlNetworkChannelByIndex
+core.ndxlNetworkChannelByIndex.restype = core.NDXLChannel_p
+core.ndxlNetworkChannelByIndex.argtypes = [core.NDXLNetwork_p, core.ctypes.c_size_t]
 
-lib.ndxlNetworkEdge.restype = NDXLEdge_p
-lib.ndxlNetworkEdge.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
-ndxlNetworkEdge = lib.ndxlNetworkEdge
+core.ndxlNetworkEdge.restype = core.NDXLEdge_p
+core.ndxlNetworkEdge.argtypes = [core.NDXLNetwork_p, core.ctypes.c_size_t]
 
-lib.ndxlNetworkEdgeByIndex.restype = NDXLEdge_p
-lib.ndxlNetworkEdgeByIndex.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
-ndxlNetworkEdgeByIndex = lib.ndxlNetworkEdgeByIndex
+core.ndxlNetworkEdgeByIndex.restype = core.NDXLEdge_p
+core.ndxlNetworkEdgeByIndex.argtypes = [core.NDXLNetwork_p, core.ctypes.c_size_t]
 
-lib.ndxlNetworkVertex.restype = NDXLVertex_p
-lib.ndxlNetworkVertex.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
-ndxlNetworkVertex = lib.ndxlNetworkVertex
+core.ndxlNetworkVertex.restype = core.NDXLVertex_p
+core.ndxlNetworkVertex.argtypes = [core.NDXLNetwork_p, core.ctypes.c_size_t]
 
-lib.ndxlNetworkVertexByIndex.restype = NDXLVertex_p
-lib.ndxlNetworkVertexByIndex.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
-ndxlNetworkVertexByIndex = lib.ndxlNetworkVertexByIndex
+core.lib.ndxlNetworkVertexByIndex.restype = core.NDXLVertex_p
+core.lib.ndxlNetworkVertexByIndex.argtypes = [core.NDXLNetwork_p, core.ctypes.c_size_t]
 
 # ^^^^^ Functions | simulation vvvvv
 
-lib.ndxlNetworkSimulateRalston.restype = ctypes.c_int
-lib.ndxlNetworkSimulateRalston.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, NDXLNetworkCallback]
-ndxlNetworkSimulateRalston = lib.ndxlNetworkSimulateRalston
+core.ndxlNetworkSimulateRalston.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateRalston.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, NDXLNetworkCallback]
 
-lib.ndxlNetworkSimulateNystrom.restype = ctypes.c_int
-lib.ndxlNetworkSimulateNystrom.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, NDXLNetworkCallback]
-ndxlNetworkSimulateNystrom = lib.ndxlNetworkSimulateNystrom
+core.ndxlNetworkSimulateNystrom.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateNystrom.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, NDXLNetworkCallback]
 
-lib.ndxlNetworkSimulateDopri.restype = ctypes.c_int
-lib.ndxlNetworkSimulateDopri.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.POINTER(ctypes.c_double), ctypes.c_size_t, NDXLNetworkCallback]
-ndxlNetworkSimulateDopri = lib.ndxlNetworkSimulateDopri
+core.ndxlNetworkSimulateDopri.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateDopri.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, NDXLNetworkCallback]
 
-lib.ndxlNetworkSimulateRkck.restype = ctypes.c_int
-lib.ndxlNetworkSimulateRkck.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.POINTER(ctypes.c_double), ctypes.c_size_t, NDXLNetworkCallback]
-ndxlNetworkSimulateRkck = lib.ndxlNetworkSimulateRkck
+core.ndxlNetworkSimulateRkck.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateRkck.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, NDXLNetworkCallback]
 
-lib.ndxlNetworkSimulateEuler.restype = ctypes.c_int
-lib.ndxlNetworkSimulateEuler.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, NDXLNetworkCallback]
-ndxlNetworkSimulateEuler = lib.ndxlNetworkSimulateEuler
+core.ndxlNetworkSimulateEuler.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateEuler.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, NDXLNetworkCallback]
 
-lib.ndxlNetworkSimulateHeun.restype = ctypes.c_int
-lib.ndxlNetworkSimulateHeun.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.POINTER(ctypes.c_double), ctypes.c_size_t, NDXLNetworkCallback]
-ndxlNetworkSimulateHeun = lib.ndxlNetworkSimulateHeun
+core.ndxlNetworkSimulateHeun.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateHeun.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, NDXLNetworkCallback]
 
-lib.ndxlNetworkSimulateRadau.restype = ctypes.c_int
-lib.ndxlNetworkSimulateRadau.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.POINTER(ctypes.c_double), ctypes.c_size_t, NDXLNetworkCallback]
-ndxlNetworkSimulateRadau = lib.ndxlNetworkSimulateRadau
+core.ndxlNetworkSimulateRadau.restype = core.ctypes.c_int
+core.ndxlNetworkSimulateRadau.argtypes = [core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, NDXLNetworkCallback]
 
-# ^^^^^ Simulation | Python wrappers vvvvv
+# ^^^^^ Simulation
+
+from .core import *
+
+#Python wrappers vvvvv
 
 class simulationmethod:
 	def __init__(self, func, static, kwdef):
@@ -124,35 +108,35 @@ class simulationmethod:
 class methodnames(type):
 	@property
 	def ralston(self):
-		return simulationmethod(lib.ndxlNetworkSimulateRalston, True, (0.1,))
+		return simulationmethod(core.ndxlNetworkSimulateRalston, True, (0.1,))
 
 	@property
 	def nystrom(self):
-		return simulationmethod(lib.ndxlNetworkSimulateNystrom, True, (0.1,))
+		return simulationmethod(core.ndxlNetworkSimulateNystrom, True, (0.1,))
 
 	@property
 	def dopri(self):
-		return simulationmethod(lib.ndxlNetworkSimulateDopri, False, (1e-6, 1e-3))
+		return simulationmethod(core.ndxlNetworkSimulateDopri, False, (1e-6, 1e-3))
 
 	@property
 	def rkck(self):
-		return simulationmethod(lib.ndxlNetworkSimulateRkck, False, (1e-6, 1e-3))
+		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-6, 1e-3))
 
 	@property
 	def cashkarp(self):
-		return simulationmethod(lib.ndxlNetworkSimulateRkck, False, (1e-6, 1e-3))
+		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-6, 1e-3))
 
 	@property
 	def euler(self):
-		return simulationmethod(lib.ndxlNetworkSimulateEuler, True, (0.05,))
+		return simulationmethod(core.ndxlNetworkSimulateEuler, True, (0.05,))
 
 	@property
 	def heun(self):
-		return simulationmethod(lib.ndxlNetworkSimulateHeun, False, (1e-3, 1e-3))
+		return simulationmethod(core.ndxlNetworkSimulateHeun, False, (1e-3, 1e-3))
 
 	@property
 	def radau(self):
-		return simulationmethod(lib.ndxlNetworkSimulateRadau, False, (1e-8, 1e-6))
+		return simulationmethod(core.ndxlNetworkSimulateRadau, False, (1e-8, 1e-6))
 
 	def _Get_method_by_name(self, name):
 		if re.match(r"(?i)ralston", name):
@@ -199,6 +183,10 @@ class network:
 	_cdict : dict
 		Hashmap containing all noise channels currently residing within the network.
 
+	See Also
+	--------
+	[create_network][ndxl.network.create_network] : Creating a network.
+
 	Examples
 	--------
 	>>> nwk = ndxl.create_network([], [])
@@ -236,7 +224,7 @@ class network:
 
 		See Also
 		--------
-		[`destroy`][ndxl.network.destroy] : Destroy the memory associated with this network, as well as all of its vertices, edges, and noise channels.
+		[`destroy`][ndxl.network.network.destroy] : Destroy the memory associated with this network, as well as all of its vertices, edges, and noise channels.
 		"""
 		self._ptr = None
 		self._pptr = None
@@ -353,7 +341,7 @@ class network:
 
 	@property
 	def c_ptr(self)->LP_NDXLNetwork:
-		"""Gets the ctypes object pointing to the underlying C object pointer.
+		"""Gets the ctypes object pointing to the underlying C memory.
 
 		Returns
 		-------
@@ -377,10 +365,10 @@ class network:
 
 		See Also
 		--------
-		[`__del__`][ndxl.network.__del__] : Destroy the `Python` wrapper without affecting the underlying memory allocations.
+		[`__del__`][ndxl.network.network.__del__] : Destroy the `Python` wrapper without affecting the underlying memory allocations.
 		"""
 		del network.nwkdict[self._Int_ptr]
-		_res = ndxlDestroyNetwork(ctypes.pointer(self._ptr))
+		_res = ndxlDestroyNetwork(self._ptr)
 		del self._pptr
 		del self._params
 		return _res
@@ -422,10 +410,29 @@ class network:
 		from .edge import edge
 		_ne = ndxlGetNetworkSize(self._ptr)
 		_edges = np.empty(_ne, dtype=edge)
-		for i in range(_ne)
+		for i in range(_ne):
 			_edge = ndxlNetworkEdge(self._ptr, i)
 			_edges[i] = edge(_edge, ndxlGetEdgeParams(_edge))
 		return _edges;
+
+	@property
+	def index(self):
+		"""Gets the unique id (absolute index) of this network.
+
+		Returns
+		-------
+		int
+			The "how manieth" network created over the program's lifetime.
+
+		Notes
+		-----
+		Not to be confused with `self.position`, which gets the position (relative index) of the network in the global networks array.
+
+		See Also
+		--------
+		[position][ndxl.network.network.position] : Get the position of the network.
+		"""
+		return ndxlGetNetworkIndex(self._ptr)
 
 	@property
 	def noise_dimension(self):
@@ -460,9 +467,28 @@ class network:
 
 		See Also
 		--------
-		[`create_network`][ndxl.create_network] : Create a network.
+		[`create_network`][ndxl.network.create_network] : Create a network.
 		"""
 		return self._params[-1]
+
+	@property
+	def position(self):
+		"""Gets the position (relative index) of this network.
+
+		Returns
+		-------
+		int
+			The position of this network in its the global networks array.
+
+		Notes
+		-----
+		Not to be confused with `self.index`, which gets the id (absolute index) of the network.
+
+		See Also
+		--------
+		[index][ndxl.network.network.index] : Get the id of the network.
+		"""
+		return ndxlGetNetworkIndex(self._ptr)
 
 	@property
 	def size(self):
@@ -526,7 +552,7 @@ class network:
 		Other Parameters
 		----------------
 		h, step, stepsize, step_size : None or float
-			Fixed step-size used by static stepping algorithms like 'ralston' (ndxl.methods.ralston). If `None`, uses the default of `0.1`.
+			Fixed step-size used by static stepping algorithms like 'ralston' (ndxl.methods.ralston). If `None`, uses the default of `0.1` for deterministic methods, and `0.05` for for stochastic methods.
 		atol, abstol : None or float
 			Absolute tolerance (no. correct decimal places) used by adaptive algorithms like 'dopri' (ndxl.methods.dopri). If `None`, uses the default of `1e-6` for explicit methods, `1e-8` for implicit methods, and `1e-3` for stochastic methods.
 		rtol, reltol : None or float
@@ -606,16 +632,22 @@ class network:
 		# Run simulation
 		self._params[0] = _cb
 		if _method.static:
-			_result = _method.func(self._ptr, tspan, _step, NoneNCb if _cb is None else _network_bridge)
+			_result = _method.func(self._ptr, tspan, _step, NoneNCb if _cb is None else _ncb_bridge)
 		else:
-			_result = _method.func(self._ptr, tspan, _atol, _rtol, _tstops, _nstops, NoneNCb if _cb is None else _network_bridge)
+			_result = _method.func(self._ptr, tspan, _atol, _rtol, _tstops, _nstops, NoneNCb if _cb is None else _ncb_bridge)
 		if self._params[-2] is not None:
 			_err = self._params[-2]
 			self._params[-2] = None
-			raise _err
+			try:
+				raise _err
+			except BaseException as _simerr:
+				traceback.print_exc()
 		if _result != NDXL_OK:
 			print_error()
-			raise ValueError(f"Simulation exited with code {get_last_error_code()}: {get_last_error_msg()}")
+			try:
+				raise ValueError(f"Simulation exited with code {get_last_error_code()}: {get_last_error_msg()}")
+			except ValueError as _simerr:
+				traceback.print_exc()
 		return _result
 
 	def create_channel(self, args=None):
@@ -634,7 +666,7 @@ class network:
 		return _channel
 
 	def create_vertex(self, state=None, dynamics=None, noise=None, channels=None, cb=None, atol=0., rtol=0., args=None, cplx=False):
-		"""Creates a new vertex on this network, representing a node in a graph.
+		"""Creates a new vertex in this network.
 
 		Parameters
 		----------
@@ -662,7 +694,7 @@ class network:
 		vertex
 			A new vertex if creation thereof is successful, or `None` otherwise.
 		"""
-		from .vertex import vertex, _vfunc_bridge, _vnoise_bridge, _vcb_bridge, NoneVFn, NoneVNz, NoneVCb
+		from .vertex import vertex, _vdyn_bridge, _vnoise_bridge, _vcb_bridge, NoneVFn, NoneVNz, NoneVCb
 		_state = None
 		_nstate = 1
 		_sstate = ()
@@ -674,12 +706,12 @@ class network:
 			if np.issubdtype(_arr.dtype, np.complexfloating) or cplx:
 				_st = _arr.flatten().astype(complex)
 				_nstate = len(_st) * 2
-				_state = np.ctypesas_ctypes(_st.view(float))
+				_state = np.ctypeslib.as_ctypes(_st.view(float))
 				_cplx = True
 			else:
 				_st = _arr.flatten().astype(float)
 				_nstate = len(_st)
-				_state = np.ctypesas_ctypes(_st)
+				_state = np.ctypeslib.as_ctypes(_st)
 		if channels is None:
 			if noise is None:
 				_nchannels = 0
@@ -694,19 +726,19 @@ class network:
 			_nchannels = len(_carr)
 			_cn = (NDXLChannel_p * _nchannels)(*_carr)
 		_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([dynamics, noise, cb, _cplx, _sstate, _args])), ctypes.c_void_p)
-		_vert = vertex(ndxlCreateVertex(self._ptr, _state, _nstate, NoneVFn if dynamics is None else _vfunc_bridge, NoneVNz if noise is None else _vnoise_bridge, _cn, _nchannels, NoneVCb if cb is None else _vcb_bridge, _pptr), _pptr)
+		_vert = vertex(ndxlCreateVertex(self._ptr, _state, _nstate, NoneVFn if dynamics is None else _vdyn_bridge, NoneVNz if noise is None else _vnoise_bridge, _cn, _nchannels, NoneVCb if cb is None else _vcb_bridge, atol, rtol, _pptr), _pptr)
 		self._vdict[_vert._Int_ptr] = _vert
 		return _vert
 
 	def create_edge(self, src, dest, state=None, delay=0., directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0., rtol=0., args=None, cplx=False):
-		"""Creates a new edge on this network, representing a coupling between two nodes in a graph.
+		"""Creates a new edge between two vertices in this network.
 
 		Parameters
 		----------
 		src : vertex or NDXLVertex_p
 			The source vertex.
 		dest : vertex or NDXLVertex_p
-			The destination vertex.
+			The destination vertex. Must be part of the same network as `src` (`src.network == dest.network`). If `src` and `dest` are the same vertex, creates a self-loop.
 		state : None or scalar or iterable, optional
 			Initial conditions of this edge, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the edge.
 		delay : float, optional
@@ -740,9 +772,10 @@ class network:
 		Edges can also be created directly on the source vertex using `src.create_edge(dest, ...)`.
 
 		See Also
-		[vertex.create_edge][vertex.create_edge] : Create an edge from the source vertex.
+		[vertex.network][ndxl.vertex.vertex.network] : Get the owning network of a vertex.
+		[vertex.create_edge][ndxl.vertex.vertex.create_edge] : Create an edge from the source vertex.
 		"""
-		from .edge import edge, _efunc_bridge, _enoise_bridge, _ecb_bridge, NoneEFn, NoneENz, NoneECb
+		from .edge import edge, _edyn_bridge, _enoise_bridge, _ecb_bridge, NoneEFn, NoneENz, NoneECb
 		_state = None
 		_nstate = 1
 		_sstate = ()
@@ -754,12 +787,12 @@ class network:
 			if np.issubdtype(_arr.dtype, np.complexfloating) or cplx:
 				_st = _arr.flatten().astype(complex)
 				_nstate = len(_st) * 2
-				_state = np.ctypesas_ctypes(_st.view(float))
+				_state = np.ctypeslib.as_ctypes(_st.view(float))
 				_cplx = True
 			else:
 				_st = _arr.flatten().astype(float)
 				_nstate = len(_st)
-				_state = np.ctypesas_ctypes(_st)
+				_state = np.ctypeslib.as_ctypes(_st)
 		if channels is None:
 			if noise is None:
 				_nchannels = 0
@@ -774,7 +807,7 @@ class network:
 			_nchannels = len(_carr)
 			_cn = (NDXLChannel_p * _nchannels)(*_carr)
 		_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([dynamics, noise, cb, _cplx, _sstate, _args])), ctypes.c_void_p)
-		_edge = edge(ndxlCreateEdge(src if isinstance(src, NDXLVertex_p) else src.c_ptr, dest if isinstance(dest, NDXLVertex_p) else dest.c_ptr, _state, _nstate, delay, 1 if directed else 0, NoneEFn if dynamics is None else _efunc_bridge, NoneENz if noise is None else _enoise_bridge, _cn, _nchannels, NoneECb if cb is None else _ecb_bridge, _pptr), _pptr)
+		_edge = edge(ndxlCreateEdge(src if isinstance(src, NDXLVertex_p) else src.c_ptr, dest if isinstance(dest, NDXLVertex_p) else dest.c_ptr, _state, _nstate, delay, 1 if directed else 0, NoneEFn if dynamics is None else _edyn_bridge, NoneENz if noise is None else _enoise_bridge, _cn, _nchannels, NoneECb if cb is None else _ecb_bridge, atol, rtol, _pptr), _pptr)
 		self._edict[_edge._Int_ptr] = _edge
 		return _edge
 
@@ -796,10 +829,10 @@ def create_network(*args):
 	return network(ndxlCreateNetwork(_pptr), _pptr)
 
 @NDXLNetworkCallback
-def _network_bridge(nwk, time, args):
+def _ncb_bridge(nwk, time, args):
 	_n = network(nwk, args)
 	try:
-		_meta = ctypes.cast(args, ctypes.POINTER(ctypes.py_object)).contents.value
+		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
 		_cb = _meta[0]
 		if _cb:
 			_userdata = _meta[-1]

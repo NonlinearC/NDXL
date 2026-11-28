@@ -48,6 +48,14 @@ _NDXLEXP_ const size_t ndxlGetChannelEdgeDimension(NDXLChannel* _Channel)
 	return NDXL_ERR;
 }
 
+_NDXLEXP_ const size_t ndxlGetChannelIndex(NDXLChannel* _Channel)
+{
+    if (_Channel)
+        return __ndxlGetChannelIndex(_Channel);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetChannelIndex: null channel.");
+    return 0;
+}
+
 _NDXLEXP_ NDXLNetwork* ndxlGetChannelNetwork(NDXLChannel* _Channel)
 {
 	if (_Channel)
@@ -62,6 +70,14 @@ _NDXLEXP_ void* ndxlGetChannelParams(NDXLChannel* _Channel)
 		return __ndxlGetChannelParams(_Channel);
 	__ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetChannelParams: null channel.");
 	return 0;
+}
+
+_NDXLEXP_ const size_t ndxlGetChannelPosition(NDXLChannel* _Channel)
+{
+    if (_Channel)
+        return __ndxlGetChannelPosition(_Channel);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetChannelPosition: null channel.");
+    return 0;
 }
 
 _NDXLEXP_ const size_t ndxlGetChannelVertexDimension(NDXLChannel* _Channel)

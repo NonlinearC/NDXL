@@ -112,24 +112,25 @@ const int __ndxlHeunStage1(NDXLNetwork* _Network, double* _Errsum)
 			}
 		}
 		else
-			memset(vert->rkg[0], 0, vert->nc * vert->datsz);
+			memset(vert->rkg[1], 0, vert->nc * vert->datsz);
 
 		// Update network stage equation in same loop
 		for (j = 0; j < vert->dimension; j++)
 		{
 			nidx = vert->nidx + j;
 			_Network->stage_state[0][nidx] = _Network->state[nidx] + 0.5 * _Network->h * (_Network->rkf[0][nidx] + _Network->rkf[1][nidx]);
-			for (k = 0; k < vert->nc; k++)
-				_Network->stage_state[0][nidx] += 0.5 * vert->channels[k]->channel->dw * (vert->rkg[0][j * vert->nc + k] + vert->rkg[1][j * vert->nc + k]);
+            for (k = 0; k < vert->nc; k++)
+                _Network->stage_state[0][nidx] += 0.5 * vert->channels[k]->channel->dw * (vert->rkg[0][j * vert->nc + k] + vert->rkg[1][j * vert->nc + k]);
 			atol = (vert->atol ? vert->atol : _Network->atol);
 			rtol = (vert->rtol ? vert->rtol : _Network->rtol);
 			err = (atol + rtol * fmax(fabs(_Network->stage_state[0][nidx]), fabs(_Network->state[nidx]))) / (_Network->stage_state[0][nidx] - _Network->stage_state[1][nidx]);
 			*_Errsum += (err * err);
+            printf("\n");
 		}
 	}
 
 	// Iterate over edges
-	for (i = 0; i < _Network->nv; i++)
+	for (i = 0; i < _Network->ne; i++)
 	{
 		edge = _Network->edges[i];
 		if (edge->dynamics)
@@ -151,7 +152,7 @@ const int __ndxlHeunStage1(NDXLNetwork* _Network, double* _Errsum)
 			}
 		}
 		else
-			memset(edge->rkg[0], 0, edge->nc * edge->datsz);
+			memset(edge->rkg[1], 0, edge->nc * edge->datsz);
 
 		// Update network stage equation in same loop
 		for (j = 0; j < edge->dimension; j++)

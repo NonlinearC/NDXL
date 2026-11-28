@@ -100,6 +100,14 @@ _NDXLEXP_ NDXLVertexDynamics ndxlGetVertexDynamics(NDXLVertex* _Vertex)
 	return 0;
 }
 
+_NDXLEXP_ const size_t ndxlGetVertexIndex(NDXLVertex* _Vertex)
+{
+    if (_Vertex)
+        return __ndxlGetVertexIndex(_Vertex);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetVertexIndex: null vertex.");
+    return 0;
+}
+
 _NDXLEXP_ const double* ndxlGetVertexInitialState(NDXLVertex* _Vertex)
 {
 	if (_Vertex)
@@ -166,12 +174,28 @@ _NDXLEXP_ NDXLVertexNoise ndxlGetVertexNoise(NDXLVertex* _Vertex)
 	return 0;
 }
 
+_NDXLEXP_ const size_t ndxlGetVertexNoiseDimension(NDXLVertex* _Vertex)
+{
+    if (_Vertex)
+        return __ndxlGetVertexNoiseDimension(_Vertex);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetVertexNoiseDimension: null vertex.");
+    return NDXL_ERR;
+}
+
 _NDXLEXP_ void* ndxlGetVertexParams(NDXLVertex* _Vertex)
 {
 	if (_Vertex)
 		return __ndxlGetVertexParams(_Vertex);
 	__ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetVertexParams: null vertex.");
 	return 0;
+}
+
+_NDXLEXP_ const size_t ndxlGetVertexPosition(NDXLVertex* _Vertex)
+{
+    if (_Vertex)
+        return __ndxlGetVertexPosition(_Vertex);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetVertexPosition: null vertex.");
+    return 0;
 }
 
 _NDXLEXP_ const double ndxlGetVertexTime(NDXLVertex* _Vertex)

@@ -126,6 +126,27 @@ _NDXLIMP_ const int _CDECL ndxlDestroyNetwork(
 */
 
 /**
+ * @brief Gets the unique id (absolute index) of a network.
+ *
+ * @param[in] _Network
+ * Target network to retrieve the index of.
+ *
+ * @return
+ * If _Network is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Network (the "how manieth" network created over the program's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetNetworkPosition, which returns the relative index of _Network (position in global networks array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Network is NULL.
+ *
+ * @see ndxlGetNetworkPosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetNetworkIndex(
+    _In_ _Notnull_ NDXLNetwork* _Network
+) _NOEXCEPT;
+
+/**
  * @brief Gets the number of noise channels in a network.
  *
  * @param[in] _Network
@@ -188,6 +209,27 @@ _NDXLIMP_ const size_t _CDECL ndxlGetNetworkOrder(
 */
 _NDXLIMP_ void* _CDECL ndxlGetNetworkParams(
 	_In_ _Notnull_ NDXLNetwork* _Network
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the element position (relative index) of a network.
+ *
+ * @param[in] _Network
+ * Target network to retrieve the position of.
+ *
+ * @return
+ * If _Network is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Network (the position in the global networks array).
+ *
+ * @note
+ * Not to be confused with ndxlGetNetworkIndex, which returns the absolute index of _Network ("how manieth" network created over the program's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Network is NULL.
+ *
+ * @see ndxlGetNetworkIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetNetworkPosition(
+    _In_ _Notnull_ NDXLNetwork* _Network
 ) _NOEXCEPT;
 
 /**

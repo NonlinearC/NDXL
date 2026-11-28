@@ -70,6 +70,7 @@ docs/python/build/
 /benchmarks/NDXL/*.exe
 
 # Examples build files
+/bindings/python/examples/test.py
 /NDXL/examples/*/NDXL.dll
 /NDXL/examples/*/ndxl.exe
 /NDXL/examples/*/*.py

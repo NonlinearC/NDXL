@@ -36,7 +36,7 @@
  * Flat output vector containing the time derivative of the calling edge. ndxlGetEdgeOrder(calling_edge) total elements must be written to it, even if those elements are zero.
  *
  * @param[in] _Y
- * Flat input vector containing the current Runge-Kutta stage of the calling edge. Is guaranteed to have ndxlGetEdgeOrder(calling_edge) elements.
+ * Flat input vector containing the current Runge-Kutta stage of the calling edge. Is guaranteed to have ndxlGetEdgeOrder(calling_edge) elements. Can be modified in-place to supply an analytical solution, in which case the corresponding elements in `_dY` must be zero.
  *
  * @param[in] _Time
  * Local simulation time of the calling edge, offset by a fraction of the step size corresponding to the next Runge-Kutta stage. Note that this is generally NOT equivalent to ndxlGetEdgeTime(calling_edge), which only updates on a successful step.
@@ -55,7 +55,7 @@
  *
  * @see ndxlGetEdgeOrder
 */
-typedef int(*NDXLEdgeDynamics)(NDXLEdge* _Edge, double* _dY, const double* _Y, double _Time, void* _Params);
+typedef int(*NDXLEdgeDynamics)(NDXLEdge* _Edge, double* _dY, double* _Y, double _Time, void* _Params);
 
 /**
  * @brief Edge noise function.
@@ -89,7 +89,7 @@ typedef int(*NDXLEdgeDynamics)(NDXLEdge* _Edge, double* _dY, const double* _Y, d
  * @see ndxlGetEdgeOrder
  * @see ndxlGetEdgeChannelCount
 */
-typedef int(*NDXLEdgeNoise)(NDXLEdge* _Edge, double* _dG, const double* _Y, double _Time, void* _Params);
+typedef int(*NDXLEdgeNoise)(NDXLEdge* _Edge, double* _dG, double* _Y, double _Time, void* _Params);
 
 /**
  * @brief Edge callback function.
@@ -392,6 +392,27 @@ _NDXLIMP_ NDXLEdgeDynamics _CDECL ndxlGetEdgeDynamics(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the unique id (absolute index) of a edge.
+ *
+ * @param[in] _Edge
+ * Target edge to retrieve the index of.
+ *
+ * @return
+ * If _Edge is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Edge (the "how manieth" edge created over its host network's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetEdgePosition, which returns the relative index of _Edge (position in host network's edges array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Edge is NULL.
+ *
+ * @see ndxlGetEdgePosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetEdgeIndex(
+    _In_ _Notnull_ NDXLEdge* _Edge
+) _NOEXCEPT;
+
+/**
  * @brief Gets the initial state vector of an edge.
  *
  * @param[in] _Edge
@@ -452,6 +473,27 @@ _NDXLIMP_ NDXLEdgeNoise _CDECL ndxlGetEdgeNoise(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the number of noise channels affecting a edge.
+ *
+ * @param[in] _Edge
+ * Target edge to retrieve the noise dimension of.
+ *
+ * @return
+ * If _Edge is NULL, returns @ref NDXL_ERR, otherwise returns the number of noise channels affecting _Edge (number of columns in diffusion matrix).
+ *
+ * @note
+ * If _Noise is NULL, this function returns zero (unless _Edge is also NULL). If both _Channels was NULL and _Nchannels was 0 during construction, the edge is assigned a single, independent noise channel.
+ *
+ * @par Errors raised
+ * - @ref  NDXL_ARG_ERR : _Edge is NULL.
+ *
+ * @see ndxlCreateEdge
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetEdgeNoiseDimension(
+    _In_ _Notnull_ NDXLEdge* _Edge
+) _NOEXCEPT;
+
+/**
  * @brief Gets the user-defined `void* _Params` of an edge.
  *
  * @param[in] _Edge
@@ -471,6 +513,27 @@ _NDXLIMP_ NDXLEdgeNoise _CDECL ndxlGetEdgeNoise(
 */
 _NDXLIMP_ void* _CDECL ndxlGetEdgeParams(
 	_In_ _Notnull_ NDXLEdge* _Edge
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the element position (relative index) of a edge.
+ *
+ * @param[in] _Edge
+ * Target edge to retrieve the position of.
+ *
+ * @return
+ * If _Edge is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Edge (the position in its host network's edges array).
+ *
+ * @note
+ * Not to be confused with ndxlGetEdgeIndex, which returns the absolute index of _Edge ("how manieth" edge created over its host network's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Edge is NULL.
+ *
+ * @see ndxlGetEdgeIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetEdgePosition(
+    _In_ _Notnull_ NDXLEdge* _Edge
 ) _NOEXCEPT;
 
 /**

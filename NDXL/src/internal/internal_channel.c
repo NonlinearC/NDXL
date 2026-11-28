@@ -144,6 +144,11 @@ const size_t __ndxlGetChannelEdgeDimension(NDXLChannel* _Channel)
 	return _Channel->ne;
 }
 
+const size_t __ndxlGetChannelIndex(NDXLChannel* _Channel)
+{
+    return _Channel->idx;
+}
+
 NDXLNetwork* __ndxlGetChannelNetwork(NDXLChannel* _Channel)
 {
 	return _Channel->network;
@@ -152,6 +157,11 @@ NDXLNetwork* __ndxlGetChannelNetwork(NDXLChannel* _Channel)
 void* __ndxlGetChannelParams(NDXLChannel* _Channel)
 {
 	return _Channel->params;
+}
+
+const size_t __ndxlGetChannelPosition(NDXLChannel* _Channel)
+{
+    return _Channel->cidx;
 }
 
 const size_t __ndxlGetChannelVertexDimension(NDXLChannel* _Channel)

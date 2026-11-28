@@ -116,6 +116,27 @@ _NDXLIMP_ const size_t _CDECL ndxlGetChannelEdgeDimension(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the unique id (absolute index) of a channel.
+ *
+ * @param[in] _Channel
+ * Target channel to retrieve the index of.
+ *
+ * @return
+ * If _Channel is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Channel (the "how manieth" channel created over its host network's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetChannelPosition, which returns the relative index of _Channel (position in host network's channels array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Channel is NULL.
+ *
+ * @see ndxlGetChannelPosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetChannelIndex(
+    _In_ _Notnull_ NDXLChannel* _Channel
+) _NOEXCEPT;
+
+/**
  * @brief Gets the owning network of a noise channel.
  *
  * @param[in] _Channel
@@ -151,6 +172,27 @@ _NDXLIMP_ NDXLNetwork* _CDECL ndxlGetChannelNetwork(
 */
 _NDXLIMP_ void* _CDECL ndxlGetChannelParams(
 	_In_ _Notnull_ NDXLChannel* _Channel
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the element position (relative index) of a channel.
+ *
+ * @param[in] _Channel
+ * Target channel to retrieve the position of.
+ *
+ * @return
+ * If _Channel is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Channel (the position in its host network's channels array).
+ *
+ * @note
+ * Not to be confused with ndxlGetChannelIndex, which returns the absolute index of _Channel ("how manieth" channel created over its host network's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Channel is NULL.
+ *
+ * @see ndxlGetChannelIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetChannelPosition(
+    _In_ _Notnull_ NDXLChannel* _Channel
 ) _NOEXCEPT;
 
 /**

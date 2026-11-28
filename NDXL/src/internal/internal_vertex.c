@@ -184,6 +184,11 @@ NDXLVertexDynamics __ndxlGetVertexDynamics(NDXLVertex* _Vertex)
 	return _Vertex->dynamics;
 }
 
+const size_t __ndxlGetVertexIndex(NDXLVertex* _Vertex)
+{
+    return _Vertex->idx;
+}
+
 const double* __ndxlGetVertexInitialState(NDXLVertex* _Vertex)
 {
 	return _Vertex->state0;
@@ -319,6 +324,11 @@ const size_t __ndxlGetVertexNoiseDimension(NDXLVertex* _Vertex)
 void* __ndxlGetVertexParams(NDXLVertex* _Vertex)
 {
     return _Vertex->params;
+}
+
+const size_t __ndxlGetVertexPosition(NDXLVertex* _Vertex)
+{
+    return _Vertex->vidx;
 }
 
 const double __ndxlGetVertexTime(NDXLVertex* _Vertex)

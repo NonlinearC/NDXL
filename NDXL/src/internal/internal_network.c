@@ -117,6 +117,11 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
 
 // ^^^^^ Constructor and destructor | getters vvvvv
 
+const size_t __ndxlGetNetworkIndex(NDXLNetwork* _Network)
+{
+    return _Network->idx;
+}
+
 const size_t __ndxlGetNetworkNoiseDimension(NDXLNetwork* _Network)
 {
 	return _Network->nc;
@@ -130,6 +135,11 @@ const size_t __ndxlGetNetworkOrder(NDXLNetwork* _Network)
 void* __ndxlGetNetworkParams(NDXLNetwork* _Network)
 {
 	return _Network->params;
+}
+
+const size_t __ndxlGetNetworkPosition(NDXLNetwork* _Network)
+{
+    return _Network->nidx;
 }
 
 const size_t __ndxlGetNetworkSize(NDXLNetwork* _Network)

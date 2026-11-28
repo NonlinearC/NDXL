@@ -106,6 +106,14 @@ _NDXLEXP_ NDXLEdgeDynamics ndxlGetEdgeDynamics(NDXLEdge* _Edge)
 	return 0;
 }
 
+_NDXLEXP_ const size_t ndxlGetEdgeIndex(NDXLEdge* _Edge)
+{
+    if (_Edge)
+        return __ndxlGetEdgeIndex(_Edge);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetEdgeIndex: null edge.");
+    return 0;
+}
+
 _NDXLEXP_ const double* ndxlGetEdgeInitialState(NDXLEdge* _Edge)
 {
 	if (_Edge)
@@ -130,12 +138,28 @@ _NDXLEXP_ NDXLEdgeNoise ndxlGetEdgeNoise(NDXLEdge* _Edge)
 	return 0;
 }
 
+_NDXLEXP_ const size_t ndxlGetEdgeNoiseDimension(NDXLEdge* _Edge)
+{
+    if (_Edge)
+        return __ndxlGetEdgeNoiseDimension(_Edge);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetEdgeNoiseDimension: null edge.");
+    return NDXL_ERR;
+}
+
 _NDXLEXP_ void* ndxlGetEdgeParams(NDXLEdge* _Edge)
 {
 	if (_Edge)
 		return __ndxlGetEdgeParams(_Edge);
 	__ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetEdgeParams: null edge.");
 	return 0;
+}
+
+_NDXLEXP_ const size_t ndxlGetEdgePosition(NDXLEdge* _Edge)
+{
+    if (_Edge)
+        return __ndxlGetEdgePosition(_Edge);
+    __ndxlSetLastError(NDXL_ARG_ERR, "ndxlGetEdgePosition: null edge.");
+    return 0;
 }
 
 _NDXLEXP_ const double* ndxlGetEdgeRelativeState(NDXLEdge* _Edge, NDXLVertex* _Vertex)
