@@ -96,7 +96,7 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
     for (size_t i = _Network->nidx + 1; i < __ndxlNetworkCount; i++)
     {
         __ndxlNetworks[i]->nidx--;
-        __ndxlNetworks[i - 1] = _Network->vertices[i];
+        __ndxlNetworks[i - 1] = __ndxlNetworks[i];
     }
     __ndxlNetworks[--__ndxlNetworkCount] = 0;
 
