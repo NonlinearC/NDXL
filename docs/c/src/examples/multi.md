@@ -6,8 +6,8 @@
 Adding multiple agents to a network allows us to simulate a wider variety of dynamical conditions.
 For now, we will only modify the initial conditions and parameters of agents, but later we will see how to assign different dynamics, noise, and discrete callback functions to them and simulate everything together.
 The most important point to remember when dealing with multiple agents is that each one's `void* params` must persist in memory as long as the agent is alive.
-The same is not true for its initial state vector, as this is copied and stored internally by NDXL.
-As a demonstration, let us modify the network we created in the @ref examples section to contain three vertices, each with different values for \f$A\f$ and \f$\vec{x}_0\f$.
+The same is not true for its initial state vector, as this is copied and stored internally by `NDXL`.
+As a demonstration, let us modify the network we created in the @ref examples section to contain three vertices, each with different values for \f$A\f$ and \f$\vec{x}_0\f$, and different absolute and relative tolerances for use in adaptive stepping algorithms.
 Also for demonstration purposes, we will assume there exists a function `randdbl()` which takes in two parameters, `low` and `high`, and returns a random number in the interval \f$\left[low,~high\right]\f$.
 
 ```c
@@ -17,8 +17,6 @@ Also for demonstration purposes, we will assume there exists a function `randdbl
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// Modify the CSV file to capture outputs for three vertices
 	FILE* f_output = fopen("states3.csv", "w");
 	if (!f_output)
@@ -29,13 +27,22 @@ int main(int argc, char** argv)
 	NDXLVertex* vertices[3];
 	double A[3] = { 2.0, 0.5, 1.75 };
 	
+	// We'll use these absolute and relative tolerances - they don't need to persist in memory, it's just easier this way
+	double atol[3] = { 1e-6, 1e-7, 1e-5 };
+	double rtol[3] = { 1e-3, 1e-5, 1e-4 };
+	
 	// Create vertices in a loop
 	for (int i = 0; i < 3; i++)
 	{
 		// State is copied so x0 does not need to stay in memory, unlike `A`
 		double x0 = randdbl(0.5, 1.5);
-		vertices[i] = ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, &A[i]);
+		vertices[i] = ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, atol[i], rtol[i], &A[i]);
 	}
+	
+	// We must still specify network-wide absolute and relative tolerances, although the vertices will use their own
+	int result = ndxlNetworkSimulateDopri(nwk, 2.5, 1e-6, 1e-3, NULL, 0, cb);
+    if (result == NDXL_ERR)
+        ndxlPrintError();
 	
 	fclose(f_output);
 	return 0;
@@ -43,7 +50,7 @@ int main(int argc, char** argv)
 ```
 
 Because we now have three vertices, we must also update our network callback to capture the outputs for all three.
-We will iterate over the network vertices using the relevant iterators described in the @ref network_traversal section of the API.
+We will iterate over the network vertices using the relevant functions described in the @ref network_functions section of the API.
 
 ```c
 #include <stdio.h>
@@ -55,10 +62,11 @@ int cb(NDXLNetwork* net, double time, void* params)
 	FILE* csvfile = (FILE*)params;
 	fprintf(csvfile, "%f", time);
 	
-	// Iterate over vertices using network vertex iterators
-	for (NDXLVertex* vertex = ndxlGetNetworkFirstVertex(net); vertex; vertex = ndxlGetNetworkNextVertex(vertex))
+	// Iterate over vertices using network vertex accessors
+	for (size_t i = 0; i < ndxlGetNetworkOrder(net); i++)
 	{
 		// Get state of current vertex and write it out to the file, separated by a comma
+		NDXLVertex* vertex = ndxlNetworkVertex(net, i);
 		double x = ndxlVertexState(vertex)[0];
 		fprintf(csvfile, ",%f", x);
 	}

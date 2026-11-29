@@ -10,8 +10,8 @@ Before we can begin solving SDEs, we need to understand several key concepts use
 ### Brownian Path
 The random fluctuations in an SDE are assumed to follow Brownian motion, and the individual microscopic fluctuations over time are collectively referred to as a Wiener path.
 The system can have multiple Wiener paths simultaneously influencing its stochastic motion, and these are called noise channels.
-NDXL explicitly defines a single noise channel via the @ref NDXLChannel object i.e., each @ref NDXLChannel is an independent Wiener process.
-This makes local @ref NDXLVertexNoise "noise functions" in NDXL only responsible for returning the \f$D^\prime\times M^\prime\f$ diffusion submatrix of the agent they are associated with, where \f$D^\prime\f$ and \f$M^\prime\f$ are respectively the state vector cardinality and number of noise channels of that agent.
+`NDXL` explicitly defines a single noise channel via the @ref NDXLChannel object i.e., each @ref NDXLChannel is an independent Wiener process.
+This makes local @ref NDXLVertexNoise "noise functions" in `NDXL` only responsible for returning the \f$D^\prime\times M^\prime\f$ diffusion submatrix of the agent they are associated with, where \f$D^\prime\f$ and \f$M^\prime\f$ are respectively the state vector cardinality and number of noise channels of that agent.
 
 ### Drift and Diffusion
 An SDE for a \f$D\f$-dimensional state vector \f$\vec{X}\f$ is defined most generally as
@@ -72,18 +72,18 @@ Let us now simulate an ensemble of Ornstein-Uhlenbeck particles, which models th
 \f]
 
 From the equation, we can see that all particles are affected by only one Wiener process, but the process driving each particle is unique.
-We start by defining our drift and diffusion functions, which correspond to the dynamics and noise functions in NDXL, respectively.
+We start by defining our drift and diffusion functions, which correspond to the dynamics and noise functions in `NDXL`, respectively.
 Where the dynamics function's output was an array with length \f$D\f$, the noise function's output is a flattened matrix (array) with dimensions (length) \f$D\times M\f$
 
 ```c
-int drift(NDXLVertex* particle, double* dx, const double* x, double t, void* p)
+int drift(NDXLVertex* particle, double* dx, double* x, double t, void* p)
 {
 	double Gamma = ((double*)p)[0];
 	dx[0] = -Gamma * x[0];
 	return 0;
 }
 
-int diffusion(NDXLVertex* particle, double* dg, const double* x, double t, void* p)
+int diffusion(NDXLVertex* particle, double* dg, double* x, double t, void* p)
 {
 	double sigma = ((double*)p)[1];
 	dg[0] = sigma;
@@ -92,15 +92,13 @@ int diffusion(NDXLVertex* particle, double* dg, const double* x, double t, void*
 ```
 
 Because each particle's Wiener driver is unique, we do not have to create any noise channels.
-Instead, we can simply specify the noise function and number of noise channels, leaving the `_Channels` argument itself `NULL`, which NDXL interprets as "create `_Nchannels` new noise channels" (see @ref ndxlCreateVertex()).
+Instead, we can simply specify the noise function and number of noise channels, leaving the `_Channels` argument itself `NULL`, which `NDXL` interprets as "create `_Nchannels` new noise channels" (see @ref ndxlCreateVertex()).
 
 ```c
 // ...
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Define Gamma, sigma, and initial position
@@ -119,6 +117,8 @@ int main(int argc, char** argv)
 			NULL,		// We did not create any channels, so we leave this as NULL to specify "all channels must be new and independent"
 			1,			// Each particle is driven by only one Wiener process (channel)
 			NULL,
+			0.0,
+			0.0,
 			&Gs
 		);
 	}
@@ -127,7 +127,7 @@ int main(int argc, char** argv)
 }
 ```
 
-Because our network has stochastic agents, NDXL will raise a @ref NDXL_SIM_ERR if we try to simulate the network using one of the deterministic methods shown previously (similarly, one cannot use the stochastic methods on a purely deterministic network).
+Because our network has stochastic agents, `NDXL` will raise a @ref NDXL_SIM_ERR if we try to simulate the network using one of the deterministic methods shown previously (similarly, one cannot use the stochastic methods on a purely deterministic network).
 As explained above, we want to use an adaptive method so that the RSwM algorithm's path preservation is in effect.
 Similar to the @ref highorder "N-Body example", we will also define a series of time stops at which to take snapshots of the simulated output.
 
@@ -136,8 +136,6 @@ Similar to the @ref highorder "N-Body example", we will also define a series of 
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	double tstops[6] = { 2.0, 4.0, 6.0, 8.0, 10.0, 12.0 };
@@ -156,8 +154,6 @@ To achieve this, we will create a @ref NDXLChannel before the vertices and assig
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Define NDXLChannel object
@@ -178,6 +174,8 @@ int main(int argc, char** argv)
 			&channel,	// Must be an array of NDXLChannel pointers, hence the use of the addressof operator
 			1,			// Each particle is still only driven by one Wiener process (now defined by `channel`)
 			NULL,
+			0.0,
+			0.0,
 			&Gs
 		);
 	}

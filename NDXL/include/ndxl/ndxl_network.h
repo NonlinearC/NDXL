@@ -53,7 +53,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup network_creation Constructor and Destructor
+ * @defgroup network_creation Network Constructor and Destructor
  * @ingroup ndxl_network
  * @brief Functions for creating and destroying networks.
  *
@@ -118,7 +118,7 @@ _NDXLIMP_ const int _CDECL ndxlDestroyNetwork(
 
 
 /**
- * @defgroup network_getters Getters
+ * @defgroup network_getters Network Getters
  * @ingroup ndxl_network
  * @brief Getter functions for querying network properties.
  *
@@ -277,7 +277,7 @@ _NDXLIMP_ const double _CDECL ndxlGetNetworkTime(
 
 
 /**
- * @defgroup network_setters Setters
+ * @defgroup network_setters Network Setters
  * @ingroup ndxl_network
  * @brief Setter functions for updating network properties.
  *
@@ -317,7 +317,7 @@ _NDXLIMP_ const int _CDECL ndxlSetNetworkParams(
 
 
 /**
- * @defgroup network_functions Functions
+ * @defgroup network_functions Network Functions
  * @ingroup ndxl_network
  * @brief Functions for operating on networks.
  *

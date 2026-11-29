@@ -128,7 +128,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup edge_creation Constructor and Destructor
+ * @defgroup edge_creation Edge Constructor and Destructor
  * @ingroup ndxl_edge
  * @brief Functions for creating and destroying edges.
  *
@@ -252,7 +252,7 @@ _NDXLIMP_ const int _CDECL ndxlDestroyEdge(
 
 
 /**
- * @defgroup edge_getters Getters
+ * @defgroup edge_getters Edge Getters
  * @ingroup ndxl_edge
  * @brief Getter functions for querying edge properties.
  *
@@ -613,7 +613,7 @@ _NDXLIMP_ const double _CDECL ndxlGetEdgeTime(
 
 
 /**
- * @defgroup edge_setters Setters
+ * @defgroup edge_setters Edge Setters
  * @ingroup ndxl_edge
  * @brief Setter functions for updating edge properties.
  *
@@ -731,7 +731,7 @@ _NDXLIMP_ const int _CDECL ndxlSetEdgeParams(
 
 
 /**
- * @defgroup edge_functions Functions
+ * @defgroup edge_functions Edge Functions
  * @ingroup ndxl_edge
  * @brief Functions for operating on edges
  *

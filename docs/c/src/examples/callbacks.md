@@ -3,8 +3,8 @@
 
 ### The full code for this example can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/kuramoto-model/).
 
-One of the most intuitive introductory examples to simulating network dynamics is the Kuramoto model, which we briefly illustrated on the [C API homepage](https://github.com/NonlinearC/NDXL/tree/main/NDXL).
-The example shown here includes a perturbation of one of the oscillators to hint at the discrete callback functionality of NDXL.
+One of the most intuitive introductory examples to simulating network dynamics is the Kuramoto model, which we briefly illustrated on the <b>[`C` API homepage](https://github.com/NonlinearC/NDXL/tree/main/NDXL)</b>.
+The example shown here includes a perturbation of one of the oscillators to hint at the discrete callback functionality of `NDXL`.
 The Kuramoto model describes the phase \f$\theta\f$ evolution of an oscillator with eigenfrequency \f$\omega\f$ as
 
 \f[
@@ -13,28 +13,30 @@ The Kuramoto model describes the phase \f$\theta\f$ evolution of an oscillator w
 
 Here, \f$N_i\f$ is the degree of oscillator \f$i\f$ (how many nearest neighbours it has), and \f$K_{ij}\f$ is the coupling strength between oscillators \f$i\f$ and \f$j\f$.
 As usual, we start by defining the dynamics of the oscillators (vertices).
-Similar to @ref network_traversal functions, the edges and neighbouring vertices of a vertex can be iterated over in NDXL using its @ref vertex_traversal functions.
+Similar to @ref network_traversal functions, the edges and neighbouring vertices of a vertex can be iterated over in `NDXL` using its @ref vertex_traversal functions.
 We will also use @ref ndxlGetVertexDegree() to query the degree of each oscillator.
 
 ```c
 #include <math.h>
 
-int kuramoto(NDXLVertex* oscillator, double* dtheta_i, const double* theta_i, double time, void* params)
+int kuramoto(NDXLVertex* oscillator, double* dtheta_i, double* theta_i, double time, void* params)
 {
 	// Pointer conversion to extract eigenfrequency from `void* params`
 	double omega = *(double*)params;
 	
 	// Calculate coupling sum by iterating over only the vertices/edges coupled to `oscillator`
 	double coupling = 0.0;
-	for (NDXLEdge* edge = ndxlGetVertexFirstEdge(oscillator); edge; edge = ndxlGetVertexNextEdge(oscillator, edge))
+	size_t N_i = ndxlGetVertexDegree(oscillator);
+	for (size_t i = 0; i < N_i; i++)
 	{
+		NDXLEdge* edge = ndxlVertexEdge(oscillator, i);
 		double K_ij = ndxlEdgeState(edge)[0];
 		double theta_j = ndxlGetVertexNeighbourState(oscillator, edge)[0];
 		coupling += K_ij * sin(theta_j - theta_i[0]);
 	}
 	
 	// Write derivative in-place and indicate function success
-	dtheta_i[0] = omega + coupling / ndxlGetVertexDegree(oscillator);
+	dtheta_i[0] = omega + coupling / N_i;
 	return 0;
 }
 ```
@@ -59,7 +61,6 @@ Assigning the callback can either be done during vertex creation:
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
 	FILE* f_output = fopen("kuramoto.csv", "w");
 	if (!f_output)
 		return 1;
@@ -82,6 +83,8 @@ int main(int argc, char** argv)
 		NULL,
 		0,
 		perturbation,	// Assign perturbation
+		0.0,
+		0.0,
 		&omega[0]		// Eigenfrequency
 	);
 	
@@ -90,9 +93,10 @@ int main(int argc, char** argv)
 	{
 		theta0 = randdbl(-PI, PI);
 		omega[i] = randdbl(0.9, 1.1);
-		oscillators[i] = ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, &omega[i]);
+		oscillators[i] = ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, 0.0, 0.0, &omega[i]);
 	}
 	
+	fclose(f_output);
 	return 0;
 }
 ```
@@ -109,10 +113,11 @@ int main(int argc, char** argv)
 	{
 		double theta0 = randdbl(-PI, PI);
 		omega[i] = randdbl(0.9, 1.1);
-		oscillators[i] = ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, &omega[i]);
+		oscillators[i] = ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, 0.0, 0.0, &omega[i]);
 	}
 	ndxlSetVertexCallback(oscillators[0], perturbation);
 	
+	fclose(f_output);
 	return 0;
 }
 ```
@@ -157,11 +162,15 @@ int main(int argc, char** argv)
 		NULL,			// No noise channels (must be NULL if noise is NULL)
 		0,				// Number of noise channels (must be 0 if noise is NULL)
 		NULL,			// No edge callback
+		0.0,			// Use network-wide default absolute tolerance
+		0.0,			// Use network-wide default relative tolerance
 		NULL			// No extra `void* params`
 	);
-	ndxlCreateEdge(oscillators[0], oscillators[2], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, NULL);
-	ndxlCreateEdge(oscillators[1], oscillators[3], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, NULL);
-	ndxlCreateEdge(oscillators[2], oscillators[3], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, NULL);
+	ndxlCreateEdge(oscillators[0], oscillators[2], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
+	ndxlCreateEdge(oscillators[1], oscillators[3], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
+	ndxlCreateEdge(oscillators[2], oscillators[3], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
+	
+	// ...
 }
 ```
 
@@ -178,7 +187,7 @@ Without convoluting the details:
 - This means that, for a hypothetical \f$h=0.1\f$, `time` after the first integration step would be \f$0+0.1=0.1\f$, however, after the third step it would be \f$0.30000000000000004\f$
 - So our theory of using \f$2.5\mod h=0\f$ is not wrong, but in programming \f$0.3\neq0.30000000000000004\f$ - the same might hold true for testing `time == 2.5`
 
-\note In NDXL, networks and agents accumulate time differently. In a static method, agents use repeated addition, which magnifies their floating point error, while networks calculate their current time as their start time plus the number of steps multiplied by the step size. This makes network time "technically" more accurate, but still not fully reliable!
+\note In `NDXL`, networks and agents accumulate time differently. In a static method, agents use repeated addition, which magnifies their floating point error, while networks calculate their current time as their start time plus the number of steps multiplied by the step size. This makes network time "technically" more accurate, but still not fully reliable!
 
 The second approach therefore appears to be our only option.
 The `_Tstops` parameter, like a state vector, is an array containing a list of times the solver must evaluate; the array must be sorted and lie within the interval \[@ref ndxlGetNetworkTime(), @ref ndxlGetNetworkTime() + _Tspan\], where `_Tspan` is the simulation duration (second argument to the simulate function).
@@ -193,8 +202,6 @@ int main(int argc, char** argv)
 	
 	// Define the time stops array
 	double tstops = 2.5;
-	
-	// Cash-Karp would also be a suitable choice here
 	ndxlNetworkSimulateDopri(
 		nwk,
 		5.0,		// Simulation duration; the time stops array must be between the current network time (which starts at 0) and that time plus the duration
@@ -205,6 +212,7 @@ int main(int argc, char** argv)
 		cb
 	);
 	
+	fclose(f_output);
 	return 0;
 }
 ```

@@ -1,6 +1,6 @@
 # Examples {#examples}
-This page documents the `C` versions of the example simulations used in the NDXL publication, together illustrating the capabilities of NDXL.
-For a brief introductory example using the Kuramoto model, see the <b>[NDXL source repository](https://github.com/NonlinearC/NDXL/tree/main/NDXL)</b>.
+This page documents the `C` versions of the example simulations used in the `NDXL` publication, together illustrating the capabilities of `NDXL`.
+For a brief introductory example using the Kuramoto model, see the <b>[`NDXL` source repository](https://github.com/NonlinearC/NDXL/tree/main/NDXL)</b>.
 
 We recommend reading through the @ref installation guide before writing any code, as this section assumes a similar file structure, familiarity with library linking, and that call source code is placed in `main.c`.
 We also strongly recommend first reading through the @ref concepts page, as we will assume you are familiar with the network dynamics-specific terminology.
@@ -9,14 +9,13 @@ We also strongly recommend first reading through the @ref concepts page, as we w
 
 ## Getting Started
 
-### The full code for this example can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/getting-started/).
+### The full code for this example can be found [here](https://github.com/NonlinearC/`NDXL`/tree/main/`NDXL`/examples/getting-started/).
 
-All NDXL programs <b>MUST</b> call @ref ndxlInit() before any NDXL functionality.
-This function initialises crucial internal variables, and registers garbage collection functions that automatically and safely release any remaining NDXL objects when the program terminates.
+Before the program starts, `NDXL` registers garbage collection functions that automatically and safely release any remaining `NDXL` objects when the program terminates.
 
-\warning The garbage collection in NDXL handles <b>only</b> memory allocated by NDXL. Any memory alloctaed by the user using e.g., `malloc()`, `calloc()`, `realloc()`, must still be manually released by the user using `free()`.
+\warning The garbage collection in `NDXL` handles <b>only</b> memory allocated by `NDXL`. Any memory alloctaed by the user using e.g., `malloc()`, `calloc()`, `realloc()`, must still be manually released by the user using `free()`.
 
-The core object in NDXL is a @ref ndxl_network NDXLNetwork, which is a (initially empty) host object for creating vertices, edges, and noise channels, and which later becomes the target of @ref network_simulation "simulation" functions.
+The core object in `NDXL` is a @ref ndxl_network NDXLNetwork, which is a (initially empty) host object for creating vertices, edges, and noise channels, and which later becomes the target of @ref network_simulation "simulation" functions.
 We will start by defining an empty network using @ref ndxlCreateNetwork(), which takes in a single parameter, a `void*` containing any extra data we want the network to use.
 We will pass `0` for now, since we do not yet have any data the network should rely on.
 
@@ -25,7 +24,6 @@ We will pass `0` for now, since we do not yet have any data the network should r
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
 	NDXLNetwork* nwk = ndxlCreateNetwork(0);
 	return 0;
 }
@@ -39,12 +37,15 @@ For example, if we want a vertex wtih state vector \f$\vec{x}\f$ to evolve accor
 \frac{d\vec{x}}{dt} = A\vec{x}t
 \f]
 
-where \f$A\f$ is some constant, and \f$\vec{x}\f$ has one element (is a scalar), then in NDXL we write:
+where \f$A\f$ is some constant, and \f$\vec{x}\f$ has one element (is a scalar), then in `NDXL` we write:
 
 ```c
+// Specify static linking BEFORE importing the library
+#define NDXL_STATIC
+
 #include "../include/ndxl.h"
 
-int dynamics(NDXLVertex* vertex, double* dx, const double* x, double t, void* params)
+int dynamics(NDXLVertex* vertex, double* dx, double* x, double t, void* params)
 {
 	double A = *(double*)params;
 	dx[0] = A * x[0] * t;
@@ -57,19 +58,20 @@ int main(int argc, char** argv)
 }
 ```
 
-\note The `//...` comments are used to indicate "same as before".
+\note The `//...` comments are used throughout the documentation to indicate "same as before".
 
 In our function, we exctract \f$A\f$ from the user-defined `void* params` that we will pass to the vertex constructor, and we write the differential equation in-place to the output vector `dx`.
-In `main()`, we can now create the vertex, baring in mind that whatever `void* params` points to must persist in memory for the lifetime of the vertex, as NDXL does not copy these data.
+In `main()`, we can now create the vertex, baring in mind that whatever `void* params` points to must persist in memory for the lifetime of the vertex, as `NDXL` does not copy these data.
 
 ```c
+#define NDXL_STATIC
+
 #include "../include/ndxl.h"
 
 // ...
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
 	NDXLNetwork* nwk = ndxlCreateNetwork(0);
 	
 	// Create `void* params` A, and initial conditions x0
@@ -86,25 +88,29 @@ int main(int argc, char** argv)
 		NULL,		// No noise channels (must be NULL if noise function is NULL)
 		0,			// Number of noise channels (must be 0 if noise function is NULL)
 		NULL,		// No discrete callback
+		0.0,		// No specific absolute tolerance (use network default passed later to simulation function)
+		0.0,		// No specific relative tolerance (use network default passed later to simulation function)
 		&A			// User-defined `void* params`
 	);
 	return 0;
 }
 ```
 
-We could now simulate `nwk`, but we have no way of retrieving the simulated outputs, as NDXL does not automatically store these.
+We could now simulate `nwk`, but we have no way of retrieving the simulated outputs, as `NDXL` does not automatically store these.
 To capture simulation output, we use a @ref network_callbacks "discrete callback" that operates on the network object.
 Here, we will write the state vector of `vert` out to a CSV file at each evaluated time step.
 
 ```c
 #include <stdio.h>
 
+#define NDXL_STATIC
+
 #include "../include/ndxl.h"
 
 int cb(NDXLNetwork* net, double time, void* params)
 {
 	FILE* csvfile = (FILE*)params;
-	NDXLVertex* vertex = ndxlGetNetworkFirstVertex(net);
+	NDXLVertex* vertex = ndxlNetworkVertex(net, 0);
 	double x = ndxlVertexState(vertex)[0];
 	fprintf(csvfile, "%f,%f\n", time, x);
 	return 0;
@@ -113,13 +119,15 @@ int cb(NDXLNetwork* net, double time, void* params)
 // ...
 ```
 
-Because the network only has one vertex, @ref ndxlGetNetworkFirstVertex() will give us the corresponding @ref NDXLVertex pointer.
-Since this pointer is shared, we do not need to (and SHOULD NOT) release the associated reosources after we are done using it.
+Because the network only has one vertex, @ref ndxlNetworkVertex() at index `0` will give us the corresponding @ref NDXLVertex pointer.
+Since this pointer is shared, we do not release the associated reosources after we are done using it.
 Here, the `void* params` refers to the parameters pointer associated with the network, which, if you'll recall from earlier, we set to `0`!
 We therefore need to modify our network creation to have the output file as its `void* params`.
 
 ```c
 #include <stdio.h>
+
+#define NDXL_STATIC
 
 #include "../include/ndxl.h"
 
@@ -127,8 +135,6 @@ We therefore need to modify our network creation to have the output file as its 
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// Create file handle, and write column headers if successful
 	FILE* f_output = fopen("states.csv", "w");
 	if (!f_output)
@@ -153,21 +159,21 @@ We can also verify the success of the simulation by checking against @ref NDXL_E
 ```c
 #include <stdio.h>
 
+#define NDXL_STATIC
+
 #include "../include/ndxl.h"
 
 // ...
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	int result = ndxlNetworkSimulateDopri(
 		nwk,	// Network to simulate
 		2.5,	// Simulation duration
-		1e-6,	// Absolute tolerance (number of correct decimal places)
-		1e-3,	// Relative tolerance (number of correct digits)
+		1e-6,	// Absolute tolerance (number of correct decimal places); used by all agents whose absolute tolerance is 0
+		1e-3,	// Relative tolerance (number of correct digits); used by all agents whose relative tolerance is 0
 		NULL,	// Time-stops array (forced evaluation times)
 		0,		// Length of time-stops array (must be 0 if time-stops is NULL)
 		cb		// Discrete callback (called once at t = 0, then again after each successful integration step)
@@ -177,7 +183,7 @@ int main(int argc, char** argv)
 	if (result == NDXL_ERR)
 		ndxlPrintError();
 	
-	// ...
+	fclose(f_output);
 	return 0;
 }
 ```
@@ -214,7 +220,7 @@ plt.savefig("states.png", bbox_inches='tight')
 
 ![](@ref states.png)
 
-Congratulations! You have successfully set up and simulated your first network in NDXL.
+Congratulations! You have successfully set up and simulated your first network in `NDXL`.
 The remainder of the examples cover:
 - Multiple agents: @subpage multi
 - Injecting perturbations: @subpage callbacks

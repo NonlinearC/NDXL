@@ -3,12 +3,10 @@
 
 ### The full code for these examples can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/failing-vertices/).
 
-The focal point of NDXL's architecture is its ability to simulate dynamic networks, which we @ref dyntop "outlined earlier".
-This is facilitated by storing the state vector, intermediate stages, slope evaluations, noise matrices, and much more information locally for each agent, rather than in contiguous array over the entire network.
-Unfortunately, this approach makes NDXL slower and more memory intensive than existing software solutions when simulating large static networks; its advantage remains specifically in dynamic networks.
-
-The most important rule to keep in mind when simulating dynamic networks is that of when agents and noise channels in a network can be added, removed, or modified.
-To that end, we distinguish between <b>calculation</b> (something that evolves an agent's state vector) and <b>modification</b> (something that alters the dynamics, noise, `void* params`, or callback of an agent).
+The focal point of `NDXL`'s architecture is its ability to simulate dynamic networks, which we @ref dyntop "outlined earlier".
+This is facilitated first by constructing the network in the reverse order to convention: instead of defining our vertices and edges, then building a static network, we construct the agents directly on a pre-existing network host object.
+Agents can therefore be added during simulation, though there are general guides for "when in a simulation" to do this.
+For clarity on this process, we distinguish between <b>calculation</b> (something that evolves an agent's state vector) and <b>modification</b> (something that alters the dynamics, noise, `void* params`, or callback of an agent).
 
 ### Agent dynamics (@ref NDXLVertexDynamics "NDXLVertexDynamics"; @ref NDXLEdgeDynamics "NDXLEdgeDynamics") and noise functions (@ref NDXLVertexNoise "NDXLVertexNoise"; @ref NDXLEdgeNoise "NDXLEdgeNoise") must ONLY be used for calculation
 These functions are called multiple times per step, because all integration methods have multiple stages, and steps in an adaptive stepping algorithm may fail, triggering a retry with a smaller step.
@@ -46,7 +44,7 @@ Each vertex is then given a unique "upper limit" to their state, uniformly rando
 ```c
 // ...
 
-int dynamics(NDXLVertex* vert, double* dx, const double* x, double t, void* p)
+int dynamics(NDXLVertex* vert, double* dx, double* x, double t, void* p)
 {
 	dx[0] = x[0] * t;
 	return 0;
@@ -54,23 +52,19 @@ int dynamics(NDXLVertex* vert, double* dx, const double* x, double t, void* p)
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
 	NDXLNetwork* nwk = ndxlCreateNetwork(NULL);
 	
 	// Prepare initial state and space for each vertex's `void* params`
 	double x0 = 1.0;
-	double ulim[20];
+	double ulim[10];
 	
 	// Create vertices
 	for (int i = 0; i < 10; i++)
 	{
 		// Define the upper limit
-		ulim[2 * i] = randdbl(0.5, 7.0);
+		ulim[i] = randdbl(0.5, 7.0);
 		
-		// Give each vertex an ID for callback output (see below)
-		ulim[2 * i + 1] = i;
-		
-		ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, ulim + 2 * i);
+		ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, 0.0, 0.0, ulim + i);
 	}
 }
 ```
@@ -83,14 +77,14 @@ To do this, we'll define a vertex callback which destroys its called if this con
 
 int callback(NDXLVertex* vert, double* x, double t, void* p)
 {
-	// Extract limit and ID from `void* params`
+	// Extract limit from `void* params`
 	double limit = ((double*)p)[0];
-	int id = (int)(((double*)p)[1]);
 	
 	if (x[0] >= limit)
 	{
-		printf("Vertex %d destroyed at t = %f\n", id, t);
-		ndxlDestroyVertex(&vert);
+		// We can check "which" vertex was destroyed by accessing its absolute index ("how manieth" vertex in the network's lifetime)
+		printf("Vertex %d destroyed at t = %f\n", ndxlGetVertexIndex(vert), t);
+		ndxlDestroyVertex(vert);
 	}
 	
 	// Importantly, we do not operate on `vert` after it has been destroyed
@@ -107,16 +101,13 @@ We can then set the callback of each vertex either by modifying the creation loo
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Create vertices
 	for (int i = 0; i < 10; i++)
 	{
-		ulim[2 * i] = randdbl(0.5, 7.0);
-		ulim[2 * i + 1] = i;
-		ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, callback, ulim + 2 * i);
+		ulim[i] = randdbl(0.5, 7.0);
+		ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, callback, 0.0, 0.0, ulim + i);
 	}
 }
 ```
@@ -128,21 +119,18 @@ int main(int argc, char** argv)
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Create vertices
 	for (int i = 0; i < 10; i++)
 	{
-		ulim[2 * i] = randdbl(0.5, 7.0);
-		ulim[2 * i + 1] = i;
-		ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, ulim + 2 * i);
+		ulim[i] = randdbl(0.5, 7.0);
+		ndxlCreateVertex(nwk, &x0, 1, dynamics, NULL, NULL, 0, NULL, 0.0, 0.0, ulim + i);
 	}
 	
 	// Assign callbacks
-	for (NDXLVertex* vert = ndxlGetNetworkFirstVertex(nwk); vert; vert = ndxlGetNetworkNextVertex(vert))
-		ndxlSetVertexCallback(vert, callback);
+	for (size_t i = 0; i < ndxlGetNetworkOrder(nwk); i++)
+		ndxlSetVertexCallback(ndxlNetworkVertex(nwk, i), callback);
 }
 ```
 
@@ -155,7 +143,7 @@ Because `callback` is evaluated after each successful time step, a vertex could 
 - But \f$6\f$ is so much larger than \f$5\f$ that it should have been destroyed quite some time before \f$3.7\f$
 
 Ordinarily this is solved with a continuous condition checker e.g., continuous callbacks in Julia's <b>[`DifferentialEquations.jl`](https://docs.sciml.ai/DiffEqDocs/stable/)</b>, or events in Python's <b>[`SciPy`](https://scipy.org/)</b>.
-However, NDXL does not (yet) have a mechanism for this, so we must instead poll the callback on such a small time scale that the time of each vertex's destruction is sufficiently accurate.
+However, `NDXL` does not (yet) have a mechanism for this, so we must instead poll the callback on such a small time scale that the time of each vertex's destruction is sufficiently accurate.
 We could do this in one of two ways:
 
 - Use an adaptive method with time stops at regular intervals
@@ -169,8 +157,6 @@ We will also print the number of vertices in `nwk` afterwards to verify the agen
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	ndxlNetworkSimulateRalston(nwk, 2.0, 1e-3, NULL);

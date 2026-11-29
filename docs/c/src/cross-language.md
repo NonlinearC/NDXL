@@ -1,29 +1,29 @@
 # Cross-Language Interoperability {#crosslang}
-As we eluded to earlier, the architecture of NDXL is designed with two core concepts in mind, namely, maximum user control, and programming language-independence.
-The raw C functions therefore expose many parameters, most of which are unusued most of the time, and the whole API is structured around only primitive and opaque types, making direct usage thereof very verbose.
-For these reasons, the intended use of NDXL is a standalone library that can be imported into and used from other programming languages, with those language-specific bindings handling much of the boilerplate code.
-This page demonstrates this process, using the [Python version](https://pypi.org/project/ndxl/) of NDXL as an example, the source code of which can be found on [GitHub](https://github.com/NonlinearC/NDXL/tree/main/bindings/python).
+As we eluded to earlier, the architecture of `NDXL` is designed with two core concepts in mind, namely, maximum user control, and programming language-independence.
+The raw `C` functions therefore expose many parameters, most of which are unusued most of the time, and the whole API is structured around only primitive and opaque types, making direct usage thereof very verbose.
+For these reasons, the intended use of `NDXL` is a standalone library that can be imported into and used from other programming languages, with those language-specific bindings handling much of the boilerplate code.
+This page demonstrates this process, using the <b>[`Python` version](https://pypi.org/project/ndxl/)</b> of `NDXL` as an example, the source code of which can be found on <b>[GitHub](https://github.com/NonlinearC/NDXL/tree/main/bindings/python)</b>.
 
 \note To avoid clutter and repetition, we will not show every file and function in the library. Instead, we stick to core concepts, design philosophy, and the basics of the "how to import" procedure.
 
 ## Design Framework
-To import NDXL into another programming language, we need a foreign library interface in that language that handles external library loading, symbol exposure, and data type conversion.
-This interface is usually in the form of language-specific functionality (e.g., `dllimport` in C/C++), or a package that mediates the operations (e.g., [ctypes](https://docs.python.org/3/library/ctypes.html) in Python; [Libdl](https://docs.julialang.org/en/v1/stdlib/Libdl/) in Julia).
+To import `NDXL` into another programming language, we need a foreign library interface in that language that handles external library loading, symbol exposure, and data type conversion.
+This interface is usually in the form of language-specific functionality (e.g., `dllimport` in `C/C++`), or a package that mediates the operations (e.g., <b>[ctypes](https://docs.python.org/3/library/ctypes.html)</b> in `Python`; <b>[Libdl](https://docs.julialang.org/en/v1/stdlib/Libdl/)</b> in Julia).
 We then make use of the interface to
 
-- Define the opaque types and function signatures exported in NDXL
+- Define the opaque types and function signatures exported in `NDXL`
 - Construct wrapper classes that operate on the memory held by the opaque objects
 - Construct wrapper functions that interface with the API functions using the wrapper classes
 - Export the wrapper classes and functions as a more user-friendly interface so the user does not concern about things like memory management
 
-\note Perhaps most crucially, because NDXL manages its own memory, we do not want our wrapper classes "managing" the underlying memory so much as "simply using" it. We distinguish between the destructor of a wrapper class, which simply releases its handle on the underlying object memory, and the C destructor of the object itself e.g., @ref ndxlDestroyNetwork().
+\note Perhaps most crucially, because `NDXL` manages its own memory, we do not want our wrapper classes "managing" the underlying memory so much as "simply using" it. We distinguish between the destructor of a wrapper class, which simply releases its handle on the underlying object memory, and the `C` destructor of the object itself e.g., @ref ndxlDestroyNetwork().
 
-Almost always will the dynamic versions (`NDXL.dll`, `libNDXL.so`, `libNDXL.dylib`) of NDXL be used from the foreign library interface.
-Since NDXL supports Windows, Unix, and x86-64 macOS operating systems, we also need to detect the operating system and load the corresponding library file.
+Almost always will the dynamic versions (`NDXL.dll`, `libNDXL.so`, `libNDXL.dylib`) of `NDXL` be used from the foreign library interface.
+Since `NDXL` supports Windows, Unix, and x86-64 macOS operating systems, we also need to detect the operating system and load the corresponding library file.
 The wrapper code is ideally platform independent maintatining NDXL's "write once, run anywhere" design semantic.
 
 ## Loading the Library
-In Python, we make use of the `pathlib` and `platform` libraries to detect, respectively
+In `Python`, we make use of the `pathlib` and `platform` libraries to detect, respectively
 
 - Where on the computer we are (path)
 - What operating system is currently running
@@ -53,7 +53,7 @@ lib = ctypes.CDLL(str(_cwd / "lib" / libname))
 ```
 
 Since we're in `core.py`, this is the ideal place to put all "core library functionality" such as error codes and opaque object definitions.
-We use `ctypes.Structure` to define a C `struct`, but leave the corresponding Python class empty to indicate its definition is opaque.
+We use `ctypes.Structure` to define a `C struct`, but leave the corresponding `Python` class empty to indicate its definition is opaque.
 We then create the "pointer to object" types using `ctypes.POINTER` on the empty classes.
 
 ```python
@@ -65,7 +65,7 @@ NDXL_ARG_ERR	= 2
 NDXL_SIM_ERR	= 3
 
 
-# NDXL object definitions
+# `NDXL` object definitions
 class NDXLNetwork(ctypes.Structure): pass
 NDXLNetwork_p = ctypes.POINTER(NDXLNetwork)
 
@@ -84,7 +84,7 @@ However, `ctypes` knows only of the functions' existence, not their signatures o
 We must specify these by setting each function's `restype` (return type) and `argtypes` (parameters) properties.
 
 ```python
-# NDXL core functions
+# `NDXL` core functions
 lib.ndxlGetLastErrorCode.restype = ctypes.c_int
 lib.ndxlGetLastErrorCode.argtypes = []
 
@@ -104,7 +104,7 @@ lib.ndxlInit.restype = ctypes.c_int
 lib.ndxlInit.argtypes = []
 ```
 
-Of course, we do not want to use these functions with pure C types like `const char*`, but with Python types like `str`.
+Of course, we do not want to use these functions with pure `C` types like `const char*`, but with `Python` types like `str`.
 This is where our wrapper functions come in, mediating the translation between the languages.
 
 ```python
@@ -129,9 +129,9 @@ def raise_error(code, msg):
 ```
 
 ## Defining Class-Specific Functions
-The files `network.py`, `channel.py`, `vertex.py`, and `edge.py` each define their own wrapper classes for the corresponding NDXL objects.
+The files `network.py`, `channel.py`, `vertex.py`, and `edge.py` each define their own wrapper classes for the corresponding `NDXL` objects.
 They begin by specifying the `restype` and `argtypes` properties of each function pertaining to the eventual wrapper object; basically, whatever is in `ndxl_network.h` will have a corresponding `ctypes` signature and wrapper in `network.py`, and so forth.
-Again, to avoid clutter, we will only show a few functions here, but the design philosophy remains the same throughout all the Python wrapper files.
+Again, to avoid clutter, we will only show a few functions here, but the design philosophy remains the same throughout all the `Python` wrapper files.
 
 ```python
 from __future__ import annotations
@@ -149,7 +149,7 @@ lib.ndxlCreateNetwork.restype = NDXLNetwork_p
 lib.ndxlCreateNetwork.argtypes = [ctypes.c_void_p]
 
 lib.ndxlDestroyNetwork.restype = ctypes.c_int
-lib.ndxlDestroyNetwork.argtypes = [ctypes.POINTER(NDXLNetwork_p)]
+lib.ndxlDestroyNetwork.argtypes = [NDXLNetwork_p]
 
 # ^^^^^ Constructor and destructor | getters vvvvv
 
@@ -162,29 +162,20 @@ lib.ndxlGetNetworkParams.argtypes = [NDXLNetwork_p]
 lib.ndxlGetNetworkTime.restype = ctypes.c_double
 lib.ndxlGetNetworkTime.argtypes = [NDXLNetwork_p]
 
-lib.ndxlGetNetworkVertices.restype = ctypes.c_int
-lib.ndxlGetNetworkVertices.argtypes = [NDXLNetwork_p, ctypes.POINTER(NDXLVertex_p)]
-
 # ^^^^^ Getters | setters vvvvv
 
 lib.ndxlSetNetworkParams.restype = ctypes.c_int
 lib.ndxlSetNetworkParams.argtypes = [NDXLNetwork_p, ctypes.c_void_p]
 
-# ^^^^^ Setters | traversal vvvvv
+# ^^^^^ Setters | functions vvvvv
 
-lib.ndxlGetNetworkFirstVertex.restype = NDXLVertex_p
-lib.ndxlGetNetworkFirstVertex.argtypes = [NDXLNetwork_p]
+lib.ndxlNetworkVertex.restype = NDXLVertex_p
+lib.ndxlNetworkVertex.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
 
-lib.ndxlGetNetworkLastVertex.restype = NDXLVertex_p
-lib.ndxlGetNetworkLastVertex.argtypes = [NDXLNetwork_p]
+lib.ndxlNetworkVertexByIndex.restype = NDXLVertex_p
+lib.ndxlNetworkVertexByIndex.argtypes = [NDXLNetwork_p, ctypes.c_size_t]
 
-lib.ndxlGetNetworkNextVertex.restype = NDXLVertex_p
-lib.ndxlGetNetworkNextVertex.argtypes = [NDXLVertex_p]
-
-lib.ndxlGetNetworkPreviousVertex.restype = NDXLVertex_p
-lib.ndxlGetNetworkPreviousVertex.argtypes = [NDXLVertex_p]
-
-# ^^^^^ Traversal | simulation vvvvv
+# ^^^^^ Functions | simulation vvvvv
 
 lib.ndxlNetworkSimulateRalston.restype = ctypes.c_int
 lib.ndxlNetworkSimulateRalston.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.c_double, NDXLNetworkCallback]
@@ -202,7 +193,7 @@ lib.ndxlNetworkSimulateRadau.argtypes = [NDXLNetwork_p, ctypes.c_double, ctypes.
 ```
 
 This is where the personal flavour element of wrapper library design comes in: one needs to decide how and when to call constructors, destructors, iterators, etc, so that the interface remains memory safe but intuitive.
-For example, because agents and noise channels in NDXL all belong to a particular host network, we made the network class in Python responsible for:
+For example, because agents and noise channels in `NDXL` all belong to a particular host network, we made the network class in `Python` responsible for:
 
 - Creating agents and noise channels
 - Storing created objects so that the user can ignore constructor return values
@@ -279,7 +270,7 @@ The `methods` interface allows the user to pass either a `simulationmethod` dire
 The `network` class can now be designed.
 The constructor takes in a raw @ref NDXLNetwork pointer and its corresponding `void* params` for reasons we will see later with callbacks.
 It also registers the network with the class' internal `nwkdict` dictionary, but only if the pointer does not exist yet.
-The destructor then simply releases handles on the underlying C memory, in line with the design choice of "memory ownership" vs "memory usage".
+The destructor then simply releases handles on the underlying `C` memory, in line with the design choice of "memory ownership" vs "memory usage".
 Networks are created using an external factory function, `create_network()`.
 
 ```python
@@ -307,7 +298,7 @@ def create_network(args=None):
 	return network(lib.ndxlCreateNetwork(_pptr), _pptr)
 ```
 
-We then define some comparison dunder methods so we can do C-like comparisons between network pointers, and stringify dunder methods for printing the class to an output stream.
+We then define some comparison dunder methods so we can do `C`-like comparisons between network pointers, and stringify dunder methods for printing the class to an output stream.
 
 ```python
 	def __bool__(self):
@@ -333,7 +324,7 @@ We then define some comparison dunder methods so we can do C-like comparisons be
 		return f"NDXL network\n============\n\nVertices (order): {lib.ndxlGetNetworkOrder(self._Int_ptr)}\nEdges (size): {lib.ndxlGetNetworkSize(self._ptr)}\nTime: {lib.ndxlGetNetworkTime(self._ptr)}\n"
 ```
 
-We also provide some class management methods for handling the pointers and internal errors stored/raised by NDXL.
+We also provide some class management methods for handling the pointers and internal errors stored/raised by `NDXL`.
 
 \warning These methods should <b>NEVER</b> be called by the user, as they are purely for internal resource management.
 
@@ -356,7 +347,7 @@ We also provide some class management methods for handling the pointers and inte
 ```
 
 ## Class Properties and Object Constructors
-Most of the getter and setter functions, and the destructor `destroy()`, interface with and return values directly from the C API, while the traversal functions simply wrap the traversed objects in the Python classes.
+Most of the getter and setter functions, and the destructor `destroy()`, interface with and return values directly from the `C` API, while the traversal functions simply wrap the traversed objects in the `Python` classes.
 
 ```python
 @property
@@ -369,22 +360,6 @@ Most of the getter and setter functions, and the destructor `destroy()`, interfa
 		del self._pptr
 		del self._params
 		return _res
-
-	@property
-	def first_vertex(self):
-		from .vertex import vertex
-		_vert = lib.ndxlGetNetworkFirstVertex(self._ptr)
-		if _vert:
-			return vertex(_vert, lib.ndxlGetVertexParams(_vert))
-		return None
-
-	@property
-	def last_vertex(self):
-		from .vertex import vertex
-		_vert = lib.ndxlGetNetworkLastVertex(self._ptr)
-		if _vert:
-			return vertex(_vert, lib.ndxlGetVertexParams(_vert))
-		return None
 
 	@property
 	def order(self):
@@ -401,26 +376,18 @@ Most of the getter and setter functions, and the destructor `destroy()`, interfa
 	@property
 	def vertices(self):
 		from .vertex import vertex
-		_vert = lib.ndxlGetNetworkFirstVertex(self._ptr)
-		while _vert:
-			yield vertex(_vert, lib.ndxlGetVertexParams(_vert))
-			_vert = lib.ndxlGetNetworkNextVertex(_vert)
-
-	@property
-	def vertex_list(self):
-		return list(self.vertices)
+		_nv = lib.ndxlGetNetworkOrder(self._ptr)
+		_verts = np.empty(_nv, dtype=vertex)
+		for i in range(_nv):
+			_vert = ndxlNetworkVertex(self._ptr, i)
+			_verts[i] = vertex(_vert, lib.ndxlGetVertexParams(_vert))
 ```
 
-The `vertices` and `vertex_list` functions serve similar but distinct purposes: the former is a Python generator that iterates over the vertices in a network, evaluating each "next" vertex only when needed.
-This is useful for operating on each vertex in sequence, but <b>should not be used for destroying vertices</b>, as this will invalidate the underlying pointer and cause @ref ndxlGetNetworkNextVertex "`ndxlGetNetworkNextVertex(_vert)`" to fail.
-The latter is a fully evaluated Python list containing the vertex objects, useful for grabbing a list once and then performing repeated operations on them.
-For destroying vertices in sequence, the list should be used instead of the generator, as the list does not rely on getting the "next" vertex pointer.
-
 Creating vertices is done through the network's `create_vertex()` method, which registers the vertex with its internal `_vdict` dictionary.
-The constructor also handles shaped and complex input arrays, and links the `dynamics`, `noise`, and `callback` functions of the vertex respectively to the Python dispatch functions `_vfunc_bridge`, `_vnoise_bridge`, and `_vcb_bridge` (see `vertex.py` in the [source code](https://github.com/NonlinearC/NDXL/tree/main/bindings/python)).
+The constructor also handles shaped and complex input arrays, and links the `dynamics`, `noise`, and `callback` functions of the vertex respectively to the `Python` dispatch functions `_vfunc_bridge`, `_vnoise_bridge`, and `_vcb_bridge` (see `vertex.py` in the <b>[source code](https://github.com/NonlinearC/NDXL/tree/main/bindings/python)</b>).
 
 ```python
-def create_vertex(self, state=None, dynamics=None, noise=None, channels=None, cb=None, args=None, cplx=False):
+def create_vertex(self, state=None, dynamics=None, noise=None, channels=None, cb=None, atol=0., rtol=0., args=None, cplx=False):
 		from .vertex import vertex, _vfunc_bridge, _vnoise_bridge, _vcb_bridge, NoneVFn, NoneVNz, NoneVCb
 		_state = None
 		_nstate = 1
@@ -453,7 +420,7 @@ def create_vertex(self, state=None, dynamics=None, noise=None, channels=None, cb
 			_nchannels = len(_carr)
 			_cn = (NDXLChannel_p * _nchannels)(*_carr)
 		_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([dynamics, noise, cb, _cplx, _sstate, _args])), ctypes.c_void_p)
-		_vert = vertex(lib.ndxlCreateVertex(self._ptr, _state, _nstate, NoneVFn if dynamics is None else _vfunc_bridge, NoneVNz if noise is None else _vnoise_bridge, _cn, _nchannels, NoneVCb if cb is None else _vcb_bridge, _pptr), _pptr)
+		_vert = vertex(lib.ndxlCreateVertex(self._ptr, _state, _nstate, NoneVFn if dynamics is None else _vfunc_bridge, NoneVNz if noise is None else _vnoise_bridge, _cn, _nchannels, NoneVCb if cb is None else _vcb_bridge, atol, rtol, _pptr), _pptr)
 		self._vdict[_vert._Int_ptr] = _vert
 		return _vert
 ```
@@ -462,7 +429,7 @@ Of course, error checking and input validation are yet to be added, as this is s
 Vertices can then be destroyed using their own `destroy()` destructors.
 
 ## Simulation
-The final method we will show is the network's `simulate()` method, illustrating how method-specific keyword arguments are handled, and how the interface makes usage far simpler and less verbose than in C.
+The final method we will show is the network's `simulate()` method, illustrating how method-specific keyword arguments are handled, and how the interface makes usage far simpler and less verbose than in `C`.
 
 ```python
 def simulate(self, tspan, method=None, **simkwargs):
@@ -470,7 +437,7 @@ def simulate(self, tspan, method=None, **simkwargs):
 		if (not isinstance(tspan, float)) and (not isinstance(tspan, int)):
 			raise TypeError(f"Expected numeric value for tspan, got {tspan} of type {type(tspan)}.")
 
-		# Use DOPRI method by default, ensure passed method is one of the NDXL options
+		# Use DOPRI method by default, ensure passed method is one of the `NDXL` options
 		if method is None:
 			_method = methods.dopri
 		elif isinstance(method, simulationmethod):
@@ -522,9 +489,9 @@ def simulate(self, tspan, method=None, **simkwargs):
 		# Run simulation
 		self._params[0] = _cb
 		if _method.static:
-			_result = _method.func(self._ptr, tspan, _step, NoneNCb if _cb is None else _network_bridge)
+			_result = _method.func(self._ptr, tspan, _step, NoneNCb if _cb is None else _ncb_bridge)
 		else:
-			_result = _method.func(self._ptr, tspan, _atol, _rtol, _tstops, _nstops, NoneNCb if _cb is None else _network_bridge)
+			_result = _method.func(self._ptr, tspan, _atol, _rtol, _tstops, _nstops, NoneNCb if _cb is None else _ncb_bridge)
 		if self._params[-2] is not None:
 			_err = self._params[-2]
 			self._params[-2] = None
@@ -535,12 +502,12 @@ def simulate(self, tspan, method=None, **simkwargs):
 		return _result
 ```
 
-The `_network_bridge` is a dispatcher function similar to what we saw previously with `_vfunc_bridge` and `_vcb_bridge`.
-Dispatcher functions analyse the calling object and its `void* params` for the Python-specific code to call (hence the verbose `_args` created in `create_network()`), creating a common function pointer that all the C objects use and avoiding overhead for multiple functions in Python.
+The `_ncb_bridge` is a dispatcher function similar to what we saw previously with `_vfunc_bridge` and `_vcb_bridge`.
+Dispatcher functions analyse the calling object and its `void* params` for the `Python`-specific code to call (hence the verbose `_args` created in `create_network()`), creating a common function pointer that all the `C` objects use and avoiding overhead for multiple functions in `Python`.
 
 ```python
 @NDXLNetworkCallback
-def _network_bridge(nwk, time, args):
+def _ncb_bridge(nwk, time, args):
 	_n = network(nwk, args)
 	try:
 		_meta = ctypes.cast(args, ctypes.POINTER(ctypes.py_object)).contents.value
@@ -554,8 +521,8 @@ def _network_bridge(nwk, time, args):
 		return -1
 ```
 
-We can see here the importance of `void* params` for storing all the object's metadata, as well as the return value for indicating an external failure in the Python function.
-Assuming you have created a network in Python, simulating it is now as easy as calling any of:
+We can see here the importance of `void* params` for storing all the object's metadata, as well as the return value for indicating an external failure in the `Python` function.
+Assuming you have created a network in `Python`, simulating it is now as easy as calling any of:
 
 ```python
 nwk.simulate(10.)

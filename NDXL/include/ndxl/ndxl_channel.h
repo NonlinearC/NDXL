@@ -21,7 +21,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup channel_creation Constructor and Destructor
+ * @defgroup channel_creation Channel Constructor and Destructor
  * @ingroup ndxl_channel
  * @brief Functions for creating and destroying noise channels.
  *
@@ -92,7 +92,7 @@ _NDXLIMP_ const int _CDECL ndxlDestroyChannel(
 
 
 /**
- * @defgroup channel_getters Getters
+ * @defgroup channel_getters Channel Getters
  * @ingroup ndxl_channel
  * @brief Getter functions for querying noise channel properties.
  *
@@ -216,7 +216,7 @@ _NDXLIMP_ const size_t _CDECL ndxlGetChannelVertexDimension(
 
 
 /**
- * @defgroup channel_setters Setters
+ * @defgroup channel_setters Channel Setters
  * @ingroup ndxl_channel
  * @brief Setter functions for updating channel properties.
  *
@@ -255,7 +255,7 @@ _NDXLIMP_ const int _CDECL ndxlSetChannelParams(
 
 
 /**
- * @defgroup channel_functions Functions
+ * @defgroup channel_functions Channel Functions
  * @ingroup ndxl_channel
  * @brief Functions for operating on noise channels.
  *

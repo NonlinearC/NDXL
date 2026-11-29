@@ -25,7 +25,7 @@ Generally speaking, the differential equations governing a network's dynamics ca
 - Delayed (the current time derivative of one agent depends on a past state of another agent): see @ref delays
 - Higher order (second, third, fourth, etc time derivatives): see @ref higherorder
 
-NDXL is built to simulate networks whose dynamics are any combination of the above, as shown in the @ref examples section.
+`NDXL` is built to simulate networks whose dynamics are any combination of the above, as shown in the @ref examples section.
 Simulation is done by means of numerical integration, which is detailed in the @ref integration section below.
 
 ### How many agents can a network have?
@@ -33,7 +33,7 @@ Theoretically, an infinite amount.
 
 In practice, software is limited by hardware, particularly RAM.
 Larger networks also take longer to simulate because the effective size of the network state vector grows proportional to the number of agents therein.
-In NDXL, the theoretical limit is around 10<sup>8</sup> nodes, though this will require a substantial amount of RAM (on the order of terrabytes).
+In `NDXL`, the theoretical limit is around 10<sup>8</sup> nodes, though this will require a substantial amount of RAM (on the order of terrabytes).
 
 ### Can the number of agents in a network change?
 Theoretically, yes.
@@ -42,7 +42,7 @@ In practice, this is often impossible (or at least, exceedingly difficult), so n
 The reason for this is that agent state vectors are combined into one large, contiguous state vector, and the network dynamics are written as a set of differential equations over that one vector.
 This means that once the network is defined, its layout in memory is fixed, and the whole network state vector is passed to a dedicated differential equation solver (see @ref integration).
 
-NDXL targets this gap in numerical simulation specifically, by implementing custom integrator logic that operates over individual agents' satte vectors, rather than the whole network at once.
+`NDXL` targets this gap in numerical simulation specifically, by implementing custom integrator logic that operates over individual agents' satte vectors, rather than the whole network at once.
 This allows vertices and edges to be added, removed, and reconfigured during simulation, resulting in a @ref dyntop "Dynamic Topology".
 
 ### Can agent dynamics change during simulation?
@@ -53,7 +53,7 @@ NDXL's @ref dyntop approach makes this process seamless; one simply updates the 
 
 ## Numerical Integration {#integration}
 Complex network simulation is achieved by numerically solving (integrating) the differential equations governing the dynamics of a network's agents.
-One of the most widely used strategies for this - and the one that NDXL adopts - is the Runge-Kutta family of differential equation solvers.
+One of the most widely used strategies for this - and the one that `NDXL` adopts - is the Runge-Kutta family of differential equation solvers.
 These methods approximate the solution to the initial value problem \f$\frac{d\vec{Y}}{dt} = \vec{f}(\vec{Y},~t);~\vec{Y}(t=t_0)=\vec{Y}_0\f$ as
 
 \f[
@@ -85,13 +85,13 @@ They are best suited for simulations where the time scale matters for simulating
 Methods that alter \f$h\f$ each step are called adaptive stepping methods, and increase (decrease) \f$h\f$ if the error is low (high).
 Accuracy of a high-order solution is assumed, while a lower-order solution estimates the local error based on user-defined absolute (number of correct decimal places) and relative (number of correct digits) tolerances.
 They are best suited for most simulations, but do not guarantee any particular time point will be evaluated, making discrete callback based events difficult to incorporate.
-In NDXL, this problem is tackled by passing an array of "time stops" to an adaptive solver, which is a list of time points the solver must evaluate.
+In `NDXL`, this problem is tackled by passing an array of "time stops" to an adaptive solver, which is a list of time points the solver must evaluate.
 
 ### Explicit methods {#meth-explicit}
 If \f$A\f$ is strictly lower triangular, the method is said to be explicit, as each $\vec{K}_i$ can be calculated before moving on to $\vec{K}_{i+1}$.
-Each agent's \f$\vec{K}_i\f$ must be evaluated before computing any agent's \f$\vec{K}_{i+1}\f$, which in NDXL, is handled by storing the most recently computed intermediate stage for each agent separately, then updating the state that is exposed to other agents after all agents have been iterated over (see e.g., @ref ndxlGetVertexNeighbourState(), @ref ndxlGetEdgeRelativeState()).
+Each agent's \f$\vec{K}_i\f$ must be evaluated before computing any agent's \f$\vec{K}_{i+1}\f$, which in `NDXL`, is handled by storing the most recently computed intermediate stage for each agent separately, then updating the state that is exposed to other agents after all agents have been iterated over (see e.g., @ref ndxlGetVertexNeighbourState(), @ref ndxlGetEdgeRelativeState()).
 Explicit methods are computationally efficient, and are suitable for low to moderately stiff dynamics.
-The explicit methods currently implemented in NDXL are:
+The explicit methods currently implemented in `NDXL` are:
 
 - Ralston's static fourth-order method @ref ndxlNetworkSimulateRalston
 - Nystr&ouml;m's static fifth-order method @ref ndxlNetworkSimulateNystrom
@@ -102,7 +102,7 @@ The explicit methods currently implemented in NDXL are:
 Runge-Kutta methods where \f$A\f$ is not lower triangular are called implicit methods, and in these cases each \f$\vec{K}\f$ cannot be solved analytically, because they depend on each other simultaneously.
 Instead, the \f$\vec{K}_i\f$ are approximated over the entire network simultaneously using root-finding algorithms like Newton-Raphson iteration; then the intermediate states exposed by agents in this case correspond to the intermediate stage equations after each Newton-Raphson step.
 Implicit methods are favourable when the system dynamics exhibit highly stiff behaviour, but they are more computationally expensive than their explicit counterparts.
-NDXL currently only implements one implicit method:
+`NDXL` currently only implements one implicit method:
 
 - Radau IIA adaptive fifth-order method with third-order error estimate @ref ndxlNetworkSimulateRadau
 
@@ -113,7 +113,7 @@ Here, the strong order measures how fast an individual simulated path approaches
 
 Numerically solving SDEs is further categorised into two classifications, namely, the Stratonovich and It&ocirc; interpretations.
 The former preserves the chain rule of ordinary calculus, and is hence preferred in physics and engineering applications, while the latter preserves the martingale property, making it more suited to applications like financial analytics.
-The stochastic methods currently implemented in NDXL are:
+The stochastic methods currently implemented in `NDXL` are:
 
 - Euler and Maruyama's static It&ocirc; method of strong order 0.5 @ref ndxlNetworkSimulateEuler
 - Heun and Euler's adaptive Stratonovich method of strong order 1 with strong order 0.5 error estimate @ref ndxlNetworkSimulateHeun

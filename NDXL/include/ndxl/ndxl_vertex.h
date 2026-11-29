@@ -128,7 +128,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup vertex_creation Constructor and Destructor
+ * @defgroup vertex_creation Vertex Constructor and Destructor
  * @ingroup ndxl_vertex
  * @brief Functions for creating and destroying vertices.
  *
@@ -228,7 +228,7 @@ _NDXLIMP_ const int _CDECL ndxlDestroyVertex(
 
 
 /**
- * @defgroup vertex_getters Getters
+ * @defgroup vertex_getters Vertex Getters
  * @ingroup ndxl_vertex
  * @brief Getter functions for querying vertex properties
  *
@@ -621,7 +621,7 @@ _NDXLIMP_ const double _CDECL ndxlGetVertexTime(
 
 
 /**
- * @defgroup vertex_setters Setters
+ * @defgroup vertex_setters Vertex Setters
  * @ingroup ndxl_vertex
  * @brief Setter functions for updating vertex properties.
  *
@@ -739,7 +739,7 @@ _NDXLIMP_ const int _CDECL ndxlSetVertexParams(
 
 
 /**
- * @defgroup vertex_functions Functions
+ * @defgroup vertex_functions Vertex Functions
  * @ingroup ndxl_vertex
  * @brief Functions for operating on vertices.
  *

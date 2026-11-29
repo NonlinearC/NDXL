@@ -1,6 +1,6 @@
-# Installation {#installation}
+# Acquiring {#installation}
 
-NDXL can be obtained from the library's <b>[GitHub repository](https://github.com/NonlinearC/NDXL/tree/main/NDXL)</b>.
+`NDXL` can be obtained from the library's <b>[GitHub repository](https://github.com/NonlinearC/NDXL/tree/main/NDXL)</b>.
 The `C/C++` header files are located inside the `include` folder, and the precompiled libraries are located inside the `lib` folder.
 Copy these folders directly into the working directory of your project, which we will assume has the following structure:
 
@@ -86,7 +86,7 @@ digraph FileStructure {
 }
 @enddot
 
-In `main.c`, we will define a minimal working program calling @ref ndxlInit(), which <b>must</b> be called before using any NDXL functionality.
+In `main.c`, we will define a minimal working program calling @ref ndxlInit(), which <b>must</b> be called before using any `NDXL` functionality.
 
 ```c
 #include "../include/ndxl.h"
@@ -114,13 +114,13 @@ $(CoreLibraryDependencies);%(AdditionalDependencies)
 ```
 
 If your project uses other libraries, they will likely already be linked here too.
-Add NDXL.lib to the end preceeded by a semicolon:
+Add `NDXL.lib` to the end preceeded by a semicolon:
 
 ```
 $(CoreLibraryDependencies);%(AdditionalDependencies);NDXL.lib
 ```
 
-If the field is empty, simply set it to ```NDXL.lib```, then click onto another field so that Visual Studio processes the input.
+If the field is empty, simply set it to `NDXL.lib`, then click onto another field so that Visual Studio processes the input.
 
 ### Linking against the static version (.lib)
 Again under "Linker", navigate to "General", and search for the "Additional Library Directories" field.
@@ -132,7 +132,7 @@ $(ProjectDir)lib\x64\Static\
 
 If the field contains next, click the drop-down arrow on the right, then click <Edit...>.
 In the window that pops up click the icon showing a folder with a star ("New Line"), then paste the above text in that line, and click "OK".
-Finally, click the "C/C++" dropdown on the left, and navigate to the "Preprocessor" tab.
+Finally, click the "`C/C++`" dropdown on the left, and navigate to the "Preprocessor" tab.
 Under "Preprocessor Definitions", add:
 
 ```
@@ -140,7 +140,7 @@ NDXL_STATIC
 ```
 
 As before, if this field already contains text, append a semicolon before adding the above text.
-Click "OK" in the bottom right of the "Properties" window, and, assuming your file structure is correctly reflected in MSVC, the static version of NDXL should be successfully linked.
+Click "OK" in the bottom right of the "Properties" window, and, assuming your file structure is correctly reflected in MSVC, the static version of `NDXL` should be successfully linked.
 
 Alternatively, in your source code file, you can add the preprocessor definition before including the library:
 
@@ -176,7 +176,7 @@ user@pc:~$ cd path/to/my-project
 
 Always remember to link against the standard math library `-lm`.
 
-### Linking against the static version (.a) on Unix
+### Linking against the static version (.a)
 In your source code file, add the `NDXL_STATIC` preprocessor definition before including the library:
 
 ```c
@@ -191,31 +191,25 @@ int main(int argc, char** argv)
 }
 ```
 
-Then in your terminal, type:
+Then in your terminal, depending on your operating system:
 
-```
-gcc -o my-project.out src/main.c -Llib/Unix/Static -lNDXL -lm
-```
+- Windows: ```gcc -o my-project.exe src/main.c -Llib/x64/Static -lNDXL -lm```
+- Unix (e.g. Linux): ```gcc -o my-project.out src/main.c -Llib/Unix/Static -lNDXL -lm```
+- macOS x86-64: ```gcc -o my-project.out src/main.c -Llib/macOS/Static -lNDXL -lm```
+- Note that arm64 macOS (Apple M1, M2, etc) are currently <b>unsupported</b>.
 
-if on a Unix-like system such as Linux, or
+### Linking against the dynamic version (.so/.dylib)
+In your terminal, depending on your operating system:
 
-```
-gcc -o my-project.out src/main.c -Llib/x64/Static -lNDXL -lm
-```
+- Windows: ```gcc -o my-project.exe src/main.c -Llib/x64/Dynamic -lNDXL -lm```
+- Unix (e.g. Linux): ```gcc -o my-project.out src/main.c -Llib/Unix/Dynamic -lNDXL -lm```
+- macOS x86-64: ```gcc -o my-project.out src/main.c -Llib/macOS/Dynamic -lNDXL -lm```
+- Note that arm64 macOS (Apple M1, M2, etc) are currently <b>unsupported</b>.
 
-if on Windows.
-
-### Linking against the dynamic version (.so)
-In your terminal, type:
-
-```
-gcc -o my-project.out src/main.c -Llib/Unix/Dynamic -lNDXL -lm
-```
-
-Ensure that `libNDXL.so` is discoverable by your runtime loader when you execute the program.
+Ensure that the dynamic library (`ndxl.dll`, `libNDXL.so`, `libNDXL.dylib`) is discoverable by your runtime loader when you execute the program.
 The easiest way to do this is to copy the file into the same directory as `my-project.out` and run the executable from that directory.
 
 ## References
-For a detailed guide on linking libraries in `MSVC`, see the [MSVC documentation](https://learn.microsoft.com/en-us/cpp/build/walkthrough-creating-and-using-a-static-library-cpp?view=msvc-170).
+For a detailed guide on linking libraries in `MSVC`, see the <b>[MSVC documentation](https://learn.microsoft.com/en-us/cpp/build/walkthrough-creating-and-using-a-static-library-cpp?view=msvc-170)</b>.
 
-For a detailed guide on linking libraries in `gcc`, see the [gcc website](https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html).
+For a detailed guide on linking libraries in `gcc`, see the <b>[gcc website](https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html)</b>.

@@ -22,7 +22,7 @@ int swing(NDXLVertex* node, double* dTheta, double* Theta, double t, void* param
 	return 0;
 }
 
-// Discrete callback on edges; we will use the same "indexing" idea as the @ref failvert example
+// Modify the discrete callback to add the generator and new power lines
 int edge_cb(NDXLEdge* edge, double* A, double t, void* params)
 {
 	NDXLNetwork* grid = ndxlGetEdgeNetwork(edge);
@@ -155,5 +155,6 @@ int main(int argc, char** argv)
 			break;
 	}
 	
+	fclose(f_output);
 	return 0;
 }

@@ -24,14 +24,14 @@ To further emphasise heterogeneity, the second vertex has a two-element state ve
 As before, we simply define the different equations in separate dynamics functions.
 
 ```c
-int dyn1(NDXLVertex* v1, double* dx1, const double* x1, double t, void* p)
+int dyn1(NDXLVertex* v1, double* dx1, double* x1, double t, void* p)
 {
 	double A = *(double*)p;
 	dx1[0] = A * x1[0] * t;
 	return 0;
 }
 
-int dyn2(NDXLVertex* v2, double* dx2, const double* x2, double t, void* p)
+int dyn2(NDXLVertex* v2, double* dx2, double* x2, double t, void* p)
 {
 	double B = ((double*)p)[0];
 	double D = ((double*)p)[1];
@@ -40,7 +40,7 @@ int dyn2(NDXLVertex* v2, double* dx2, const double* x2, double t, void* p)
 	return 0;
 }
 
-int dyn3(NDXLVertex* v3, double* dx3, const double* x3, double t, void* p)
+int dyn3(NDXLVertex* v3, double* dx3, double* x3, double t, void* p)
 {
 	// Piecewise function
 	if (t >= 1.0)
@@ -59,8 +59,6 @@ In `main()`, the vertices can either be assigned the dynamics functions as we ha
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Create extra parameters in a single array which we will offset for the `void* params`
@@ -74,12 +72,12 @@ int main(int argc, char** argv)
 	
 	// Vertex 3 shall have the initial condition x3_0 = 0, so we can simply pass NULL for the state vector
 	// Technically, we must then also pass a "state vector size" of 1 to create a scalar
-	// However, NDXL enforces a minimum size of 1, so even passing 0 for the length would give the desired result
+	// However, `NDXL` enforces a minimum size of 1, so even passing 0 for the length would give the desired result
 	
 	// Sine ABD is already a double*, we can use pointer arithmetic to get the position in ABD where the `void* params` of vertices 1 and 2 are
-	ndxlCreateVertex(nwk, &x1_0, 1, dyn1, NULL, NULL, 0, NULL, ABD);
-	ndxlCreateVertex(nwk, x2_0, 2, dyn2, NULL, NULL, 0, NULL, ABD + 1);
-	ndxlCreateVertex(nwk, NULL, 1, dyn3, NULL, NULL, 0, NULL, NULL);
+	ndxlCreateVertex(nwk, &x1_0, 1, dyn1, NULL, NULL, 0, NULL, 0.0, 0.0, ABD);
+	ndxlCreateVertex(nwk, x2_0, 2, dyn2, NULL, NULL, 0, NULL, 0.0, 0.0, ABD + 1);
+	ndxlCreateVertex(nwk, NULL, 1, dyn3, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
 	
 	return 0;
 }
@@ -94,16 +92,14 @@ The only caveat is to ensure we pass 2 for the size of vertex 2's state vector, 
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Create three empty, stateless, static vertices
 	// For vertices 1 and 3, a state size of 0 or 1 both result in a zero-vector of length 1
 	// For vertex 2, we MUST specify the size to be 2
-	NDXLVertex* v1 = ndxlCreateVertex(nwk, NULL, 0, NULL, NULL, NULL, 0, NULL, NULL);
-	NDXLVertex* v2 = ndxlCreateVertex(nwk, NULL, 2, NULL, NULL, NULL, 0, NULL, NULL);
-	NDXLVertex* v3 = ndxlCreateVertex(nwk, NULL, 1, NULL, NULL, NULL, 0, NULL, NULL);
+	NDXLVertex* v1 = ndxlCreateVertex(nwk, NULL, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
+	NDXLVertex* v2 = ndxlCreateVertex(nwk, NULL, 2, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
+	NDXLVertex* v3 = ndxlCreateVertex(nwk, NULL, 1, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
 	
 	// Create extra parameters and assign them using the parameters setter
 	double ABD[3] = { 1.6, 2.3, 0.7 };
@@ -131,8 +127,6 @@ We simulate the network again using the Cash-Karp integrator, with a time stop a
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	double tstop = 1.0;
@@ -146,7 +140,7 @@ int main(int argc, char** argv)
 
 ## Single-Agent Heterogeneity
 
-### The full code for this example can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/lotka-volterra/).
+### The full code for this example can be found [here](https://github.com/NonlinearC/`NDXL`/tree/main/`NDXL`/examples/lotka-volterra/).
 
 The above example is one way to simulate heterogeneous dynamics, but not the only way.
 One could just as easily combine the state vectors of all the vertices into a single, contiguous vector, and define the heterogeneous dynamics in the dynamics function.
@@ -189,8 +183,6 @@ Output capturing remains semantically unchanged, though we will use a static ste
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	double N0[2] = { 40.0, 9.0 };

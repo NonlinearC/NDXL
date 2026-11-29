@@ -22,7 +22,7 @@ int swing(NDXLVertex* node, double* dTheta, double* Theta, double t, void* param
 	return 0;
 }
 
-// Discrete callback on edges; we will use the same "indexing" idea as the "Failing Vertices" example
+// Discrete callback on edges
 int edge_cb(NDXLEdge* edge, double* A, double t, void* params)
 {
 	double limit = ((double*)params)[0];

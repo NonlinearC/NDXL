@@ -57,8 +57,6 @@ typedef struct
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// Initialise custom params struct
 	nbody_params params;
 	params.G = 1.0;
@@ -71,6 +69,8 @@ int main(int argc, char** argv)
 	
 	// Assign params to network
 	NDXLNetwork* nwk = ndxlCreateNetwork(&params);
+	
+	fclose((*(nbody_params*)ndxlGetNetworkParams(nwk)).f_output);
 	return 0;
 }
 ```
@@ -87,7 +87,7 @@ typedef struct
 	FILE* f_output;
 } nbody_params;
 
-int dynamics(NDXLVertex* body, double* dr_i, const double* r_i, double t, void* p)
+int dynamics(NDXLVertex* body, double* dr_i, double* r_i, double t, void* p)
 {
 	// Get parent network and unravel state vector components
 	NDXLNetwork* parent = ndxlGetVertexNetwork(body);
@@ -98,8 +98,10 @@ int dynamics(NDXLVertex* body, double* dr_i, const double* r_i, double t, void* 
 	
 	// Iterate over all vertices in the parent network
 	double coupling[2] = { 0.0, 0.0 };
-	for (NDXLVertex* vert = ndxlGetNetworkFirstVertex(parent); vert; vert = ndxlGetNetworkNextVertex(vert))
+	for (size_t i = 0; i < ndxlGetNetworkOrder(parent); i++)
 	{
+		NDXLVertex* vert = ndxlNetworkVertex(parent, i);
+	
 		// Ensure `vert` does not refer to the current vertex `body`
 		if (body != vert)
 		{
@@ -130,10 +132,9 @@ int dynamics(NDXLVertex* body, double* dr_i, const double* r_i, double t, void* 
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
+	fclose((*(nbody_params*)ndxlGetNetworkParams(nwk)).f_output);
 	return 0;
 }
 ```
@@ -157,7 +158,7 @@ int main(int argc, char** argv)
 		double dist = randdbl(8.0, 10.0);
 		double ang = 0.2 * i * PI;
 		double r0[4] = { dist * cos(ang), dist * sin(ang), 0.5 * dist * cos(ang + 0.5 * PI), 0.5 * dist * sin(ang + 0.5 * PI) };
-		ndxlCreateVertex(nwk, r0, 4, dynamics, NULL, NULL, 0, NULL, &mass);
+		ndxlCreateVertex(nwk, r0, 4, dynamics, NULL, NULL, 0, NULL, 0.0, 0.0, &mass);
 		
 		// Write headers to output file
 		fprintf(params.f_output, ",x%d,y%d,vx%d,vy%d", i, i, i, i);
@@ -165,6 +166,8 @@ int main(int argc, char** argv)
 	
 	// Remember to append a newline to the output file
 	fprintf(params.f_output, "\n");
+	
+	// ...
 }
 ```
 
@@ -183,8 +186,11 @@ int cb(NDXLNetwork* nwk, double t, void* p)
 		fprintf(handle, "%f", t);
 		
 		// Iterate over vertices and write output to the file
-		for (NDXLVertex* body = ndxlGetNetworkFirstVertex(nwk); body; body = ndxlGetNetworkNextVertex(body))
+		for (size_t i = 0; i < ndxlGetNetworkOrder(net); i++)
+		{
+			NDXLVertex* body = ndxlNetworkVertex(nwk, i);
 			fprintf(handle, ",%f,%f,%f,%f", ndxlVertexState(body)[0], ndxlVertexState(body)[1], ndxlVertexState(body)[2], ndxlVertexState(body)[3]);
+		}
 		
 		// Append newline
 		fprintf(handle, "\n");
@@ -195,8 +201,6 @@ int cb(NDXLNetwork* nwk, double t, void* p)
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
-	
 	// ...
 	
 	// Define our time stops
