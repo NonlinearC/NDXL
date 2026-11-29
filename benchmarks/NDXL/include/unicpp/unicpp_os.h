@@ -57,7 +57,7 @@
 
     static inline double uniTime()
     {
-        static struct timespec ts;
+        struct timespec ts;
         clock_gettime(CLOCK_MONOTONIC, &ts);
         return (double)(ts.tv_sec) + 1e-9 * ts.tv_nsec;
     }
