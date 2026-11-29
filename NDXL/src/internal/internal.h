@@ -280,7 +280,7 @@ _NDXLEXP_ NDXLVertexState* __ndxlCreateVertexState(NDXLEdge* _Edge, const char _
 _NDXLEXP_ void __ndxlDestroyVertexState(NDXLVertexState* _State);
 _NDXLEXP_ NDXLEdge* __ndxlCreateEdge(NDXLVertex* _Vert1, NDXLVertex* _Vert2, const double* _State, const size_t _Dimension, const double _Delay, const char _Directed, NDXLEdgeDynamics _Func, NDXLEdgeNoise _Noise, NDXLChannel** _Channels, const size_t _Nchannels, NDXLEdgeCallback _Callback, const double _Atol, const double _Rtol, void* _Params);
 _NDXLEXP_ void __ndxlDestroyEdge(NDXLEdge* _Edge);
-_NDXLEXP_ void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta);
+_NDXLEXP_ void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta, const char _Idx);
 _NDXLEXP_ NDXLEdgeCallback __ndxlGetEdgeCallback(NDXLEdge* _Edge);
 _NDXLEXP_ const double __ndxlGetEdgeDelay(NDXLEdge* _Edge);
 _NDXLEXP_ NDXLVertex* __ndxlGetEdgeDestination(NDXLEdge* _Edge);

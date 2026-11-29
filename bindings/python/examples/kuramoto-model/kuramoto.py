@@ -42,7 +42,7 @@ verts = np.empty(4, dtype=ndxl.vertex)
 # Numerical solutions
 sol = solve_ivp(kuramoto_scipy, (0., 5.), theta0, args=(omega, coupling))
 
-nwk = ndxl.create_network(([], [], [], [], []))
+nwk = ndxl.create_network([], [], [], [], [])
 for i in range(N):
 	verts[i] = nwk.create_vertex(theta0[i], dynamics=kuramoto_ndxl, args=omega[i])
 
@@ -53,13 +53,11 @@ for i in range(N):
 
 def cb(net, t, t_eval, *v_states):
 	global N
-	print(f"{t=}")
 	t_eval.append(t)
 	for i in range(N):
-		v_states[i].append(net.vertex_list[i].state[0])
+		v_states[i].append(net.vertices[i].state[0])
 
 nwk.simulate(5., cb=cb)
-print()
 
 
 # Perturbation callback
@@ -67,7 +65,7 @@ def vcb(v, y, t, w):
 	if t == 2.5:
 		y[0] = 0.0
 
-nwk2 = ndxl.create_network(([], [], [], [], []))
+nwk2 = ndxl.create_network([], [], [], [], [])
 for i in range(N):
 	verts[i] = nwk2.create_vertex(theta0[i], dynamics=kuramoto_ndxl, args=omega[i], cb=vcb if not i else None)
 

@@ -16,24 +16,24 @@ import numpy as np
 
 # Function definitions
 def lv_prey(prey, N_prey, t, alpha, beta):
-	N_pred = prey.neighbour_state(prey.first_edge)
+	N_pred = prey.neighbour_state(prey.edges[0])
 	return alpha * N_prey - beta * N_prey * N_pred
 
 def lv_pred(pred, N_pred, t, delta, gamma):
-	N_prey = pred.neighbour_state(pred.first_edge)
+	N_prey = pred.neighbour_state(pred.edges[0])
 	return delta * N_prey * N_pred - gamma * N_pred
 
 
 # Create and simulate network
-nwk = ndxl.create_network(([], [], []))
+nwk = ndxl.create_network([], [], [])
 v_prey = nwk.create_vertex(40, dynamics=lv_prey, args=(1., 0.1))
 v_pred = nwk.create_vertex(9, dynamics=lv_pred, args=(0.075, 1.5))
 v_prey.create_edge(v_pred)
 
 def cb(net, t, t_eval, prey_pop, pred_pop):
 	t_eval.append(t)
-	prey_pop.append(net.vertex_list[0].state[0])
-	pred_pop.append(net.vertex_list[1].state[0])
+	prey_pop.append(net.vertices[0].state[0])
+	pred_pop.append(net.vertices[1].state[0])
 nwk.simulate(20., method="ralston", cb=cb)
 
 

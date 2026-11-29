@@ -41,7 +41,7 @@ d_safe = 1.5									# Safe bumper-to-bumper distance
 
 
 # Network
-traffic = ndxl.create_network(({"speed-limit": v_max, "safe-distance": d_safe}, [], []))
+traffic = ndxl.create_network({"speed-limit": v_max, "safe-distance": d_safe}, [], [])
 cars = np.empty(N, dtype=ndxl.vertex)
 for i in range(N):
 	cars[i] = traffic.create_vertex([x0[i], v0[i]], dynamics=acc, args=(a[i], {"ahead": None, "delayed": None}))

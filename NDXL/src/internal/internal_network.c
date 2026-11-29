@@ -329,7 +329,7 @@ const int __ndxlNetworkSimulateRalston(NDXLNetwork* _Network, const double _Time
 		for (j = _Network->ne; j > 0; j--)
 		{
 			edge = _Network->edges[j - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 3);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))
@@ -441,7 +441,7 @@ const int __ndxlNetworkSimulateNystrom(NDXLNetwork* _Network, const double _Time
 		for (j = _Network->ne; j > 0; j--)
 		{
 			edge = _Network->edges[j - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 3);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))
@@ -582,7 +582,7 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 		for (i = _Network->ne; i > 0; i--)
 		{
 			edge = _Network->edges[i - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 6);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))
@@ -728,7 +728,7 @@ const int __ndxlNetworkSimulateRkck(NDXLNetwork* _Network, const double _Time, c
 		for (i = _Network->ne; i > 0; i--)
 		{
 			edge = _Network->edges[i - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 4);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))
@@ -825,7 +825,7 @@ const int __ndxlNetworkSimulateEuler(NDXLNetwork* _Network, const double _Time, 
 		for (j = _Network->ne; j > 0; j--)
 		{
 			edge = _Network->edges[j - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 0);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))
@@ -947,7 +947,7 @@ const int __ndxlNetworkSimulateHeun(NDXLNetwork* _Network, const double _Time, c
 		for (i = _Network->ne; i > 0; i--)
 		{
 			edge = _Network->edges[i - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 1);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))
@@ -1102,7 +1102,7 @@ const int __ndxlNetworkSimulateRadau(NDXLNetwork* _Network, const double _Time, 
 		for (i = _Network->ne; i > 0; i--)
 		{
 			edge = _Network->edges[i - 1];
-			__ndxlEdgeAccumulateEffects(edge, _Network->h);
+			__ndxlEdgeAccumulateEffects(edge, _Network->h, 5);
 			if (edge->callback)
 			{
 				if (edge->callback(edge, _Network->state + edge->nidx, edge->time, edge->params))

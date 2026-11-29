@@ -20,11 +20,11 @@ def swing(node, y, t, P, I):
 	dv = P - I * y[1] + np.sum([e.state[0] * np.sin(node.neighbour(e).state[0] - y[0]) for e in node.edges])
 	return [du, dv]
 
-def power_line(line, y, t, idx, lim):
-	if np.isclose(t, 1.) and (idx == 4):
+def power_line(line, y, t, lim):
+	if np.isclose(t, 1.) and (line.index == 4):
 		y[1] = 2.
 	else:
-		y[1] = y[0] * np.sin(line.vertex2.state[0] - line.vertex1.state[0])
+		y[1] = y[0] * np.sin(line.dest.state[0] - line.src.state[0])
 
 
 # Grid and initial conditions obtained by running `julia tmp.julia`
@@ -41,25 +41,23 @@ p = [-1., 1.5, -1., -1., 1.5]
 
 
 # Network
-power_grid = ndxl.create_network(([], [[], [], [], [], [], [], []]))
+power_grid = ndxl.create_network([], [[], [], [], [], [], [], []])
 nodes = [power_grid.create_vertex([theta0[i], 0.0], dynamics=swing, args=(p[i], 0.1)) for i in range(5)]
 
-l_idx = 0
 for i in range(5):
 	for j in range(i, 5):
 		if grid[i][j] == 1:
 			K0 = 1.63 * np.sin(nodes[i].state[0] - nodes[j].state[0])
-			nodes[j].create_edge(nodes[i], [1.63, K0], cb=power_line, args=(l_idx, 1.))
-			l_idx += 1
+			nodes[j].create_edge(nodes[i], [1.63, K0], cb=power_line, args=1.)
 
 def cb(net, t, t_eval, l_eval):
 	t_eval.append(t)
-	for line in net.edge_list:
-		if np.abs(line.state[1]) >= line.params[1]:
-			print(f"Line {line.params[0] + 1} tripped near {t=}")
+	for line in net.edges:
+		if np.abs(line.state[1]) >= line.params[0]:
+			print(f"Line {line.index} tripped near {t=}")
 			line.destroy()
 		else:
-			l_eval[line.params[0]].append(line.state[1])
+			l_eval[line.index].append(line.state[1])
 
 power_grid.simulate(6., method=ndxl.methods.nystrom, h=1e-3, cb=cb)
 

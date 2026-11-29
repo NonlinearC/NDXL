@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import ndxl
 import numpy as np
 
-nwk = ndxl.create_network(([], [[], [], [], [], []]))
+nwk = ndxl.create_network([], [[], [], [], [], []])
 
 def kuramoto(vert, y, t, w):
     return w + np.sum([e.state * np.sin(vert.neighbour_state(e) - y) for e in vert.edges])

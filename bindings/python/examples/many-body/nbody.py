@@ -37,7 +37,7 @@ def drdt(body, state, t, m):
 # Network
 N = 10
 t_stops = [1.5, 3.]
-nwk = ndxl.create_network((1., [], []))
+nwk = ndxl.create_network(1., [], [])
 for i in range(N):
 	dist = np.random.uniform(8., 10.)
 	ang = 0.2 * i * np.pi

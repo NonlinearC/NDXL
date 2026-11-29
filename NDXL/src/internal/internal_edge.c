@@ -19,7 +19,7 @@ NDXLVertexState* __ndxlCreateVertexState(NDXLEdge* _Edge, const char _Which)
 {
 	NDXLVertexState* state = (NDXLVertexState*)malloc(sizeof(NDXLVertexState));
 	NDXLVertex* vert;
-	if (_Which == 1)
+	if (_Which)
 	{
 		vert = _Edge->src;
 		state->prev = _Edge->src_tail;
@@ -31,7 +31,7 @@ NDXLVertexState* __ndxlCreateVertexState(NDXLEdge* _Edge, const char _Which)
 	}
 	state->state = (double*)malloc(vert->datsz);
 	memcpy(state->state, vert->network->state + vert->nidx, vert->datsz);
-	state->slope = (double*)calloc(vert->dimension, sizeof(double));
+	state->slope = (double*)malloc(vert->datsz);
 	state->time = _Edge->time;
 	state->next = 0;
 	return state;
@@ -80,6 +80,8 @@ NDXLEdge* __ndxlCreateEdge(NDXLVertex* _Source, NDXLVertex* _Destination, const 
 	edge->time = 0.0;
 	edge->rkg[0] = (double*)malloc(_Nchannels * edge->datsz);
 	edge->rkg[1] = (double*)malloc(_Nchannels * edge->datsz);
+    edge->src_tail = 0;
+    edge->dest_tail = 0;
 	edge->channels = (NDXLEdgeChannel**)calloc(edge->ccap, sizeof(NDXLEdgeChannel*));
 
 	// Add to vertex arrays
@@ -97,14 +99,21 @@ NDXLEdge* __ndxlCreateEdge(NDXLVertex* _Source, NDXLVertex* _Destination, const 
 	_Network->aidx++;
 	_Network->jacn += _Dimension;
 	__ndxlNetworkResizeVectors(_Network);
-	if (_State)
-		memcpy(_Network->state + edge->nidx, _State, edge->datsz);
-	else
-		memset(_Network->state + edge->nidx, 0, edge->datsz);
+    if (_State)
+    {
+        memcpy(_Network->state + edge->nidx, _State, edge->datsz);
+        memcpy(edge->state0, _State, edge->datsz);
+    }
+    else
+    {
+        memset(_Network->state + edge->nidx, 0, edge->datsz);
+        memset(edge->state0, 0, edge->datsz);
+    }
 
 	// Update vertex variables based on directionality
 	edge->src_head = __ndxlCreateVertexState(edge, 1);
 	edge->src_tail = edge->src_head;
+    memset(edge->src_head->slope, 0, _Source->datsz);
 	if (_Directed)
 	{
 		edge->dest_head = 0;
@@ -114,6 +123,7 @@ NDXLEdge* __ndxlCreateEdge(NDXLVertex* _Source, NDXLVertex* _Destination, const 
 	else
 	{
 		edge->dest_head = __ndxlCreateVertexState(edge, 0);
+        memset(edge->dest_head->slope, 0, _Destination->datsz);
 	}
 	edge->dest_tail = edge->dest_head;
 
@@ -374,12 +384,20 @@ NDXLChannel* __ndxlEdgeChannel(NDXLEdge* _Edge, const size_t _Idx)
 	return _Edge->channels[_Idx]->channel;
 }
 
-void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta)
+void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta, const char _Idx)
 {
+    // Retroactively store initial slope f(y0, t0), then advance edge time
+    if (_Edge->time == 0.0)
+    {
+        memcpy(_Edge->src_head->slope, _Edge->src->network->state + _Edge->src->nidx, _Edge->src->datsz);
+        if (!(_Edge->directed))
+            memcpy(_Edge->dest_head->slope, _Edge->dest->network->state + _Edge->dest->nidx, _Edge->dest->datsz);
+    }
 	_Edge->time += _Delta;
 
 	// Accumulate source vertex state
 	NDXLVertexState* state = __ndxlCreateVertexState(_Edge, 1);
+    memcpy(state->slope, _Edge->src->network->rkf[_Idx] + _Edge->src->nidx, _Edge->src->datsz);
 	_Edge->src_tail->next = state;
 	_Edge->src_tail = _Edge->src_tail->next;
 	while ((_Edge->src_tail->time - _Edge->src_head->next->time) > _Edge->delay)
@@ -392,6 +410,7 @@ void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta)
 	if (!(_Edge->directed))
 	{
 		state = __ndxlCreateVertexState(_Edge, 0);
+        memcpy(state->slope, _Edge->dest->network->rkf[_Idx] + _Edge->dest->nidx, _Edge->dest->datsz);
 		_Edge->dest_tail->next = state;
 		_Edge->dest_tail = _Edge->dest_tail->next;
 		while ((_Edge->dest_tail->time - _Edge->dest_head->next->time) > _Edge->delay)

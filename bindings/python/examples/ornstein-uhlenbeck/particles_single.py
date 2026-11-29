@@ -31,7 +31,7 @@ ts = 2.
 
 
 # Network simulation
-nwk = ndxl.create_network(([], []))
+nwk = ndxl.create_network([], [])
 c1 = nwk.create_channel()
 
 for i in range(N):
@@ -47,13 +47,14 @@ def cb(net, t, t_eval, x_eval):
 		x_eval.append(x_vals)
 
 nwk.simulate(ts * 7, method="heun", tstops=[i * ts for i in range(1, 7)], cb=cb)
+X = np.array(nwk.params[1])
 
 
 # Plotting
 fig, ax = plt.subplots(4, 2, figsize=(7, 7))
 for i in range(8):
 	t = ts * i
-	x = np.sort(np.asarray(nwk.params[1][i]))
+	x = np.sort(X[i, :])
 	u = x0 * np.exp(-Gamma * t)
 	var = sigma**2 / (2. * Gamma) * (1. - np.exp(-2. * Gamma * t))
 	P = np.exp(-(x - u)**2 / (2. * var)) / np.sqrt(2. * np.pi * var)

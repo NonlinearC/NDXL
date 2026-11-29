@@ -611,7 +611,7 @@ class vertex:
 		"""
 		return ndxlGetVertexTime(self._ptr)
 
-	def create_edge(self, vert, state=None, delay=0., directed=False, dynamics=None, noise=None, channels=None, cb=None, args=None, atol=0., rtol=0., cplx=False):
+	def create_edge(self, vert, state=None, delay=0., directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0., rtol=0., args=None, cplx=False):
 		"""Creates a new edge with this vertex as the source vertex.
 
 		Parameters
@@ -654,7 +654,7 @@ class vertex:
 		[network][ndxl.vertex.vertex.network] : Get the owning network of the vertex.
 		[network.create_edge][ndxl.network.network.create_edge] : Create an edge between two vertices in a network.
 		"""
-		return self.network.create_edge(self, vert, state, delay, directed, dynamics, noise, channels, cb, args, atol, rtol, cplx)
+		return self.network.create_edge(self, vert, state, delay, directed, dynamics, noise, channels, cb, atol, rtol, args, cplx)
 
 	def has_neighbour(self, vert):
 		"""Gets a bitmask describing the coupling between this vertex and another.
@@ -744,8 +744,8 @@ class vertex:
 		"""
 		_vert = self.neighbour(ed)
 		if _vert:
-			_dim = _vert.order
-			return np.ctypeslib.as_array(ndxlGetVertexNeighbourState(self._ptr, ed.c_ptr), shape=(_dim,)).view(complex if _vert.cplx else float)
+			_dim = _vert.dimension
+			return np.ctypeslib.as_array(ndxlGetVertexNeighbourState(self._ptr, ed.c_ptr), shape=(_dim,)).view(complex if _vert.cplx else float).reshape(_vert.shape)
 		return None
 
 @NDXLVertexDynamics

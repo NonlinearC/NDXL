@@ -58,9 +58,15 @@ NDXLVertex* __ndxlCreateVertex(NDXLNetwork* _Network, const double* const _State
 	_Network->jacn += _Dimension;
 	__ndxlNetworkResizeVectors(_Network);
     if (_State)
+    {
         memcpy(_Network->state + vert->nidx, _State, vert->datsz);
+        memcpy(vert->state0, _State, vert->datsz);
+    }
     else
+    {
         memset(_Network->state + vert->nidx, 0, vert->datsz);
+        memset(vert->state0, 0, vert->datsz);
+    }
 
     // Add noise channels
     if (_Noise)
