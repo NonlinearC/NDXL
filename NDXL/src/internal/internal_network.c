@@ -92,10 +92,13 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
 	while (_Network->nv)
 		__ndxlDestroyVertex(_Network->vertices[0]);
 
-	// Swap last network index with current index so array remains contiguous
-	__ndxlNetworkCount--;
-	__ndxlNetworks[_Network->idx] = __ndxlNetworks[__ndxlNetworkCount];
-	__ndxlNetworks[__ndxlNetworkCount] = 0;
+	// Back-shift remaining networks so array remains contiguous
+    for (size_t i = _Network->nidx + 1; i < __ndxlNetworkCount; i++)
+    {
+        __ndxlNetworks[i]->nidx--;
+        __ndxlNetworks[i - 1] = _Network->vertices[i];
+    }
+    __ndxlNetworks[--__ndxlNetworkCount] = 0;
 
 	// Finally, free network memory
 	free(_Network->vertices);

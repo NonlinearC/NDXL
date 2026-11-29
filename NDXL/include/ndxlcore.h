@@ -268,9 +268,6 @@ _NDXLIMP_ const char* const _CDECL ndxlGetLastErrorMsg() _NOEXCEPT;
 
 /**
  * @brief Prints the most recent error code and message in an easily readable format.
- *
- * @return
- * Returns nothing.
  * 
  * @note
  * NDXL first attempts to write the error to stderr, and falls back to stdout if that fails. If writing to stdout also fails, the function does nothing.
@@ -287,9 +284,6 @@ _NDXLIMP_ void _CDECL ndxlPrintError() _NOEXCEPT;
  *
  * @param[in] _Msg
  * Null-terminated error message.
- *
- * @return
- * Returns nothing.
  *
  * @note
  * _Msg is copied to the internal error message buffer.

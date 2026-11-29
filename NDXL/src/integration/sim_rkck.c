@@ -35,7 +35,7 @@ const int __ndxlRkckStage0(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[1] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
+			memcpy(_Network->stage_state[1] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
 	}
 
 	// Iterate over edges
@@ -58,7 +58,7 @@ const int __ndxlRkckStage0(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[1] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
+			memcpy(_Network->stage_state[1] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
 	}
 
 	_Network->stage = 1;
@@ -91,7 +91,7 @@ const int __ndxlRkckStage1(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[0] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
+			memcpy(_Network->stage_state[0] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
 	}
 
 	// Iterate over edges
@@ -114,7 +114,7 @@ const int __ndxlRkckStage1(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[0] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
+			memcpy(_Network->stage_state[0] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
 	}
 
 	_Network->stage = 2;
@@ -147,7 +147,7 @@ const int __ndxlRkckStage2(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[1] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
+			memcpy(_Network->stage_state[1] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
 	}
 
 	// Iterate over edges
@@ -170,7 +170,7 @@ const int __ndxlRkckStage2(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[1] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
+			memcpy(_Network->stage_state[1] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
 	}
 
 	_Network->stage = 3;
@@ -203,7 +203,7 @@ const int __ndxlRkckStage3(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[0] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
+			memcpy(_Network->stage_state[0] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
 	}
 
 	// Iterate over edges
@@ -226,7 +226,7 @@ const int __ndxlRkckStage3(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[0] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
+			memcpy(_Network->stage_state[0] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
 	}
 
 	_Network->stage = 4;
@@ -259,7 +259,7 @@ const int __ndxlRkckStage4(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[1] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
+			memcpy(_Network->stage_state[1] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
 	}
 
 	// Iterate over edges
@@ -282,7 +282,7 @@ const int __ndxlRkckStage4(NDXLNetwork* _Network)
 			}
 		}
 		else
-			memcpy(_Network->stage_state[1] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
+			memcpy(_Network->stage_state[1] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
 	}
 
 	_Network->stage = 5;
@@ -322,8 +322,8 @@ const int __ndxlRkckStage5(NDXLNetwork* _Network, double* _Errsum)
 		}
 		else
 		{
-			memcpy(_Network->stage_state[0] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
-			memcpy(_Network->rkf[7] + vert->nidx, _Network->state + vert->nidx, vert->dimension * sizeof(double));
+			memcpy(_Network->stage_state[0] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
+			memcpy(_Network->rkf[7] + vert->nidx, _Network->state + vert->nidx, vert->datsz);
 		}
 	}
 
@@ -353,8 +353,8 @@ const int __ndxlRkckStage5(NDXLNetwork* _Network, double* _Errsum)
 		}
 		else
 		{
-			memcpy(_Network->stage_state[0] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
-			memcpy(_Network->rkf[7] + edge->nidx, _Network->state + edge->nidx, edge->dimension * sizeof(double));
+			memcpy(_Network->stage_state[0] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
+			memcpy(_Network->rkf[7] + edge->nidx, _Network->state + edge->nidx, edge->datsz);
 		}
 	}
 

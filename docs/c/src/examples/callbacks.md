@@ -13,7 +13,7 @@ The Kuramoto model describes the phase \f$\theta\f$ evolution of an oscillator w
 
 Here, \f$N_i\f$ is the degree of oscillator \f$i\f$ (how many nearest neighbours it has), and \f$K_{ij}\f$ is the coupling strength between oscillators \f$i\f$ and \f$j\f$.
 As usual, we start by defining the dynamics of the oscillators (vertices).
-Similar to @ref network_traversal functions, the edges and neighbouring vertices of a vertex can be iterated over in `NDXL` using its @ref vertex_traversal functions.
+Similar to agents in a network, the edges and neighbouring vertices of a vertex can be iterated over in `NDXL` using the relevant @ref vertex_functions.
 We will also use @ref ndxlGetVertexDegree() to query the degree of each oscillator.
 
 ```c
@@ -174,7 +174,7 @@ int main(int argc, char** argv)
 }
 ```
 
-We can now simulate our network as before; however, as mentioned in the @integration section, adaptive methods like @ref ndxlNetworkSimulateDopri() do not guarantee that our target time in our `perturbation` callback will be evaluated.
+We can now simulate our network as before; however, as mentioned in the @ref integration section, adaptive methods like @ref ndxlNetworkSimulateDopri() do not guarantee that our target time in our `perturbation` callback will be evaluated.
 We therefore have two options for ensuring the condition `time == 2.5` eventually evaluates to true:
 
 - Use a static method with a step size \f$h\f$ such that \f$2.5\mod h=0\f$

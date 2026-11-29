@@ -53,7 +53,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup network_creation Constructor and Destructor
+ * @defgroup network_creation Network Constructor and Destructor
  * @ingroup ndxl_network
  * @brief Functions for creating and destroying networks.
  *
@@ -118,12 +118,33 @@ _NDXLIMP_ const int _CDECL ndxlDestroyNetwork(
 
 
 /**
- * @defgroup network_getters Getters
+ * @defgroup network_getters Network Getters
  * @ingroup ndxl_network
  * @brief Getter functions for querying network properties.
  *
  * @{
 */
+
+/**
+ * @brief Gets the unique id (absolute index) of a network.
+ *
+ * @param[in] _Network
+ * Target network to retrieve the index of.
+ *
+ * @return
+ * If _Network is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Network (the "how manieth" network created over the program's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetNetworkPosition, which returns the relative index of _Network (position in global networks array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Network is NULL.
+ *
+ * @see ndxlGetNetworkPosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetNetworkIndex(
+    _In_ _Notnull_ NDXLNetwork* _Network
+) _NOEXCEPT;
 
 /**
  * @brief Gets the number of noise channels in a network.
@@ -191,6 +212,27 @@ _NDXLIMP_ void* _CDECL ndxlGetNetworkParams(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the element position (relative index) of a network.
+ *
+ * @param[in] _Network
+ * Target network to retrieve the position of.
+ *
+ * @return
+ * If _Network is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Network (the position in the global networks array).
+ *
+ * @note
+ * Not to be confused with ndxlGetNetworkIndex, which returns the absolute index of _Network ("how manieth" network created over the program's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Network is NULL.
+ *
+ * @see ndxlGetNetworkIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetNetworkPosition(
+    _In_ _Notnull_ NDXLNetwork* _Network
+) _NOEXCEPT;
+
+/**
  * @brief Gets the number of edges in a network.
  *
  * @param[in] _Network
@@ -235,7 +277,7 @@ _NDXLIMP_ const double _CDECL ndxlGetNetworkTime(
 
 
 /**
- * @defgroup network_setters Setters
+ * @defgroup network_setters Network Setters
  * @ingroup ndxl_network
  * @brief Setter functions for updating network properties.
  *
@@ -275,7 +317,7 @@ _NDXLIMP_ const int _CDECL ndxlSetNetworkParams(
 
 
 /**
- * @defgroup network_functions Functions
+ * @defgroup network_functions Network Functions
  * @ingroup ndxl_network
  * @brief Functions for operating on networks.
  *
@@ -292,7 +334,7 @@ _NDXLIMP_ const int _CDECL ndxlSetNetworkParams(
  * Relative index (position) of channel in the array. Must be greater than or equal to zero, and less than ndxlGetNetworkNoiseDimension(_Network).
  *
  * @return
- * If _Network is NULL or contains no channels, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLChannel pointer currently at position _Idx in the network's underlying channel array.
+ * If _Network is NULL or contains no channels, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLChannel pointer currently at position _Idx in the network's underlying channel array.
  *
  * @note
  * The pointer refers to the original object in the network, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
@@ -325,10 +367,13 @@ _NDXLIMP_ NDXLChannel* _CDECL ndxlNetworkChannel(
  * Absolute index (id) of channel in the array. Equivalent to calling ndxlGetChannelIndex(_Channel).
  *
  * @return
- * If _Network is NULL or contains no channels, or no channel exists with the id _Idx, returns NULL, otherwise returns NDXLChannel pointer currently in the network's underlying channel array whose id is _Idx.
+ * If _Network is NULL or contains no channels, or no channel exists with the id _Idx, returns NULL, otherwise returns the NDXLChannel pointer currently in the network's underlying channel array whose id is _Idx.
  *
  * @note
  * The pointer refers to the original object in the network, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
+ * 
+ * @note
+ * A return value of NULL does not necessarily indicate an error, as the network could have no channels. If unsure, use ndxlGetLastErrorCode() to check.
  *
  * @par Errors raised
  * - @ref NDXL_ARG_ERR : _Network is NULL.
@@ -352,7 +397,7 @@ _NDXLIMP_ NDXLChannel* _CDECL ndxlNetworkChannelByIndex(
  * Relative index (position) of edge in the array. Must be greater than or equal to zero, and less than ndxlGetNetworkSize(_Network).
  *
  * @return
- * If _Network is NULL or contains no edges, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLEdge pointer currently at position _Idx in the network's underlying edge array.
+ * If _Network is NULL or contains no edges, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLEdge pointer currently at position _Idx in the network's underlying edge array.
  *
  * @note
  * The pointer refers to the original object in the network, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
@@ -385,11 +430,14 @@ _NDXLIMP_ NDXLEdge* _CDECL ndxlNetworkEdge(
  * Absolute index (id) of edge in the array. Equivalent to calling ndxlGetEdgeIndex(_Edge).
  *
  * @return
- * If _Network is NULL or contains no edges, or no edge exists with the id _Idx, returns NULL, otherwise returns NDXLEdge pointer currently in the network's underlying edge array whose id is _Idx.
+ * If _Network is NULL or contains no edges, or no edge exists with the id _Idx, returns NULL, otherwise returns the NDXLEdge pointer currently in the network's underlying edge array whose id is _Idx.
  *
  * @note
  * The pointer refers to the original object in the network, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
  *
+ * @note
+ * A return value of NULL does not necessarily indicate an error, as the network could have no edges. If unsure, use ndxlGetLastErrorCode() to check.
+ * 
  * @par Errors raised
  * - @ref NDXL_ARG_ERR : _Network is NULL.
  * - @ref NDXL_VALUE_ERR : No edge with id _Idx was found.
@@ -412,7 +460,7 @@ _NDXLIMP_ NDXLEdge* _CDECL ndxlNetworkEdgeByIndex(
  * Relative index (position) of vertex in the array. Must be greater than or equal to zero, and less than ndxlGetNetworkOrder(_Network).
  *
  * @return
- * If _Network is NULL or contains no vertices, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLVertex pointer currently at position _Idx in the network's underlying vertex array.
+ * If _Network is NULL or contains no vertices, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLVertex pointer currently at position _Idx in the network's underlying vertex array.
  *
  * @note
  * The pointer refers to the original object in the network, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
@@ -445,10 +493,13 @@ _NDXLIMP_ NDXLVertex* _CDECL ndxlNetworkVertex(
  * Absolute index (id) of vertex in the array. Equivalent to calling ndxlGetVertexIndex(_Vertex).
  *
  * @return
- * If _Network is NULL or contains no vertices, or no vertex exists with the id _Idx, returns NULL, otherwise returns NDXLVertex pointer currently in the network's underlying vertex array whose id is _Idx.
+ * If _Network is NULL or contains no vertices, or no vertex exists with the id _Idx, returns NULL, otherwise returns the NDXLVertex pointer currently in the network's underlying vertex array whose id is _Idx.
  *
  * @note
  * The pointer refers to the original object in the network, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
+ * 
+ * @note
+ * A return value of NULL does not necessarily indicate an error, as the network could have no vertices. If unsure, use ndxlGetLastErrorCode() to check.
  *
  * @par Errors raised
  * - @ref NDXL_ARG_ERR : _Network is NULL.

@@ -14,6 +14,7 @@
 *.VC.db
 *.VC.VC.opendb
 *.sln.docstates
+/Test/
 
 # Compiler and linker intermediate output
 bin-int/

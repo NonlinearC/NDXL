@@ -15,17 +15,18 @@ const double randdbl(const double low, const double high)
 	return low + (high - low) * ((double)rand()) / ((double)RAND_MAX);
 }
 
-int kuramoto(NDXLVertex* vert, double* dtheta, const double* theta, double t, void* p)
+int kuramoto(NDXLVertex* vert, double* dtheta, double* theta, double t, void* p)
 {
 	double w = *(double*)p;
 	*dtheta = 0.0;
 	NDXLEdge* edge;
-	for (size_t i = 0; i < ndxlGetVertexDegree(vert); i++)
+	size_t N_i = ndxlGetVertexDegree(vert);
+	for (size_t i = 0; i < N_i; i++)
 	{
 		edge = ndxlVertexEdge(vert, i);
 		*dtheta += *ndxlEdgeState(edge) * sin(*ndxlGetVertexNeighbourState(vert, edge) - *theta);
 	}
-	*dtheta = w + (*dtheta / (1.0 + ndxlGetVertexDegree(vert)));
+	*dtheta = w + (*dtheta / (1.0 + N_i));
 	return 0;
 }
 
@@ -38,7 +39,6 @@ int main(int argc, char** argv)
 	for (long n = 20, j = 0; n <= 200; n *= 10, j++)
 	{
 		printf("Running %d-node networks\n", n);
-		NDXLVertex** verts = (NDXLVertex**)malloc(n * sizeof(NDXLVertex*));
 		double* omega = (double*)malloc(n * sizeof(double));
 
 		for (long S = 1; S <= 10; S++)
@@ -57,14 +57,14 @@ int main(int argc, char** argv)
 				{
 					const double theta0 = randdbl(-PI, PI);
 					omega[i] = randdbl(9.9, 10.1);
-					verts[i] = ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, 0.0, 0.0, omega + i);
+					ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, 0.0, 0.0, omega + i);
 				}
 				
 				const double K = 1.0;
 				for (long i = 0; i < n; i++)
 					for (long k = i + 1; k < n; k++)
 						if (randdbl(0.0, 1.0) < s)
-							ndxlCreateEdge(verts[i], verts[k], &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 1e-6, 1e-3, NULL);
+							ndxlCreateEdge(ndxlNetworkVertex(nwk, i), ndxlNetworkVertex(nwk, k), &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
 
 				t_set1 = uniTime();
 				t_set[rep] = t_set1 - t_set0;
@@ -95,9 +95,8 @@ int main(int argc, char** argv)
 			
 			fprintf(f_bm, "%f,%f,%f,%f\n", set_mean, set_std, sim_mean, sim_std);
 		}
-		free(verts);
 		free(omega);
-		printf("\n");
+        printf("\n");
 	}
 	
 	fclose(f_bm);

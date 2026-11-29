@@ -153,6 +153,15 @@ extern "C" {
  * @param[in] _Noise
  * The noise function describing the noise amplitude over time. May be NULL, in which case _Channels must be NULL and _Nchannels must be 0.
  * 
+ * @param[in] _Channels
+ * Array of NDXLChannel pointers defining which noise channels affect this vertex through _Noise. May be NULL unless _Nchannels is nonzero. If provided, any element may be NULL, which is interpreted as a new channel.
+ * - If _Channels is NULL and _Nchannels is 0, creates one new noise channel and assigns it to this vertex. The diffusion matrix has shape _Order x 1.
+ * - If _Channels is NULL and _Nchannels is nonzero, creates _Nchannels new noise channels and assigns them to this vertex. The diffusion matrix has shape _Order x _Nchannels.
+ * - If any element of _Channels is NULL, creates a new noise channel for that element and assigns it to this vertex. The diffusion matrix has shape _Order x _Nchannels.
+ * 
+ * @param[in] _Nchannels
+ * The number of noise channels this vertex is affected by. If _Noise is NULL, must be zero. If _Channels is not NULL, must be nonzero.
+ * 
  * @param[in] _Callback
  * External discrete callback called once after each successful integration step. May be NULL.
  * 

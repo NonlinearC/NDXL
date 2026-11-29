@@ -88,7 +88,7 @@ They are best suited for most simulations, but do not guarantee any particular t
 In `NDXL`, this problem is tackled by passing an array of "time stops" to an adaptive solver, which is a list of time points the solver must evaluate.
 
 ### Explicit methods {#meth-explicit}
-If \f$A\f$ is strictly lower triangular, the method is said to be explicit, as each $\vec{K}_i$ can be calculated before moving on to $\vec{K}_{i+1}$.
+If \f$A\f$ is strictly lower triangular, the method is said to be explicit, as each \f$\vec{K}_i\f$ can be calculated before moving on to \f$\vec{K}_{i+1}\f$.
 Each agent's \f$\vec{K}_i\f$ must be evaluated before computing any agent's \f$\vec{K}_{i+1}\f$, which in `NDXL`, is handled by storing the most recently computed intermediate stage for each agent separately, then updating the state that is exposed to other agents after all agents have been iterated over (see e.g., @ref ndxlGetVertexNeighbourState(), @ref ndxlGetEdgeRelativeState()).
 Explicit methods are computationally efficient, and are suitable for low to moderately stiff dynamics.
 The explicit methods currently implemented in `NDXL` are:

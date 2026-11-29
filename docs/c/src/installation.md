@@ -86,14 +86,14 @@ digraph FileStructure {
 }
 @enddot
 
-In `main.c`, we will define a minimal working program calling @ref ndxlInit(), which <b>must</b> be called before using any `NDXL` functionality.
+In `main.c`, we will define a minimal working program calling @ref ndxlCreateNetwork(), which will create the fundamental `NDXL` object on which we can build and simulate complex networks.
 
 ```c
 #include "../include/ndxl.h"
 
 int main(int argc, char** argv)
 {
-	ndxlInit();
+	NDXLNetwork* nwk = ndxlCreateNetwork(0);
 	return 0;
 }
 ```

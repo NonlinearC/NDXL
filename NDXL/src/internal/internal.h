@@ -4,6 +4,7 @@
 #include "../corendxl_defs.h"
 
 // For defining structs
+#include "../../include/ndxl/ndxl_channel.h"
 #include "../../include/ndxl/ndxl_edge.h"
 #include "../../include/ndxl/ndxl_network.h"
 #include "../../include/ndxl/ndxl_vertex.h"

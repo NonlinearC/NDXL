@@ -21,7 +21,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup channel_creation Constructor and Destructor
+ * @defgroup channel_creation Channel Constructor and Destructor
  * @ingroup ndxl_channel
  * @brief Functions for creating and destroying noise channels.
  *
@@ -92,7 +92,7 @@ _NDXLIMP_ const int _CDECL ndxlDestroyChannel(
 
 
 /**
- * @defgroup channel_getters Getters
+ * @defgroup channel_getters Channel Getters
  * @ingroup ndxl_channel
  * @brief Getter functions for querying noise channel properties.
  *
@@ -113,6 +113,27 @@ _NDXLIMP_ const int _CDECL ndxlDestroyChannel(
 */
 _NDXLIMP_ const size_t _CDECL ndxlGetChannelEdgeDimension(
 	_In_ _Notnull_ NDXLChannel* _Channel
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the unique id (absolute index) of a channel.
+ *
+ * @param[in] _Channel
+ * Target channel to retrieve the index of.
+ *
+ * @return
+ * If _Channel is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Channel (the "how manieth" channel created over its host network's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetChannelPosition, which returns the relative index of _Channel (position in host network's channels array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Channel is NULL.
+ *
+ * @see ndxlGetChannelPosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetChannelIndex(
+    _In_ _Notnull_ NDXLChannel* _Channel
 ) _NOEXCEPT;
 
 /**
@@ -154,6 +175,27 @@ _NDXLIMP_ void* _CDECL ndxlGetChannelParams(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the element position (relative index) of a channel.
+ *
+ * @param[in] _Channel
+ * Target channel to retrieve the position of.
+ *
+ * @return
+ * If _Channel is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Channel (the position in its host network's channels array).
+ *
+ * @note
+ * Not to be confused with ndxlGetChannelIndex, which returns the absolute index of _Channel ("how manieth" channel created over its host network's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Channel is NULL.
+ *
+ * @see ndxlGetChannelIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetChannelPosition(
+    _In_ _Notnull_ NDXLChannel* _Channel
+) _NOEXCEPT;
+
+/**
  * @brief Gets the number of vertices affected by a noise channel.
  *
  * @param[in] _Channel
@@ -174,7 +216,7 @@ _NDXLIMP_ const size_t _CDECL ndxlGetChannelVertexDimension(
 
 
 /**
- * @defgroup channel_setters Setters
+ * @defgroup channel_setters Channel Setters
  * @ingroup ndxl_channel
  * @brief Setter functions for updating channel properties.
  *
@@ -213,7 +255,7 @@ _NDXLIMP_ const int _CDECL ndxlSetChannelParams(
 
 
 /**
- * @defgroup channel_functions Functions
+ * @defgroup channel_functions Channel Functions
  * @ingroup ndxl_channel
  * @brief Functions for operating on noise channels.
  *
@@ -230,7 +272,7 @@ _NDXLIMP_ const int _CDECL ndxlSetChannelParams(
  * Relative index (position) of edge in the array. Must be greater than or equal to zero, and less than ndxlGetChannelEdgeDimension(_Channel).
  *
  * @return
- * If _Channel is NULL or contains no edges, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLEdge pointer currently at position _Idx in the channel's underlying edge array.
+ * If _Channel is NULL or contains no edges, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLEdge pointer currently at position _Idx in the channel's underlying edge array.
  *
  * @note
  * The pointer refers to the original object in the channel, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
@@ -262,7 +304,7 @@ _NDXLIMP_ NDXLEdge* _CDECL ndxlChannelEdge(
  * Relative index (position) of vertex in the array. Must be greater than or equal to zero, and less than ndxlGetChannelVertexDimension(_Channel).
  *
  * @return
- * If _Channel is NULL or contains no vertices, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLVertex pointer currently at position _Idx in the channel's underlying vertex array.
+ * If _Channel is NULL or contains no vertices, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLVertex pointer currently at position _Idx in the channel's underlying vertex array.
  *
  * @note
  * The pointer refers to the original object in the channel, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.

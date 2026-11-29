@@ -305,8 +305,8 @@ int main(int argc, char** argv)
 ```
 
 Recall, however, that we used `malloc()` to create the `void* params` for the new generator and edges in our modified `edge_cb` - we now need to call `free()` on those pointers to avoid memory leaks.
-We can use the insertion order to our advantage: the new generator `gen2` will be the last vertex in the network, so we can access it using @ref ndxlGetNetworkLastVertex().
-The new edges will be the last three edges, so we can back-iterate over the network using @ref ndxlGetNetworkLastEdge() and @ref ndxlGetNetworkPreviousEdge().
+We can use the insertion order to our advantage: the new generator `gen2` will be the last vertex in the network, so we can access it using @ref ndxlNetworkVertex() at index @ref ndxlGetNetworkOrder() minus one.
+The new edges will be the last three edges, so we can back-iterate over the network using @ref ndxlNetworkEdge() starting at index @ref ndxlGetNetworkSize() minus one.
 
 ```c
 // ...

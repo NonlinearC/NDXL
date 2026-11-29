@@ -36,7 +36,7 @@
  * Flat output vector containing the time derivative of the calling vertex. ndxlGetVertexOrder(calling_vertex) total elements must be written to it, even if those elements are zero.
  *
  * @param[in] _Y
- * Flat input vector containing the current Runge-Kutta stage of the calling vertex. Is guaranteed to have ndxlGetVertexOrder(calling_vertex) elements.
+ * Flat input vector containing the current Runge-Kutta stage of the calling vertex. Is guaranteed to have ndxlGetVertexOrder(calling_vertex) elements. Can be modified in-place to supply an analytical solution, in which case the corresponding elements in `_dY` must be zero.
  *
  * @param[in] _Time
  * Local simulation time of the calling vertex, offset by a fraction of the step size corresponding to the next Runge-Kutta stage. Note that this is generally NOT equivalent to ndxlGetVertexTime(calling_vertex), which only updates on a successful step.
@@ -55,7 +55,7 @@
  *
  * @see ndxlGetVertexOrder
 */
-typedef int(*NDXLVertexDynamics)(NDXLVertex* _Vertex, double* _dY, const double* _Y, double _Time, void* _Params);
+typedef int(*NDXLVertexDynamics)(NDXLVertex* _Vertex, double* _dY, double* _Y, double _Time, void* _Params);
 
 /**
  * @brief Vertex noise function.
@@ -89,7 +89,7 @@ typedef int(*NDXLVertexDynamics)(NDXLVertex* _Vertex, double* _dY, const double*
  * @see ndxlGetVertexOrder
  * @see ndxlGetVertexChannelCount
 */
-typedef int(*NDXLVertexNoise)(NDXLVertex* _Vertex, double* _dG, const double* _Y, double _Time, void* _Params);
+typedef int(*NDXLVertexNoise)(NDXLVertex* _Vertex, double* _dG, double* _Y, double _Time, void* _Params);
 
 /**
  * @brief Vertex callback function.
@@ -128,7 +128,7 @@ extern "C" {
 #endif
 
 /**
- * @defgroup vertex_creation Constructor and Destructor
+ * @defgroup vertex_creation Vertex Constructor and Destructor
  * @ingroup ndxl_vertex
  * @brief Functions for creating and destroying vertices.
  *
@@ -152,6 +152,15 @@ extern "C" {
  * 
  * @param[in] _Noise
  * The noise function describing the noise amplitude over time. May be NULL, in which case _Channels must be NULL and _Nchannels must be 0.
+ * 
+ * @param[in] _Channels
+ * Array of NDXLChannel pointers defining which noise channels affect this vertex through _Noise. May be NULL unless _Nchannels is nonzero. If provided, any element may be NULL, which is interpreted as a new channel.
+ * - If _Channels is NULL and _Nchannels is 0, creates one new noise channel and assigns it to this vertex. The diffusion matrix has shape _Order x 1.
+ * - If _Channels is NULL and _Nchannels is nonzero, creates _Nchannels new noise channels and assigns them to this vertex. The diffusion matrix has shape _Order x _Nchannels.
+ * - If any element of _Channels is NULL, creates a new noise channel for that element and assigns it to this vertex. The diffusion matrix has shape _Order x _Nchannels.
+ * 
+ * @param[in] _Nchannels
+ * The number of noise channels this vertex is affected by. If _Noise is NULL, must be zero. If _Channels is not NULL, must be nonzero.
  * 
  * @param[in] _Callback
  * External discrete callback called once after each successful integration step. May be NULL.
@@ -228,7 +237,7 @@ _NDXLIMP_ const int _CDECL ndxlDestroyVertex(
 
 
 /**
- * @defgroup vertex_getters Getters
+ * @defgroup vertex_getters Vertex Getters
  * @ingroup ndxl_vertex
  * @brief Getter functions for querying vertex properties
  *
@@ -367,6 +376,27 @@ _NDXLIMP_ const size_t _CDECL ndxlGetVertexDimension(
 */
 _NDXLIMP_ NDXLVertexDynamics _CDECL ndxlGetVertexDynamics(
 	_In_ _Notnull_ NDXLVertex* _Vertex
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the unique id (absolute index) of a vertex.
+ *
+ * @param[in] _Vertex
+ * Target vertex to retrieve the index of.
+ *
+ * @return
+ * If _Vertex is NULL, returns @ref NDXL_ERR, otherwise returns the absolute index of _Vertex (the "how manieth" vertex created over its host network's lifetime).
+ *
+ * @note
+ * Not to be confused with ndxlGetVertexPosition, which returns the relative index of _Vertex (position in host network's vertices array).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Vertex is NULL.
+ *
+ * @see ndxlGetVertexPosition
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetVertexIndex(
+    _In_ _Notnull_ NDXLVertex* _Vertex
 ) _NOEXCEPT;
 
 /**
@@ -511,6 +541,27 @@ _NDXLIMP_ NDXLVertexNoise _CDECL ndxlGetVertexNoise(
 ) _NOEXCEPT;
 
 /**
+ * @brief Gets the number of noise channels affecting a vertex.
+ *
+ * @param[in] _Vertex
+ * Target vertex to retrieve the noise dimension of.
+ *
+ * @return
+ * If _Vertex is NULL, returns @ref NDXL_ERR, otherwise returns the number of noise channels affecting _Vertex (number of columns in diffusion matrix).
+ *
+ * @note
+ * If _Noise is NULL, this function returns zero (unless _Vertex is also NULL). If both _Channels was NULL and _Nchannels was 0 during construction, the vertex is assigned a single, independent noise channel.
+ *
+ * @par Errors raised
+ * - @ref  NDXL_ARG_ERR : _Vertex is NULL.
+ *
+ * @see ndxlCreateVertex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetVertexNoiseDimension(
+    _In_ _Notnull_ NDXLVertex* _Vertex
+) _NOEXCEPT;
+
+/**
  * @brief Gets the user-defined `void* _Params` of a vertex.
  *
  * @param[in] _Vertex
@@ -530,6 +581,27 @@ _NDXLIMP_ NDXLVertexNoise _CDECL ndxlGetVertexNoise(
 */
 _NDXLIMP_ void* _CDECL ndxlGetVertexParams(
 	_In_ _Notnull_ NDXLVertex* _Vertex
+) _NOEXCEPT;
+
+/**
+ * @brief Gets the element position (relative index) of a vertex.
+ *
+ * @param[in] _Vertex
+ * Target vertex to retrieve the position of.
+ *
+ * @return
+ * If _Vertex is NULL, returns @ref NDXL_ERR, otherwise returns the relative index of _Vertex (the position in its host network's vertices array).
+ *
+ * @note
+ * Not to be confused with ndxlGetVertexIndex, which returns the absolute index of _Vertex ("how manieth" vertex created over its host network's lifetime).
+ *
+ * @par Errors raised
+ * - @ref NDXL_ARG_ERR : _Vertex is NULL.
+ *
+ * @see ndxlGetVertexIndex
+*/
+_NDXLIMP_ const size_t _CDECL ndxlGetVertexPosition(
+    _In_ _Notnull_ NDXLVertex* _Vertex
 ) _NOEXCEPT;
 
 /**
@@ -558,7 +630,7 @@ _NDXLIMP_ const double _CDECL ndxlGetVertexTime(
 
 
 /**
- * @defgroup vertex_setters Setters
+ * @defgroup vertex_setters Vertex Setters
  * @ingroup ndxl_vertex
  * @brief Setter functions for updating vertex properties.
  *
@@ -676,7 +748,7 @@ _NDXLIMP_ const int _CDECL ndxlSetVertexParams(
 
 
 /**
- * @defgroup vertex_functions Functions
+ * @defgroup vertex_functions Vertex Functions
  * @ingroup ndxl_vertex
  * @brief Functions for operating on vertices.
  *
@@ -693,7 +765,7 @@ _NDXLIMP_ const int _CDECL ndxlSetVertexParams(
  * Relative index (position) of channel in the array. Must be greater than or equal to zero, and less than ndxlGetVertexNoiseDimension(_Vertex).
  *
  * @return
- * If _Vertex is NULL or contains no channels, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLChannel pointer currently at position _Idx in the vertex's underlying channel array.
+ * If _Vertex is NULL or contains no channels, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLChannel pointer currently at position _Idx in the vertex's underlying channel array.
  *
  * @note
  * The pointer refers to the original object in the vertex, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.
@@ -725,7 +797,7 @@ _NDXLIMP_ NDXLChannel* _CDECL ndxlVertexChannel(
  * Relative index (position) of edge in the array. Must be greater than or equal to zero, and less than ndxlGetVertexDegree(_Vertex).
  *
  * @return
- * If _Vertex is NULL or contains no edges, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns NDXLEdge pointer currently at position _Idx in the vertex's underlying edge array.
+ * If _Vertex is NULL or contains no edges, or _Idx is out of bounds of the underlying array, returns NULL, otherwise returns the NDXLEdge pointer currently at position _Idx in the vertex's underlying edge array.
  *
  * @note
  * The pointer refers to the original object in the vertex, so modifications through it affect the object directly. The returned object can be used to modify or destroy its referenced object without invalidating the object itself.

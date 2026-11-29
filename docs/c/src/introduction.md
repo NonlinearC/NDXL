@@ -1,4 +1,4 @@
-# Introduction
+# Introduction {#introduction}
 Welcome to the Network Dynamics eXperimentation Library (`NDXL`) documentation @NDXL_VERSION@.
 
 Looking for another release? Visit the [documentation version index](https://nonlinearc.github.io/NDXL/).
