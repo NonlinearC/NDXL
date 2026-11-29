@@ -395,30 +395,33 @@ void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta, const cha
     }
 	_Edge->time += _Delta;
 
-	// Accumulate source vertex state
-	NDXLVertexState* state = __ndxlCreateVertexState(_Edge, 1);
-    memcpy(state->slope, _Edge->src->network->rkf[_Idx] + _Edge->src->nidx, _Edge->src->datsz);
-	_Edge->src_tail->next = state;
-	_Edge->src_tail = _Edge->src_tail->next;
-	while ((_Edge->src_tail->time - _Edge->src_head->next->time) > _Edge->delay)
-	{
-		_Edge->src_head = _Edge->src_head->next;
-		__ndxlDestroyVertexState(_Edge->src_head->prev);
-	}
+    if (_Edge->delay)
+    {
+        // Accumulate source vertex state
+        NDXLVertexState* state = __ndxlCreateVertexState(_Edge, 1);
+        memcpy(state->slope, _Edge->src->network->rkf[_Idx] + _Edge->src->nidx, _Edge->src->datsz);
+        _Edge->src_tail->next = state;
+        _Edge->src_tail = _Edge->src_tail->next;
+        while ((_Edge->src_tail->time - _Edge->src_head->next->time) > _Edge->delay)
+        {
+            _Edge->src_head = _Edge->src_head->next;
+            __ndxlDestroyVertexState(_Edge->src_head->prev);
+        }
 
-	// Accumulate destination vertex state
-	if (!(_Edge->directed))
-	{
-		state = __ndxlCreateVertexState(_Edge, 0);
-        memcpy(state->slope, _Edge->dest->network->rkf[_Idx] + _Edge->dest->nidx, _Edge->dest->datsz);
-		_Edge->dest_tail->next = state;
-		_Edge->dest_tail = _Edge->dest_tail->next;
-		while ((_Edge->dest_tail->time - _Edge->dest_head->next->time) > _Edge->delay)
-		{
-			_Edge->dest_head = _Edge->dest_head->next;
-			__ndxlDestroyVertexState(_Edge->dest_head->prev);
-		}
-	}
+        // Accumulate destination vertex state
+        if (!(_Edge->directed))
+        {
+            state = __ndxlCreateVertexState(_Edge, 0);
+            memcpy(state->slope, _Edge->dest->network->rkf[_Idx] + _Edge->dest->nidx, _Edge->dest->datsz);
+            _Edge->dest_tail->next = state;
+            _Edge->dest_tail = _Edge->dest_tail->next;
+            while ((_Edge->dest_tail->time - _Edge->dest_head->next->time) > _Edge->delay)
+            {
+                _Edge->dest_head = _Edge->dest_head->next;
+                __ndxlDestroyVertexState(_Edge->dest_head->prev);
+            }
+        }
+    }
 }
 
 const char __ndxlEdgeConnectsVertex(NDXLEdge* _Edge, NDXLVertex* _Vertex)

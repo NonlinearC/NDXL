@@ -575,6 +575,30 @@ class network:
 			If an unkown method name is provided, or the simulation fails due to an external error.
 		KeyError
 			If an unknown or repeated keyword is passed to `**simkwargs`.
+
+		Examples
+		--------
+		>>> # Simulate `nwk` object using default integrator
+		>>> nwk.simulate(5.)
+		>>>
+		>>> # Simulate `nwk` by specifying a method
+		>>> nwk.simulate(5., method="dopri")
+		>>> nwk.simulate(5., method=ndxl.methods.dopri)
+		>>>
+		>>> # Some methods have multiple aliases
+		>>> nwk.simulate(5., method=ndxl.methods.rkck)
+		>>> nwk.simulate(5., method="rkck")
+		>>> nwk.simulate(5., method=ndxl.methods.cashkarp)
+		>>> nwk.simulate(5., method="cash karp")
+		>>>
+		>>> # **simkwargs for static methods
+		>>> nwk.simulate(5., method="ralston", h=0.05, cb=lambda n, t: print(f"Time = {t}"))
+		>>> nwk.simulate(5., method=ndxl.methods.nystrom, h=1e-3)
+		>>>
+		>>> # **simkwargs for adaptive methods
+		>>> nwk.simulate(5., method="radau", atol=1e-5 rtol=1e-7)
+		>>> nwk.simulate(5., method=ndxl.methods.heun, tstops=[1., 3.])
+		>>> nwk.simulate(5., cb=lambda n, t: print(f"Time = {t}"))
 		"""
 		# Ensure tspan is a numeric, non-complex value
 		if (not isinstance(tspan, float)) and (not isinstance(tspan, int)):
@@ -673,13 +697,13 @@ class network:
 		state : None or scalar or iterable, optional
 			Initial conditions of this vertex, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the vertex.
 		dynamics : None or callable, optional
-			How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(vert, y, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static vertex).
+			How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(vert, x, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static vertex).
 		noise : None or callable, optional
-			Stochastic process driving the state vector of the vertex. If provided, must have the signature `noise(vert, y, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.
+			Stochastic process driving the state vector of the vertex. If provided, must have the signature `noise(vert, x, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.
 		channels: None or channel or iterable of channel, optional
 			Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this vertex is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this vertex. Default is `None`.
 		cb : None or callable, optional
-			If provided, must have the signature `cb(vert, y, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.
+			If provided, must have the signature `cb(vert, x, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.
 		atol : float
 			Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.
 		rtol : float

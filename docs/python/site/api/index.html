@@ -48,6 +48,8 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -64,6 +66,11 @@
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
+      
+        
+        <a href="#api-reference" class="md-skip">
+          Skip to content
+        </a>
       
     </div>
     <div data-md-component="announce">
@@ -275,6 +282,26 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -292,6 +319,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#module-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-interface-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python interface conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-reference_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -462,6 +541,49 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#module-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-interface-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python interface conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-reference_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -478,9 +600,67 @@
 
 
 
-  <h1>Overview</h1>
-
-
+<h1 id="api-reference">API Reference</h1>
+<p>The <code>NDXL Python</code> API provides a high-level interface to the underlying <code>NDXL</code> simulation library.
+It exposes the functionality of the <code>C</code> library through <code>Python</code> wrapper objects and functions, allowing users to construct, configure, and simulate complex networks without directly interacting with the underlying <code>C</code> interface.</p>
+<p>The <code>Python</code> API is organised into several modules, each responsible for a particular component of the library.</p>
+<h2 id="module-structure">Module structure</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Description</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ndxl.core</code></td>
+<td>Core definitions, constants, and low-level bindings to the <code>NDXL C</code> library.</td>
+<td><a href="core/">Core</a></td>
+</tr>
+<tr>
+<td><code>ndxl.network</code></td>
+<td>Network construction, simulation, and integration methods.</td>
+<td><a href="network/">Network</a></td>
+</tr>
+<tr>
+<td><code>ndxl.vertex</code></td>
+<td>Vertex construction, state access, and vertex-specific functionality.</td>
+<td><a href="vertex/">Vertex</a></td>
+</tr>
+<tr>
+<td><code>ndxl.edge</code></td>
+<td>Edge construction, coupling, and edge-specific functionality.</td>
+<td><a href="edge/">Edge</a></td>
+</tr>
+<tr>
+<td><code>ndxl.channel</code></td>
+<td>Noise channel construction and management.</td>
+<td><a href="channel/">Channel</a></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>network</code>, <code>vertex</code>, <code>edge</code>, and <code>channel</code> objects represent the primary components of an <code>NDXL</code> simulation. Networks contain vertices and edges, while noise channels can be associated with the vertices and edges they affect.</p>
+<h2 id="python-interface-conventions"><code>Python</code> interface conventions</h2>
+<p>The <code>Python</code> interface uses familiar <code>Python</code> objects and conventions wherever possible. In particular:</p>
+<ul>
+<li>Network components are represented by <code>Python</code> classes.</li>
+<li>State vectors and other numerical data are exposed through NumPy arrays.</li>
+<li>User-defined dynamics, noise, and callback functions are supplied as <code>Python</code> callables.</li>
+<li>Simulation methods are selected through the <code>ndxl.methods</code> interface.</li>
+<li>Additional user-defined parameters can be supplied when constructing network components.</li>
+</ul>
+<p>Some objects expose direct access to underlying simulation state. The behaviour and lifetime of such data are documented alongside the corresponding properties and methods.</p>
+<h2 id="api-reference_1">API reference</h2>
+<p>The following pages document the individual modules and their available classes, functions, and attributes.</p>
+<ul>
+<li><a href="core/">Core</a></li>
+<li><a href="network/">Network</a></li>
+<li><a href="vertex/">Vertex</a></li>
+<li><a href="edge/">Edge</a></li>
+<li><a href="channel/">Channel</a></li>
+</ul>
 
 
 
@@ -534,6 +714,8 @@
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

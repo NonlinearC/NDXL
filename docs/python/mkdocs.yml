@@ -4,6 +4,12 @@ dev_addr: 127.0.0.1:8080
 
 theme:
   name: material
+  features:
+    - navigation.footer
+    - navigation.indexes
+  icon:
+    previous: fontawesome/solid/angle-left
+    next: fontawesome/solid/angle-right
 
 plugins:
   - search
@@ -16,6 +22,7 @@ plugins:
           paths: [../../bindings/python/src]
           options:
             docstring_style: numpy
+            docstring_section_style: table
             allow_inspection: false
             force_inspection: false
             show_source: true
@@ -28,12 +35,28 @@ plugins:
             show_if_no_docstring: false
             filters: public
 
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
 nav:
   - Home: index.md
+  - Getting Stared: getting-started.md
+  - Network construction: network-construction.md
+  - State vectors: state-vectors.md
+  - Agent dynamics: dynamics.md
+  - Simulation: simulation.md
+  - Examples: examples.md
   - API Reference:
-      - Overview: reference/index.md
-      - Core: reference/core.md
-      - Network: reference/network.md
-      - Channel: reference/channel.md
-      - Vertex: reference/vertex.md
-      - Edge: reference/edge.md
+      - api/index.md
+      - Core: api/core.md
+      - Network: api/network.md
+      - Channel: api/channel.md
+      - Vertex: api/vertex.md
+      - Edge: api/edge.md

@@ -1,5 +1,4 @@
 # Acquiring {#installation}
-
 `NDXL` can be obtained from the library's <b>[GitHub repository](https://github.com/NonlinearC/NDXL/tree/main/NDXL)</b>.
 The `C/C++` header files are located inside the `include` folder, and the precompiled libraries are located inside the `lib` folder.
 Copy these folders directly into the working directory of your project, which we will assume has the following structure:

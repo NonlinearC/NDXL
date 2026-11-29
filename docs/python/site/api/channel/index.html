@@ -48,6 +48,8 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -843,6 +845,26 @@
 
 
 <h1 id="channel">Channel</h1>
+<p>The <code>channel</code> module defines the <code>channel</code> wrapper class, which represents a single, independent Wiener process for stochastic systems.
+Multiple agents can be affected by the same <code>channel</code>, and each agent can be affected by multiple <code>channel</code>s.
+The number of noise channels driving an agent's stochastic contribution is called its <b>noise dimension</b> (see <a class="autorefs autorefs-internal" title="noise_dimension
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.noise_dimension">vertex.noise_dimension</a> and <a class="autorefs autorefs-internal" title="noise_dimension
+
+  
+      property
+  " href="../edge/#ndxl.edge.edge.noise_dimension">edge.noise_dimension</a>).
+An agent's noise function returns a diffusion matrix of shape <code>(dimension, noise_dimension)</code>, where <code>dimension</code> is the number of elements in the agent's state vector (see <a class="autorefs autorefs-internal" title="dimension
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.dimension">vertex.dimension</a> and <a class="autorefs autorefs-internal" title="dimension
+
+  
+      property
+  " href="../edge/#ndxl.edge.edge.dimension">edge.dimension</a>).</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1815,6 +1837,8 @@ It is therefore highly recommended to first ensure that both <code>self.edge_dim
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

@@ -1,11 +1,11 @@
 # Introduction {#introduction}
 Welcome to the Network Dynamics eXperimentation Library (`NDXL`) documentation @NDXL_VERSION@.
 
-Looking for another release? Visit the [documentation version index](https://nonlinearc.github.io/NDXL/).
+Looking for another release? Visit the <b>[documentation version index](https://nonlinearc.github.io/NDXL/)</b>.
 
 If this is your first visit, we recommend treating the documentation as a book, going from basic concepts to advanced tutorials and implementation details.
 
-## What is `NDXL`?
+## What is NDXL?
 `NDXL` is a cross-platform and programming language-independent package for simulating complex network dynamics, with an emphasis on dynamic topologies.
 What this simply means is:
 
@@ -14,7 +14,7 @@ What this simply means is:
 - It facilitates simulation of networks whose number and arrangement of vertices and edges change over time
 - It supports a wide range of network structures and systems of differential equations, including ordinary, delayed, and stochastic dynamics
 
-## Why use `NDXL`?
+## Why use NDXL?
 A wide variety of scientific disciplines rely on network-based modelling to simulate complex systems composed of interacting, potentially heterogeneous components.
 These include, but are not limited to:
 
@@ -34,9 +34,6 @@ These networks often exhibit behaviour which is difficult/impossible to capture 
 `NDXL` makes simulating these easy, as vertices and edges can be added to/removed from/changed in the network while a simulation is running.
 This process is detailed in the @ref dyntop section.
 
-Unfortunately, supporting dynamic topologies introduces additional computational and memory-management overhead compared with implementations designed exclusively for static networks.
-`NDXL` is continuously being optimised to minimise this overhead.
-
 ## Where to begin?
 Instructions for acquiring, installing, and compiling against the `NDXL` library and header files can be found in the @ref installation section.
 The @ref concepts section then explains the terminology used throughout `NDXL` and network dynamics, and the @ref ndxl_err section provides details on how and when errors are raised and handled in `NDXL`.
@@ -45,7 +42,7 @@ Finally, the <b>[API](topics.html)</b> section provides detailed descriptions on
 
 ## FAQ
 
-### How do I use `NDXL` from other programming languages?
+### How do I use NDXL from other programming languages?
 Through language-specific bindings that expose NDXL's compiled `C` library to the target programming language.
 For example, the official `Python` version is available on PyPI <b>[here](https://pypi.org/project/ndxl/)</b>.
 Future work on `NDXL` will involve creating language-specific bindings for other languages like Julia.
@@ -56,7 +53,7 @@ For a detailed guide on how to import `NDXL` into another programming language (
 
 \note `NDXL` is distributed under the <b>[GNU General Public License, version 3 (GPL-3.0)](https://www.gnu.org/licenses/gpl-3.0.en.html)</b>. You are free to develop and distribute your own language bindings and derivative works, provided that you comply with the applicable terms of the licence.
 
-### Should I use `NDXL` from `C`?
+### Should I use NDXL from C?
 Situationally.
 
 The API is designed to provide the user with as much control as possible over the underlying mechanics of the network.
@@ -71,7 +68,7 @@ A general rule of thumb would therefore be:
 - Use either `NDXL` API when simulating small static networks e.g., a \f$100\f$-node Kuramoto network.
 - Use a package like [NetworkDynamics.jl](https://juliadynamics.github.io/NetworkDynamics.jl/stable/) when simulating large static networks e.g., a \f$10000\f$-node swing equation.
 
-### What kinds of networks can `NDXL` simulate?
+### What kinds of networks can NDXL simulate?
 Almost everything.
 
 There are certain classes of differential equation that `NDXL` does not directly support (yet), for example, differential algebraic equations (DAEs).

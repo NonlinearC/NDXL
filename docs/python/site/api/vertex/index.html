@@ -48,6 +48,8 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -444,6 +446,39 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#ndxl.vertex" class="md-nav__link">
@@ -847,6 +882,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ndxl.vertex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1195,6 +1263,73 @@
 
 
 <h1 id="vertex">Vertex</h1>
+<p>The <code>vertex</code> module defines the <code>vertex</code> wrapper class, which represents a node in a graph.
+Each vertex is described by its array of time-dependent parameters <span class="arithmatex">\(\vec{x}\)</span> called its <a class="autorefs autorefs-internal" title="state
+
+  
+      property
+  " href="#ndxl.vertex.vertex.state">state vector</a>, and set of time-invariant parameters <span class="arithmatex">\(\mathcal{P}\)</span> (constants) defined by the <code>args</code> parameter during <a class="autorefs autorefs-internal" title="create_vertex(state=None, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../network/#ndxl.network.network.create_vertex">construction</a>.</p>
+<h2 id="dynamics">Dynamics</h2>
+<p>Vertex dynamics describe the evolution of <span class="arithmatex">\(\vec{x}\)</span> over time <span class="arithmatex">\(t\)</span> as initial value problems (IVPs).
+In <code>NDXL</code>, they are described by <code>Python callable</code>s with the signature <code>dynamics(vert, x, t, *args)</code>, where <code>vert</code> is the calling vertex.
+For example, if we want the dynamics of a vertex to follow <span class="arithmatex">\(\frac{dx}{dt} = Axt;~x(t=0)=1\)</span>, in <code>Python</code> we would write:</p>
+<pre><code class="language-python">import ndxl
+
+def dynamics(vert, x, t, A):
+    return A * x * t
+
+nwk = ndxl.create_network()
+v = nwk.create_vertex(1., dynamics=dynamics)
+nwk.simulate(4.)
+</code></pre>
+<p>The return value must either be a scalar or an iterable with the same shape as <code>x</code>.</p>
+<h2 id="noise">Noise</h2>
+<p>Vertex noise imposes random fluctuations on the state vector in the form of Brownian motion.
+In <code>NDXL</code>, they are described by <code>Python callable</code>s with the signature <code>noise(vert, x, t, *args)</code>, where <code>vert</code> is the calling vertex.
+For example, if we want to modify the above example to be subject to a constant noise amplitude of <span class="arithmatex">\(1.5\)</span>, in <code>Python</code> we would write:</p>
+<pre><code class="language-python">import ndxl
+
+def dynamics(vert, x, t, A):
+    return A * x * t
+
+def noise(vert, x, t, A):
+    return 1.5
+
+nwk = ndxl.create_network()
+v = nwk.create_vertex(1., dynamics=dynamics, noise=noise)
+nwk.simulate(4., method=&quot;heun&quot;)
+</code></pre>
+<p>The return value must either be a scalar or an iterable with shape <code>(</code><a class="autorefs autorefs-internal" title="dimension
+
+  
+      property
+  " href="#ndxl.vertex.vertex.dimension"><code>dimension</code></a><code>,</code><a class="autorefs autorefs-internal" title="noise_dimension
+
+  
+      property
+  " href="#ndxl.vertex.vertex.noise_dimension"><code>noise_dimension</code></a><code>)</code>.
+See the <a href="../channel/">channel</a> page for more information.</p>
+<h2 id="callbacks">Callbacks</h2>
+<p>Vertex callbacks are evaluated after a successful integration step, enabling post-step modification of the object.
+In <code>NDXL</code>, they are described by <code>Python callable</code>s with the signature <code>cb(vert, x, t, *args)</code>, where <code>vert</code> is the calling vertex.
+For example, we modify the above example to reset <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x_0\)</span> at <span class="arithmatex">\(t=2\)</span>.</p>
+<pre><code class="language-python">import ndxl
+
+def dynamics(vert, x, t, A):
+    return A * x * t
+
+def noise(vert, x, t, A):
+    return 1.5
+
+def cb(vert, x, t, A):
+    if t == 2.:
+        x[0] = x.initial_state
+
+nwk = ndxl.create_network()
+v = nwk.create_vertex(1., dynamics=dynamics, noise=noise, cb=cb)
+nwk.simulate(4., method=&quot;heun&quot;, tstops=2.)
+</code></pre>
+<p>Callbacks must have no return value (or return <code>None</code>).</p>
 
 
 <div class="doc doc-object doc-module">
@@ -2780,7 +2915,7 @@ Modification should be done before/after integration steps e.g., during a callba
 
 
 <h4 id="ndxl.vertex.vertex.create_edge" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">create_edge</span><span class="p">(</span><span class="n">vert</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">create_edge</span><span class="p">(</span><span class="n">vert</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 </h4>
 
@@ -3088,7 +3223,7 @@ Modification should be done before/after integration steps e.g., during a callba
 <span class="normal">654</span>
 <span class="normal">655</span>
 <span class="normal">656</span>
-<span class="normal">657</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vert</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="normal">657</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vert</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Creates a new edge with this vertex as the source vertex.</span>
 
 <span class="sd">	Parameters</span>
@@ -3131,7 +3266,7 @@ Modification should be done before/after integration steps e.g., during a callba
 <span class="sd">	[network][ndxl.vertex.vertex.network] : Get the owning network of the vertex.</span>
 <span class="sd">	[network.create_edge][ndxl.network.network.create_edge] : Create an edge between two vertices in a network.</span>
 <span class="sd">	"""</span>
-	<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">network</span><span class="o">.</span><span class="n">create_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vert</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="n">directed</span><span class="p">,</span> <span class="n">dynamics</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">cb</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="n">cplx</span><span class="p">)</span>
+	<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">network</span><span class="o">.</span><span class="n">create_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vert</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="n">directed</span><span class="p">,</span> <span class="n">dynamics</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">cb</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">cplx</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3658,8 +3793,8 @@ Modification should be done before/after integration steps e.g., during a callba
 <span class="sd">	"""</span>
 	<span class="n">_vert</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">neighbour</span><span class="p">(</span><span class="n">ed</span><span class="p">)</span>
 	<span class="k">if</span> <span class="n">_vert</span><span class="p">:</span>
-		<span class="n">_dim</span> <span class="o">=</span> <span class="n">_vert</span><span class="o">.</span><span class="n">order</span>
-		<span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_array</span><span class="p">(</span><span class="n">ndxlGetVertexNeighbourState</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">ed</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">_dim</span><span class="p">,))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">complex</span> <span class="k">if</span> <span class="n">_vert</span><span class="o">.</span><span class="n">cplx</span> <span class="k">else</span> <span class="nb">float</span><span class="p">)</span>
+		<span class="n">_dim</span> <span class="o">=</span> <span class="n">_vert</span><span class="o">.</span><span class="n">dimension</span>
+		<span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_array</span><span class="p">(</span><span class="n">ndxlGetVertexNeighbourState</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">ed</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">_dim</span><span class="p">,))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">complex</span> <span class="k">if</span> <span class="n">_vert</span><span class="o">.</span><span class="n">cplx</span> <span class="k">else</span> <span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">_vert</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 	<span class="k">return</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3737,6 +3872,8 @@ Modification should be done before/after integration steps e.g., during a callba
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

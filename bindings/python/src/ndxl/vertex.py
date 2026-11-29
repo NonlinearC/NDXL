@@ -262,7 +262,7 @@ class vertex:
 		Parameters
 		----------
 		cb : None or callable
-			If not `None`, must have the signature `cb(vert, y, t, *args)`.
+			If not `None`, must have the signature `cb(vert, x, t, *args)`.
 
 		Returns
 		-------
@@ -393,7 +393,7 @@ class vertex:
 		Parameters
 		----------
 		fn : None or callable
-			If not `None`, must have the signature `dynamics(vert, y, t, *args)`, and return a scalar or iterable with the same shape as `self.state`.
+			If not `None`, must have the signature `dynamics(vert, x, t, *args)`, and return a scalar or iterable with the same shape as `self.state`.
 
 		Returns
 		-------
@@ -488,7 +488,7 @@ class vertex:
 		Parameters
 		----------
 		zeta : None or callable
-			If not `None`, must have the signature `noise(vert, y, t, *args)`, and return a scalar or iterable with shape `self.dimension x self.noise_dimension`.
+			If not `None`, must have the signature `noise(vert, x, t, *args)`, and return a scalar or iterable with shape `self.dimension x self.noise_dimension`.
 
 		Returns
 		-------

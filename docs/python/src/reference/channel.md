@@ -1,3 +1,0 @@
-# Channel
-
-::: ndxl.channel

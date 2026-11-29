@@ -46,6 +46,8 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -472,6 +474,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ndxl.edge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -845,6 +880,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ndxl.edge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1193,6 +1261,80 @@
 
 
 <h1 id="edge">Edge</h1>
+<p>The <code>edge</code> module defines the <code>edge</code> wrapper class, which represents a coupling between two nodes in a graph.
+Each edge is described by its array of time-dependent parameters <span class="arithmatex">\(\vec{y}\)</span> called its <a class="autorefs autorefs-internal" title="state
+
+  
+      property
+  " href="#ndxl.edge.edge.state">state vector</a>, and set of time-invariant parameters <span class="arithmatex">\(\mathcal{Q}\)</span> (constants) defined by the <code>args</code> parameter during <a class="autorefs autorefs-internal" title="create_edge(src, dest, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../network/#ndxl.network.network.create_edge">construction</a>.</p>
+<h2 id="dynamics">Dynamics</h2>
+<p>Edge dynamics describe the evolution of <span class="arithmatex">\(\vec{y}\)</span> over time <span class="arithmatex">\(t\)</span> as initial value problems (IVPs).
+In <code>NDXL</code>, they are described by <code>Python callable</code>s with the signature <code>dynamics(ed, y, t, *args)</code>, where <code>ed</code> is the calling edge.
+For example, if we want the dynamics of a edge to follow <span class="arithmatex">\(\frac{dy}{dt} = Ayt;~y(t=0)=1\)</span>, in <code>Python</code> we would write:</p>
+<pre><code class="language-python">import ndxl
+
+def dynamics(ed, y, t, A):
+    return A * y * t
+
+nwk = ndxl.create_network()
+v1 = nwk.create_vertex()
+v2 = nwk.create_vertex()
+v1.create_edge(v2, 1., dynamics=dynamics)
+nwk.simulate(4.)
+</code></pre>
+<p>The return value must either be a scalar or an iterable with the same shape as <code>y</code>.
+Note that we first created <code>v1</code> and <code>v2</code>, as an edge needs to be created between two vertices.</p>
+<h2 id="noise">Noise</h2>
+<p>Edge noise imposes random fluctuations on the state vector in the form of Brownian motion.
+In <code>NDXL</code>, they are described by <code>Python callable</code>s with the signature <code>noise(ed, y, t, *args)</code>, where <code>ed</code> is the calling edge.
+For example, if we want to modify the above example to be subject to a constant noise amplitude of <span class="arithmatex">\(1.5\)</span>, in <code>Python</code> we would write:</p>
+<pre><code class="language-python">import ndxl
+
+def dynamics(vert, y, t, A):
+    return A * y * t
+
+def noise(vert, y, t, A):
+    return 1.5
+
+nwk = ndxl.create_network()
+v1 = nwk.create_vertex()
+v2 = nwk.create_vertex()
+v1.create_edge(v2, 1., dynamics=dynamics, noise=noise)
+nwk.simulate(4., method=&quot;heun&quot;)
+</code></pre>
+<p>The return value must either be a scalar or an iterable with shape <code>(</code><a class="autorefs autorefs-internal" title="dimension
+
+  
+      property
+  " href="#ndxl.edge.edge.dimension"><code>dimension</code></a><code>,</code><a class="autorefs autorefs-internal" title="noise_dimension
+
+  
+      property
+  " href="#ndxl.edge.edge.noise_dimension"><code>noise_dimension</code></a><code>)</code>.
+See the <a href="../channel/">channel</a> page for more information.</p>
+<h2 id="callbacks">Callbacks</h2>
+<p>Edge callbacks are evaluated after a successful integration step, enabling post-step modification of the object.
+In <code>NDXL</code>, they are described by <code>Python callable</code>s with the signature <code>cb(ed, y, t, *args)</code>, where <code>ed</code> is the calling edge.
+For example, we modify the above example to reset <span class="arithmatex">\(y\)</span> to <span class="arithmatex">\(y_0\)</span> at <span class="arithmatex">\(t=2\)</span>.</p>
+<pre><code class="language-python">import ndxl
+
+def dynamics(vert, y, t, A):
+    return A * y * t
+
+def noise(vert, y, t, A):
+    return 1.5
+
+def cb(vert, y, t, A):
+    if t == 2.:
+        y[0] = y.initial_state
+
+nwk = ndxl.create_network()
+v1 = nwk.create_vertex()
+v2 = nwk.create_vertex()
+v1.create_edge(v2, 1., dynamics=dynamics, noise=noise, cb=cb)
+nwk.simulate(4., method=&quot;heun&quot;, tstops=2.)
+</code></pre>
+<p>Callbacks must have no return value (or return <code>None</code>).</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1351,7 +1493,7 @@
 <details class="see-also" open>
   <summary>See Also</summary>
   <p><a class="autorefs autorefs-internal" title="create_edge(src, dest, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../network/#ndxl.network.network.create_edge">create_edge</a> : Creating an edge in a network.
-<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, args=None, atol=0.0, rtol=0.0, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">create_edge</a> : Creating an edge from a source vertex.</p>
+<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">create_edge</a> : Creating an edge from a source vertex.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -1808,7 +1950,7 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <details class="see-also" open>
   <summary>See Also</summary>
   <p><a class="autorefs autorefs-internal" title="create_edge(src, dest, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../network/#ndxl.network.network.create_edge">create_edge</a> : Create an edge with complex-valued state vector in a network.
-<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, args=None, atol=0.0, rtol=0.0, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">create_edge</a> : Create an edge with complex-valued state vector from a source vertex.</p>
+<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">create_edge</a> : Create an edge with complex-valued state vector from a source vertex.</p>
 </details>
     </div>
 
@@ -2080,7 +2222,7 @@ To get the actual shape of the state vector as it was assigned, use <code>shape<
 <details class="see-also" open>
   <summary>See Also</summary>
   <p><a class="autorefs autorefs-internal" title="create_edge(src, dest, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../network/#ndxl.network.network.create_edge">create_edge</a> : Create a directed edge in a network.
-<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, args=None, atol=0.0, rtol=0.0, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">create_edge</a> : Create a directed edge on a vertex.</p>
+<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">create_edge</a> : Create a directed edge on a vertex.</p>
 </details>
     </div>
 
@@ -2471,7 +2613,7 @@ The return value therefore follows the same rules as <code>self.dimension</code>
 <details class="see-also" open>
   <summary>See Also</summary>
   <p><a class="autorefs autorefs-internal" title="create_edge(src, dest, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../network/#ndxl.network.network.create_edge"><code>create_edge</code></a> : Create an edge in a network.
-<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, args=None, atol=0.0, rtol=0.0, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge"><code>create_edge</code></a> : Create an edge from a source vertex.</p>
+<a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge"><code>create_edge</code></a> : Create an edge from a source vertex.</p>
 </details>
     </div>
 
@@ -3146,6 +3288,8 @@ Modification should be done before/after integration steps e.g., during a callba
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
