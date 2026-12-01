@@ -32,9 +32,11 @@ int kuramoto(NDXLVertex* vert, double* dtheta, double* theta, double t, void* p)
 
 int main(int argc, char** argv)
 {
+	printf("Creating network\n");
 	double t_set0, t_set1, t_sim0, t_sim1, set_mean, set_std, sim_mean, sim_std;
 	FILE* f_bm = fopen("ndxl.csv", "w");
 	const double simtimes[3] = { 10.0, 20.0, 30.0 };
+	printf("Running\n");
 
 	for (long n = 20, j = 0; n <= 200; n *= 10, j++)
 	{

@@ -2,6 +2,7 @@
 #define _CORENDXL_DEFS_
 
 #include <float.h>	// DBL_EPSILON
+#include <math.h>   // sqrt()
 #include <stdio.h>	// printf(), stdout, stderr
 #include <stdlib.h>	// calloc(), free(), malloc(), rand(), realloc(), srand()
 #include <string.h>	// memcpy(), memset()

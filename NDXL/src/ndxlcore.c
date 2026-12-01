@@ -23,7 +23,7 @@ static inline void __onExit()
 void __ndxlInit()
 {
 	atexit(__onExit);
-	__ndxlNetworks = (NDXLNetwork**)malloc(__ndxlNetworkCap * sizeof(NDXLNetwork*));
+	__ndxlNetworks = (NDXLNetwork**)calloc(__ndxlNetworkCap, sizeof(NDXLNetwork*));
 	__ndxlSetLastError(NDXL_OK, "Successfully initialised Network Dynamics eXperimentation Library.");
 	__ndxlIsInitialised = 1;
 }
@@ -51,7 +51,7 @@ void __ndxlSetLastError(const int _Code, const char* const _Msg)
 	__ndxlLastErrorCode = _Code;
 	const size_t _Len = (strlen(_Msg) + 1) * sizeof(char);
 	__ndxlLastErrorMsg = (char*)realloc(__ndxlLastErrorMsg, _Len);
-	memcpy(__ndxlLastErrorMsg, _Msg, _Len);
+    memcpy(__ndxlLastErrorMsg, _Msg, _Len);
 }
 
 const double __ndxlSquare(const double _X)
