@@ -820,7 +820,7 @@ _NDXLIMP_ const char _CDECL ndxlEdgeConnectsVertex(
  * When called outside a dynamics function, this function returns a pointer to the edge's primary state vector. When called from within a dynamics function, it instead returns a pointer to the current intermediate Runge–Kutta stage vector. This behaviour allows the same function to be used for directly modifying an edge's state outside integration and accessing its current integration stage during dynamics evaluation.
  *
  * @warning
- * Direct modification of the returned vector is supported when it refers to the primary state vector. However, when called from within a dynamics function, the returned pointer refers to the intermediate Runge–Kutta stage vector. Modifying this vector directly is not intended for ordinary state updates and may interfere with the integration process.
+ * The returned pointer can change, especially in the case of largely dynamic networks. It is better to retrieve the state each time than store a pointer which may later point to invalid memory.
  *
  * @par Errors raised
  * - @ref  NDXL_ARG_ERR : _Edge is NULL.

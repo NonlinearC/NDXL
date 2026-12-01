@@ -863,7 +863,7 @@ _NDXLIMP_ const char _CDECL ndxlVertexHasNeighbour(
  * When called outside a dynamics function, this function returns a pointer to the vertex's primary state vector. When called from within a dynamics function, it instead returns a pointer to the current intermediate Runge–Kutta stage vector. This behaviour allows the same function to be used for directly modifying a vertex's state outside integration and accessing its current integration stage during dynamics evaluation.
  * 
  * @warning
- * Direct modification of the returned vector is supported when it refers to the primary state vector. However, when called from within a dynamics function, the returned pointer refers to the intermediate Runge–Kutta stage vector. Modifying this vector directly is not intended for ordinary state updates and may interfere with the integration process.
+ * The returned pointer can change, especially in the case of largely dynamic networks. It is better to retrieve the state each time than store a pointer which may later point to invalid memory.
  *
  * @par Errors raised
  * - @ref  NDXL_ARG_ERR : _Vertex is NULL.

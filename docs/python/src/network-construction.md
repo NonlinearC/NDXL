@@ -25,4 +25,3 @@ Under the hood, a deep copy of `*args` is made and stored by the `network` objec
 
 - Users do not need to worry about maintaining object lifetimes; the `network` retains full ownership of its own parameters
 - Objects passed to `*args` are not mutated in-place, and should be accessed using <b>[nwk.params](api/network.md/#ndxl.network.network.params)</b>
-

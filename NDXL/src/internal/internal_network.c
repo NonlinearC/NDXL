@@ -88,12 +88,77 @@ NDXLNetwork* __ndxlCreateNetwork(void* _Params)
 
 void __ndxlDestroyNetwork(NDXLNetwork* _Network)
 {
+    // Algorithm variables
+    size_t i, j;
+    NDXLVertex* vert;
+    NDXLEdge* edge;
+    NDXLChannel* channel;
+
 	// Destroy all vertices (automatically destroys associated edges)
 	while (_Network->nv)
 		__ndxlDestroyVertex(_Network->vertices[0]);
 
+    // Manually destroy all vertices to bypass channel and edge array back-shifting
+    for (i = 0; i < _Network->nv; i++)
+    {
+        vert = _Network->vertices[i];
+        free(vert->state0);
+        free(vert->interp_state);
+        free(vert->rkg[0]);
+        free(vert->rkg[1]);
+        free(vert->edges);
+        for (j = 0; i < vert->nc; j++)
+            __ndxlDestroyVertexChannel(vert->channels[j]);
+        free(vert->channels);
+        free(vert);
+    }
+
+    // Do same for edges to bypass channel and vertex array back-shifting
+    for (i = 0; i < _Network->ne; i++)
+    {
+        edge = _Network->edges[i];
+        free(edge->state0);
+        free(edge->null_state);
+        free(edge->rkg[0]);
+        free(edge->rkg[1]);
+        NDXLVertexState* state = edge->src_head;
+        NDXLVertexState* tmp;
+        while (state)
+        {
+            tmp = state;
+            state = state->next;
+            __ndxlDestroyVertexState(tmp);
+        }
+        if (edge->directed)
+        {
+            state = edge->dest_head;
+            while (state)
+            {
+                tmp = state;
+                state = state->next;
+                __ndxlDestroyVertexState(tmp);
+            }
+        }
+        for (j = 0; i < edge->nc; j++)
+            __ndxlDestroyEdgeChannel(edge->channels[j]);
+        free(edge->channels);
+        free(edge);
+    }
+
+    // Do same for channels because nothing else destroys them automatically
+    for (i = 0; i < _Network->nc; i++)
+    {
+        channel = _Network->channels[i];
+        for (i = 0; i < channel->nv; i++)
+            __ndxlDestroyChannelVertex(channel->vertices[i]);
+        for (i = 0; i < channel->ne; i++)
+            __ndxlDestroyChannelEdge(channel->edges[i]);
+        free(channel->vertices);
+        free(channel->edges);
+    }
+
 	// Back-shift remaining networks so array remains contiguous
-    for (size_t i = _Network->nidx + 1; i < __ndxlNetworkCount; i++)
+    for (i = _Network->nidx + 1; i < __ndxlNetworkCount; i++)
     {
         __ndxlNetworks[i]->nidx--;
         __ndxlNetworks[i - 1] = __ndxlNetworks[i];
@@ -103,6 +168,7 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
 	// Finally, free network memory
 	free(_Network->vertices);
 	free(_Network->edges);
+	free(_Network->channels);
 	free(_Network->state);
 	free(_Network->rkf[0]);
 	free(_Network->rkf[1]);

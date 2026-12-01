@@ -695,7 +695,6 @@ def _edyn_bridge(ed, dstate, state, time, args):
 		if _func:
 			_userdata = _meta[-1]
 			_dim = _e.dimension
-			_m = _dim * _e.channel_count
 			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
 			_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
 			if _e.cplx:
@@ -720,7 +719,7 @@ def _enoise_bridge(ed, dstate, state, time, args):
 		if _noise:
 			_userdata = _meta[-1]
 			_dim = _e.dimension
-			_m = _e.channel_count
+			_m = _e.noise_dimension
 			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
 			_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
 			if _e.cplx:

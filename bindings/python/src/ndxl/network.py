@@ -719,23 +719,22 @@ class network:
 			A new vertex if creation thereof is successful, or `None` otherwise.
 		"""
 		from .vertex import vertex, _vdyn_bridge, _vnoise_bridge, _vcb_bridge, NoneVFn, NoneVNz, NoneVCb
-		_state = None
+		_state0 = 0. if state is None else state
 		_nstate = 1
 		_sstate = ()
 		_cplx = cplx
 		_args = () if args is None else ((args,) if np.isscalar(args) else copy.deepcopy(args))
-		if state is not None:
-			_arr = np.array([state]) if np.isscalar(state) else np.asarray(state)
-			_sstate = _arr.shape
-			if np.issubdtype(_arr.dtype, np.complexfloating) or cplx:
-				_st = _arr.flatten().astype(complex)
-				_nstate = len(_st) * 2
-				_state = np.ctypeslib.as_ctypes(_st.view(float))
-				_cplx = True
-			else:
-				_st = _arr.flatten().astype(float)
-				_nstate = len(_st)
-				_state = np.ctypeslib.as_ctypes(_st)
+		_arr = np.array([_state0]) if np.isscalar(_state0) else np.asarray(_state0)
+		_sstate = _arr.shape
+		if np.issubdtype(_arr.dtype, np.complexfloating) or cplx:
+			_st = _arr.flatten().astype(complex)
+			_nstate = len(_st) * 2
+			_state = np.ctypeslib.as_ctypes(_st.view(float))
+			_cplx = True
+		else:
+			_st = _arr.flatten().astype(float)
+			_nstate = len(_st)
+			_state = np.ctypeslib.as_ctypes(_st)
 		if channels is None:
 			if noise is None:
 				_nchannels = 0
@@ -800,23 +799,23 @@ class network:
 		[vertex.create_edge][ndxl.vertex.vertex.create_edge] : Create an edge from the source vertex.
 		"""
 		from .edge import edge, _edyn_bridge, _enoise_bridge, _ecb_bridge, NoneEFn, NoneENz, NoneECb
+		_state0 = 0. if state is None else state
 		_state = None
 		_nstate = 1
 		_sstate = ()
 		_cplx = cplx
 		_args = () if args is None else ((args,) if np.isscalar(args) else copy.deepcopy(args))
-		if state is not None:
-			_arr = np.array([state]) if np.isscalar(state) else np.asarray(state)
-			_sstate = _arr.shape
-			if np.issubdtype(_arr.dtype, np.complexfloating) or cplx:
-				_st = _arr.flatten().astype(complex)
-				_nstate = len(_st) * 2
-				_state = np.ctypeslib.as_ctypes(_st.view(float))
-				_cplx = True
-			else:
-				_st = _arr.flatten().astype(float)
-				_nstate = len(_st)
-				_state = np.ctypeslib.as_ctypes(_st)
+		_arr = np.array([_state0]) if np.isscalar(_state0) else np.asarray(_state0)
+		_sstate = _arr.shape
+		if np.issubdtype(_arr.dtype, np.complexfloating) or cplx:
+			_st = _arr.flatten().astype(complex)
+			_nstate = len(_st) * 2
+			_state = np.ctypeslib.as_ctypes(_st.view(float))
+			_cplx = True
+		else:
+			_st = _arr.flatten().astype(float)
+			_nstate = len(_st)
+			_state = np.ctypeslib.as_ctypes(_st)
 		if channels is None:
 			if noise is None:
 				_nchannels = 0

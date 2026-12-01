@@ -20,7 +20,7 @@ if platform.system() == "Windows":
 				srcfiles.append(srcfile)
 				objfile = "bin-int/x64/Static/" + re.sub("\\.c", ".o", fname)
 				objfiles.append(objfile)
-				os.system(f"gcc -w x86-64-v4 -O3 -DNDEBUG -ffast-math -o {objfile} -c {srcfile}")
+				os.system(f"gcc -w -march=x86-64-v4 -O3 -DNDEBUG -ffast-math -o {objfile} -c {srcfile}")
 
 	# Build non-MSVC static library
 	os.system(f"gcc-ar rcs lib/x64/Static/libNDXL.a {' '.join(objfiles)}")

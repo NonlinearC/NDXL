@@ -36,6 +36,10 @@ plugins:
             filters: public
 
 markdown_extensions:
+  - attr_list
+  - admonition
+  - pymdownx.details      # Optional: allows collapsible boxes (???)
+  - pymdownx.superfences  # Optional: allows code blocks inside admonitions
   - pymdownx.arithmatex:
       generic: true
 

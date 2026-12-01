@@ -38,7 +38,7 @@ nwk.simulate(10.)
 print(v.state)
 ```
 
-## Capturing Simulation Output
+## Capturing Simulation Output {#output-capture}
 What if we want to visualise how $x(t)$ evolves over time, instead of just looking at the final state?
 For this, we need to use a network callback to capture the simulation output after each successful simulation step.
 
@@ -76,5 +76,9 @@ plt.ylabel("State, $x$")
 plt.legend(loc="upper left")
 plt.savefig("example.png", bbox_inches='tight')
 ```
+
+Note the use of indexing in `x_eval.append(net.vertices[0].state[0])`; this is because the vertex <b>[`state`](api/vertex.md/#ndxl.vertex.vertex.state)</b> getter returns a `view` of the underlying array, meaning that when the state changes, so will all references to it.
+We must therefore take a copy of the array (e.g. `x_eval.append(net.vertices[0].state.copy())`), or use indexing as done here, to retain the actual values.
+The same logic applies for capturing the <b>[`state` of an edge](api/edge.md/#ndxl.edge.edge.state)</b> as simulation output.
 
 ![States](examples/getting-started/example.png)
