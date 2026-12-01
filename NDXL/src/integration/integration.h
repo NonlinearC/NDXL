@@ -33,13 +33,7 @@ extern double __butcherDopriA[20];
 extern double __butcherDopriB[6];
 extern double __butcherDopriC[7];
 
-_NDXLEXP_ const int __ndxlDopriStage0(NDXLNetwork* _Network);
-_NDXLEXP_ const int __ndxlDopriStage1(NDXLNetwork* _Network);
-_NDXLEXP_ const int __ndxlDopriStage2(NDXLNetwork* _Network);
-_NDXLEXP_ const int __ndxlDopriStage3(NDXLNetwork* _Network);
-_NDXLEXP_ const int __ndxlDopriStage4(NDXLNetwork* _Network);
-_NDXLEXP_ const int __ndxlDopriStage5(NDXLNetwork* _Network);
-_NDXLEXP_ const int __ndxlDopriStage6(NDXLNetwork* _Network, double* _Errsum);
+_NDXLEXP_ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum);
 
 // ^^^^^ Dormand-Prince | Cash-Karp vvvvv
 

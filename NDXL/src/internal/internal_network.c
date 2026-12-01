@@ -578,38 +578,8 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 			// Reset error sum
 			errsum = 0.0;
 
-			// DOPRI is a seven stage method
-			if (__ndxlDopriStage0(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlDopriStage1(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlDopriStage2(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlDopriStage3(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlDopriStage4(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlDopriStage5(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlDopriStage6(_Network, &errsum))
+			// Integrate and check for return errors
+			if (__ndxlIntegrateDopri(_Network, &errsum))
 			{
 				_Network->stage = 0;
 				return NDXL_ERR;
