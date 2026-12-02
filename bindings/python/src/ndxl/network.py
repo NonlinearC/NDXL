@@ -5,18 +5,21 @@ __all__ = ["methods", "network", "create_network"]
 
 # Callbacks vvvvv
 
-NDXLNetworkCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.c_void_p)
+NDXLNetworkCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLNetwork_p, core.ctypes.c_double, core.ctypes.py_object)
 NoneNCb = NDXLNetworkCallback(0)
 
 # ^^^^^ Callbacks | constructor and destructor vvvvv
 
 core.ndxlCreateNetwork.restype = core.NDXLNetwork_p
-core.ndxlCreateNetwork.argtypes = [core.ctypes.c_void_p]
+core.ndxlCreateNetwork.argtypes = [core.ctypes.py_object]
 
 core.ndxlDestroyNetwork.restype = core.ctypes.c_int
 core.ndxlDestroyNetwork.argtypes = [core.NDXLNetwork_p]
 
 # ^^^^^ Constructor and destructor | getters vvvvv
+
+core.ndxlGetNetworkIndex.restype = core.ctypes.c_size_t
+core.ndxlGetNetworkIndex.argtypes = [core.NDXLNetwork_p]
 
 core.ndxlGetNetworkNoiseDimension.restype = core.ctypes.c_size_t
 core.ndxlGetNetworkNoiseDimension.argtypes = [core.NDXLNetwork_p]
@@ -24,8 +27,11 @@ core.ndxlGetNetworkNoiseDimension.argtypes = [core.NDXLNetwork_p]
 core.ndxlGetNetworkOrder.restype = core.ctypes.c_size_t
 core.ndxlGetNetworkOrder.argtypes = [core.NDXLNetwork_p]
 
-core.ndxlGetNetworkParams.restype = core.ctypes.c_void_p
+core.ndxlGetNetworkParams.restype = core.ctypes.py_object
 core.ndxlGetNetworkParams.argtypes = [core.NDXLNetwork_p]
+
+core.ndxlGetNetworkPosition.restype = core.ctypes.c_size_t
+core.ndxlGetNetworkPosition.argtypes = [core.NDXLNetwork_p]
 
 core.ndxlGetNetworkSize.restype = core.ctypes.c_size_t
 core.ndxlGetNetworkSize.argtypes = [core.NDXLNetwork_p]
@@ -36,7 +42,7 @@ core.ndxlGetNetworkTime.argtypes = [core.NDXLNetwork_p]
 # ^^^^^ Getters | setters vvvvv
 
 core.ndxlSetNetworkParams.restype = core.ctypes.c_int
-core.ndxlSetNetworkParams.argtypes = [core.NDXLNetwork_p, core.ctypes.c_void_p]
+core.ndxlSetNetworkParams.argtypes = [core.NDXLNetwork_p, core.ctypes.py_object]
 
 # ^^^^^ Setters | functions vvvvv
 
@@ -165,14 +171,14 @@ class network:
 	----------
 	ptr : NDXLNetwork_p
 		Pointer to NDXLNetwork object.
-	args : ctypes.c_void_p
+	args : ctypes.py_object
 		User-defined `void* params` associated with the network.
 
 	Attributes
 	----------
 	_ptr : NDXLNetwork_p
 		The underlying `C` NDXLNetwork pointer.
-	_pptr : ctypes.c_void_p
+	_pptr : ctypes.py_object
 		`C void*` pointing to the network's metadata.
 	_params : list
 		`Python list` containing the network's metadata.
@@ -198,17 +204,16 @@ class network:
 	>>> print(f"Times = {nwk.params[0]}")
 	>>> print(f"States = {nwk.params[1]}")
 	"""
-	nwkdict = dict()
+	_nwklist = []
 
-	def __init__(self, ptr, args):
+	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._pptr = args
-		self._params = ctypes.cast(self._pptr, ctypes.POINTER(ctypes.py_object)).contents.value
-		self._vdict = self._params[1]
-		self._edict = self._params[2]
-		self._cdict = self._params[3]
-		if self._Int_ptr not in network.nwkdict:
-			network.nwkdict[self._Int_ptr] = self
+		if len(network._nwklist) <= self.index:
+			network._nwklist.append((self, params))
+		self._params = network._nwklist[self.index][1].value
+		self._vlist = self._params[1]
+		self._elist = self._params[2]
+		self._clist = self._params[3]
 
 	def __del__(self):
 		"""Destroys the network wrapper without releasing the actual network memory.
@@ -227,8 +232,10 @@ class network:
 		[`destroy`][ndxl.network.network.destroy] : Destroy the memory associated with this network, as well as all of its vertices, edges, and noise channels.
 		"""
 		self._ptr = None
-		self._pptr = None
 		self._params = None
+		self._vlist = None
+		self._elist = None
+		self._clist = None
 
 	def __bool__(self):
 		return bool(self._ptr)
@@ -252,13 +259,13 @@ class network:
 	def __repr__(self):
 		return f"NDXL network\n============\n\nVertices (order): {ndxlGetNetworkOrder(self._Int_ptr)}\nEdges (size): {ndxlGetNetworkSize(self._ptr)}\nTime: {ndxlGetNetworkTime(self._ptr)}\n"
 
-	def _Deregister_channel(self, cid):
+	def _Deregister_channel(self, idx):
 		"""Deregisters a noise channel from this network.
 
 		Parameters
 		----------
-		cid : int
-			Integer representation of the NDXLChannel pointer to be removed.
+		idx : int
+			Index of the NDXLChannel pointer to be removed.
 
 		Returns
 		-------
@@ -268,15 +275,15 @@ class network:
 		-----
 		This function is for internal use only, and should not be called by the user!
 		"""
-		del self._cdict[cid]
+		self._clist[idx] = None
 
-	def _Deregister_edge(self, eid):
+	def _Deregister_edge(self, idx):
 		"""Deregisters an edge from this network.
 
 		Parameters
 		----------
-		eid : int
-			Integer representation of the NDXLEdge pointer to be removed.
+		idx : int
+			Index of the NDXLEdge pointer to be removed.
 
 		Returns
 		-------
@@ -286,15 +293,15 @@ class network:
 		-----
 		This function is for internal use only, and should not be called by the user!
 		"""
-		del self._edict[eid]
+		self._elist[idx] = None
 
-	def _Deregister_vertex(self, vid):
+	def _Deregister_vertex(self, idx):
 		"""Deregisters a vertex from this network.
 
 		Parameters
 		----------
-		vid : int
-			Integer representation of the NDXLVertex pointer to be removed.
+		idx : int
+			Index of the NDXLVertex pointer to be removed.
 
 		Returns
 		-------
@@ -304,7 +311,64 @@ class network:
 		-----
 		This function is for internal use only, and should not be called by the user!
 		"""
-		del self._vdict[vid]
+		self._vlist[idx] = None
+
+	def _Params_channel(self, idx):
+		"""Gets the Python metadata associated with a noise channel in this network. Sets the metadata to a provided default if none exists yet.
+
+		Parameters
+		----------
+		idx : int
+			Index of the NDXLChannel pointer whose parameters must be accessed.
+
+		Returns
+		-------
+		list
+			The Python metadata of the noise channel.
+
+		Notes
+		-----
+		This function is for internal use only, and should not be called by the user!
+		"""
+		return self._clist[idx][1].value
+
+	def _Params_edge(self, idx):
+		"""Gets the Python metadata associated with a edge in this network. Sets the metadata to a proeided default if none exists yet.
+
+		Parameters
+		----------
+		idx : int
+			Index of the NDXLEdge pointer whose parameters must be accessed.
+
+		Returns
+		-------
+		list
+			The Python metadata of the edge.
+
+		Notes
+		-----
+		This function is for internal use only, and should not be called by the user!
+		"""
+		return self._elist[idx][1].value
+
+	def _Params_vertex(self, idx):
+		"""Gets the Python metadata associated with a vertex in this network. Sets the metadata to a provided default if none exists yet.
+
+		Parameters
+		----------
+		idx : int
+			Index of the NDXLVertex pointer whose parameters must be accessed.
+
+		Returns
+		-------
+		list
+			The Python metadata of the vertex.
+
+		Notes
+		-----
+		This function is for internal use only, and should not be called by the user!
+		"""
+		return self._vlist[idx][1].value
 
 	def _Set_error(self, err):
 		"""Sets the internal error state of this network.
@@ -323,6 +387,21 @@ class network:
 		This function is for internal use only, and should not be called by the user!
 		"""
 		self._params[-2] = err
+
+	@property
+	def _Sim_cb(self):
+		"""Gets this network's callback currently used for simulation.
+
+		Returns
+		-------
+		callable
+			The Python callable called after each successful integration step.
+
+		Notes
+		-----
+		This function is for internal use only, and should not be called by the user!
+		"""
+		return self._params[0]
 
 	@property
 	def _Int_ptr(self)->int:
@@ -367,10 +446,8 @@ class network:
 		--------
 		[`__del__`][ndxl.network.network.__del__] : Destroy the `Python` wrapper without affecting the underlying memory allocations.
 		"""
-		del network.nwkdict[self._Int_ptr]
+		network._nwklist[self.index] = None
 		_res = ndxlDestroyNetwork(self._ptr)
-		del self._pptr
-		del self._params
 		return _res
 
 	@property
@@ -379,20 +456,14 @@ class network:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the noise channels in the network.
+		list
+			1D-list containing all the noise channels in the network.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
-		from .channel import channel
-		_nc = ndxlGetNetworkNoiseDimension(self._ptr)
-		_cnls = np.empty(_nc, dtype=channel)
-		for i in range(_nc):
-			_cnl = ndxlNetworkChannel(self._ptr, i)
-			_cnls[i] = channel(_cnl, ndxlGetChannelParams(_cnl))
-		return _cnls
+		return [_c[0] for _c in self._clist if _c is not None]
 
 	@property
 	def edges(self):
@@ -400,20 +471,14 @@ class network:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the edges in the network.
+		list
+			1D-list containing all the edges in the network.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
-		from .edge import edge
-		_ne = ndxlGetNetworkSize(self._ptr)
-		_edges = np.empty(_ne, dtype=edge)
-		for i in range(_ne):
-			_edge = ndxlNetworkEdge(self._ptr, i)
-			_edges[i] = edge(_edge, ndxlGetEdgeParams(_edge))
-		return _edges;
+		return [_e[0] for _e in self._elist if _e is not None]
 
 	@property
 	def index(self):
@@ -516,26 +581,27 @@ class network:
 		"""
 		return ndxlGetNetworkTime(self._ptr)
 
+	def vertex_by_index(self, idx):
+		from .vertex import vertex
+		_vert = ndxlNetworkVertexByIndex(self._ptr, idx)
+		if _vert:
+			return vertex(_vert)
+		return None
+
 	@property
 	def vertices(self):
 		"""Gets a list of all the vertices in this network.
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the vertices in the network.
+		list
+			1D-list containing all the vertices in the network.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
-		from .vertex import vertex
-		_nv = ndxlGetNetworkOrder(self._ptr)
-		_verts = np.empty(_nv, dtype=vertex)
-		for i in range(_nv):
-			_vert = ndxlNetworkVertex(self._ptr, i)
-			_verts[i] = vertex(_vert, ndxlGetVertexParams(_vert))
-		return _verts
+		return [_v[0] for _v in self._vlist if _v is not None]
 
 	def simulate(self, tspan, method=None, **simkwargs):
 		"""Simulates a network over a given time span using a specified numerical method.
@@ -672,7 +738,18 @@ class network:
 				raise ValueError(f"Simulation exited with code {get_last_error_code()}: {get_last_error_msg()}")
 			except ValueError as _simerr:
 				traceback.print_exc()
+		self._params[0] = None
 		return _result
+
+	def edge(self, idx):
+		if idx < len(self._vdict):
+			return self._vdict[idx][0]
+		return None
+
+	def vertex(self, idx):
+		if idx < len(self._vdict):
+			return self._vdict[idx][0]
+		return None
 
 	def create_channel(self, args=None):
 		"""Creates a new noise channel on this network, representing an independent Wiener process that can affect vertices and edges via a noise function.
@@ -684,9 +761,9 @@ class network:
 		"""
 		from .channel import channel
 		_args = () if args is None else ((args,) if np.isscalar(args) else copy.deepcopy(args))
-		_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([_args])), ctypes.c_void_p)
-		_channel = channel(ndxlCreateChannel(self._ptr, _pptr), _pptr)
-		self._cdict[_channel._Int_ptr] = _channel
+		_cparams = [_args]
+		_channel = channel(ndxlCreateChannel(self._ptr, self._ptr), _cparams)
+		self._clist.append((_channel, ctypes.py_object(_cparams)))
 		return _channel
 
 	def create_vertex(self, state=None, dynamics=None, noise=None, channels=None, cb=None, atol=0., rtol=0., args=None, cplx=False):
@@ -748,9 +825,9 @@ class network:
 			_carr = [(None if _x is None else _x.c_ptr) for _x in _carr]
 			_nchannels = len(_carr)
 			_cn = (NDXLChannel_p * _nchannels)(*_carr)
-		_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([dynamics, noise, cb, _cplx, _sstate, _args])), ctypes.c_void_p)
-		_vert = vertex(ndxlCreateVertex(self._ptr, _state, _nstate, NoneVFn if dynamics is None else _vdyn_bridge, NoneVNz if noise is None else _vnoise_bridge, _cn, _nchannels, NoneVCb if cb is None else _vcb_bridge, atol, rtol, _pptr), _pptr)
-		self._vdict[_vert._Int_ptr] = _vert
+		_vparams = [dynamics, noise, cb, _cplx, _sstate, _args]
+		_vert = vertex(ndxlCreateVertex(self._ptr, _state, _nstate, NoneVFn if dynamics is None else _vdyn_bridge, NoneVNz if noise is None else _vnoise_bridge, _cn, _nchannels, NoneVCb if cb is None else _vcb_bridge, atol, rtol, self._ptr), _vparams)
+		self._vlist.append((_vert, ctypes.py_object(_vparams)))
 		return _vert
 
 	def create_edge(self, src, dest, state=None, delay=0., directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0., rtol=0., args=None, cplx=False):
@@ -761,7 +838,7 @@ class network:
 		src : vertex or NDXLVertex_p
 			The source vertex.
 		dest : vertex or NDXLVertex_p
-			The destination vertex. Must be part of the same network as `src` (`src.network == dest.network`). If `src` and `dest` are the same vertex, creates a self-loop.
+			The destination vertex. Must be part of the same network as `src` i.e., `src.network == dest.network`. If `src` and `dest` are the same vertex, creates a self-loop.
 		state : None or scalar or iterable, optional
 			Initial conditions of this edge, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the edge.
 		delay : float, optional
@@ -829,9 +906,9 @@ class network:
 			_carr = [(None if _x is None else _x.c_ptr) for _x in _carr]
 			_nchannels = len(_carr)
 			_cn = (NDXLChannel_p * _nchannels)(*_carr)
-		_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([dynamics, noise, cb, _cplx, _sstate, _args])), ctypes.c_void_p)
-		_edge = edge(ndxlCreateEdge(src if isinstance(src, NDXLVertex_p) else src.c_ptr, dest if isinstance(dest, NDXLVertex_p) else dest.c_ptr, _state, _nstate, delay, 1 if directed else 0, NoneEFn if dynamics is None else _edyn_bridge, NoneENz if noise is None else _enoise_bridge, _cn, _nchannels, NoneECb if cb is None else _ecb_bridge, atol, rtol, _pptr), _pptr)
-		self._edict[_edge._Int_ptr] = _edge
+		_eparams = [dynamics, noise, cb, _cplx, _sstate, _args]
+		_edge = edge(ndxlCreateEdge(src if isinstance(src, NDXLVertex_p) else src.c_ptr, dest if isinstance(dest, NDXLVertex_p) else dest.c_ptr, _state, _nstate, delay, 1 if directed else 0, NoneEFn if dynamics is None else _edyn_bridge, NoneENz if noise is None else _enoise_bridge, _cn, _nchannels, NoneECb if cb is None else _ecb_bridge, atol, rtol, self._ptr), _eparams)
+		self._elist.append((_edge, ctypes.py_object(_eparams)))
 		return _edge
 
 def create_network(*args):
@@ -848,18 +925,15 @@ def create_network(*args):
 		A new, empty network.
 	"""
 	_args = tuple([arg for arg in args])
-	_pptr = ctypes.cast(ctypes.pointer(ctypes.py_object([None, dict(), dict(), dict(), None, _args])), ctypes.c_void_p)
-	return network(ndxlCreateNetwork(_pptr), _pptr)
+	_nparams = ctypes.py_object([None, [], [], [], None, _args])
+	return network(ndxlCreateNetwork(_nparams), _nparams)
 
 @NDXLNetworkCallback
 def _ncb_bridge(nwk, time, args):
-	_n = network(nwk, args)
+	_n = network(nwk)
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_cb = _meta[0]
-		if _cb:
-			_userdata = _meta[-1]
-			_cb(_n, time, *_userdata)
+		if _n._Sim_cb:
+			_n._Sim_cb(_n, time, *_n.params)
 		return 0
 	except BaseException as err:
 		_n._Set_error(err)

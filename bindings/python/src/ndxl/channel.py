@@ -6,7 +6,7 @@ __all__ = ["channel"]
 # Constructor and destructor vvvvv
 
 core.ndxlCreateChannel.restype = core.NDXLChannel_p
-core.ndxlCreateChannel.argtypes = [core.NDXLNetwork_p, core.ctypes.c_void_p]
+core.ndxlCreateChannel.argtypes = [core.NDXLNetwork_p, core.ctypes.py_object]
 
 core.ndxlDestroyChannel.restype = core.ctypes.c_int
 core.ndxlDestroyChannel.argtypes = [core.NDXLChannel_p]
@@ -16,11 +16,17 @@ core.ndxlDestroyChannel.argtypes = [core.NDXLChannel_p]
 core.ndxlGetChannelEdgeDimension.restype = core.ctypes.c_size_t
 core.ndxlGetChannelEdgeDimension.argtypes = [core.NDXLChannel_p]
 
+core.ndxlGetChannelIndex.restype = core.ctypes.c_size_t
+core.ndxlGetChannelIndex.argtypes = [core.NDXLChannel_p]
+
 core.ndxlGetChannelNetwork.restype = core.NDXLNetwork_p
 core.ndxlGetChannelNetwork.argtypes = [core.NDXLChannel_p]
 
-core.ndxlGetChannelParams.restype = core.ctypes.c_void_p
+core.ndxlGetChannelParams.restype = core.ctypes.py_object
 core.ndxlGetChannelParams.argtypes = [core.NDXLChannel_p]
+
+core.ndxlGetChannelPosition.restype = core.ctypes.c_size_t
+core.ndxlGetChannelPosition.argtypes = [core.NDXLChannel_p]
 
 core.ndxlGetChannelVertexDimension.restype = core.ctypes.c_size_t
 core.ndxlGetChannelVertexDimension.argtypes = [core.NDXLChannel_p]
@@ -28,7 +34,7 @@ core.ndxlGetChannelVertexDimension.argtypes = [core.NDXLChannel_p]
 # ^^^^^ Getters | setters vvvvv
 
 core.ndxlSetChannelParams.restype = core.ctypes.c_int
-core.ndxlSetChannelParams.argtypes = [core.NDXLChannel_p, core.ctypes.c_void_p]
+core.ndxlSetChannelParams.argtypes = [core.NDXLChannel_p, core.ctypes.py_object]
 
 # ^^^^^ Setters | functions
 
@@ -51,14 +57,14 @@ class channel:
 	----------
 	ptr : NDXLChannel_p
 		Pointer to NDXLChannel object.
-	args : ctypes.c_void_p
+	args : ctypes.py_object
 		User-defined `void* params` associated with the noise channel.
 
 	Attributes
 	----------
 	_ptr : NDXLChannel_p
 		The underlying `C` NDXLChannel pointer.
-	_pptr : ctypes.c_void_p
+	_pptr : ctypes.py_object
 		`C void*` pointing to the noise channel's metadata.
 	_params : list
 		`Python list` containing the noise channel's metadata.
@@ -78,13 +84,9 @@ class channel:
 	>>> print(f"Times = {nwk.params[0]}")
 	>>> print(f"States = {nwk.params[1]}")
 	"""
-	def __init__(self, ptr, args):
+	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._pptr = args
-		self._params = ctypes.cast(self._pptr, ctypes.POINTER(ctypes.py_object))
-		if not self._params:
-			ndxlSetChannelParams(self._ptr, ctypes.cast(ctypes.pointer(ctypes.py_object([()])), ctypes.c_void_p))
-		self._params = self._params.contents.value
+		self._params = params if params is not None else self.network._Params_channel(self.index)
 
 	def __del__(self):
 		"""Destroys the channel wrapper without releasing the actual channel memory.
@@ -103,7 +105,6 @@ class channel:
 		[`destroy`][ndxl.channel.channel.destroy] : Destroy the memory associated with this channel.
 		"""
 		self._ptr = None
-		self._pptr = None
 		self._params = None
 
 	def __bool__(self):
@@ -179,10 +180,8 @@ class channel:
 		--------
 		[`__del__`][ndxl.channel.channel.__del__] : Destroy the `Python` wrapper without affecting the underlying memory allocations.
 		"""
-		self.network._Deregister_channel(self._Int_ptr)
+		self.network._Deregister_channel(self.index)
 		_res = ndxlDestroyChannel(self._ptr)
-		del self._pptr
-		del self._params
 		return _res
 
 	@property
@@ -202,20 +201,16 @@ class channel:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the edges dependent on the channel.
+		list
+			1D-list containing all the edges dependent on the channel.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
 		from .edge import edge
 		_ne = ndxlGetChannelEdgeDimension(self._ptr)
-		_edges = np.empty(_ne, dtype=edge)
-		for i in range(_ne):
-			_edge = ndxlChannelEdge(self._ptr, i)
-			_edges[i] = edge(_edge, ndxlGetEdgeParams(_edge))
-		return _edges
+		return [edge(ndxlChannelEdge(self._ptr, i)) for i in range(_ne)]
 
 	@property
 	def index(self):
@@ -245,9 +240,8 @@ class channel:
 		network
 			The network that owns this channel.
 		"""
-		from .network import network
-		_nwk = ndxlGetChannelNetwork(self._ptr)
-		return network(_nwk, ndxlGetNetworkParams(_nwk))
+		from .network import network as nwk
+		return nwk._nwklist[ndxlGetNetworkIndex(ndxlGetChannelNetwork(self._ptr))][0]
 
 	@property
 	def params(self):
@@ -300,19 +294,15 @@ class channel:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the vertices dependent on the channel.
+		list
+			1D-list containing all the vertices dependent on the channel.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
 		from .vertex import vertex
 		_nv = ndxlGetChannelVertexDimension(self._ptr)
-		_verts = np.empty(_nv, dtype=vertex)
-		for i in range(_nv):
-			_vert = ndxlChannelVertex(self._ptr, i)
-			_verts[i] = vertex(_vert, ndxlVertexParams(_vert))
-		return _verts
+		return [vertex(ndxlChannelVertex(self._ptr, i)) for i in range(_nv)]
 
 # ^^^^^ Python wrappers

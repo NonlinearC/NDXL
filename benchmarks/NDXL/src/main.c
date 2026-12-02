@@ -38,7 +38,7 @@ int main(int argc, char** argv)
 	const double simtimes[3] = { 10.0, 20.0, 30.0 };
 	printf("Running\n");
 
-	for (long n = 20, j = 0; n <= 200; n *= 10, j++)
+	for (long n = 20, j = 0; n <= 2000; n *= 10, j++)
 	{
 		printf("Running %d-node networks\n", n);
 		double* omega = (double*)malloc(n * sizeof(double));

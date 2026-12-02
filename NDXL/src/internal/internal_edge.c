@@ -387,7 +387,7 @@ NDXLChannel* __ndxlEdgeChannel(NDXLEdge* _Edge, const size_t _Idx)
 void __ndxlEdgeAccumulateEffects(NDXLEdge* _Edge, const double _Delta, const char _Idx)
 {
     // Retroactively store initial slope f(y0, t0), then advance edge time
-    if (_Edge->time == 0.0)
+    if (_Edge->delay && (_Edge->time == 0.0))
     {
         memcpy(_Edge->src_head->slope, _Edge->src->network->state + _Edge->src->nidx, _Edge->src->datsz);
         if (!(_Edge->directed))

@@ -239,7 +239,7 @@ NDXLChannel* __ndxlNetworkChannelByIndex(NDXLNetwork* _Network, const size_t _Id
 {
 	for (size_t i = 0; i < _Network->nc; i++)
 		if (_Network->channels[i]->idx == _Idx)
-			_Network->channels[i];
+			return _Network->channels[i];
 	__ndxlSetLastError(NDXL_VALUE_ERR, "ndxlNetworkChannelByIndex: no channel with corresponding index found.");
 	return 0;
 }
@@ -253,7 +253,7 @@ NDXLEdge* __ndxlNetworkEdgeByIndex(NDXLNetwork* _Network, const size_t _Idx)
 {
 	for (size_t i = 0; i < _Network->ne; i++)
 		if (_Network->edges[i]->idx == _Idx)
-			_Network->edges[i];
+            return _Network->edges[i];
 	__ndxlSetLastError(NDXL_VALUE_ERR, "ndxlNetworkEdgeByIndex: no edge with corresponding index found.");
 	return 0;
 }
@@ -267,7 +267,7 @@ NDXLVertex* __ndxlNetworkVertexByIndex(NDXLNetwork* _Network, const size_t _Idx)
 {
 	for (size_t i = 0; i < _Network->nv; i++)
 		if (_Network->vertices[i]->idx == _Idx)
-			_Network->vertices[i];
+            return _Network->vertices[i];
 	__ndxlSetLastError(NDXL_VALUE_ERR, "ndxlNetworkVertexByIndex: no vertex with corresponding index found.");
 	return 0;
 }

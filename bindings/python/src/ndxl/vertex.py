@@ -5,9 +5,9 @@ __all__ = ["vertex"]
 
 # Callbacks vvvvv
 
-NDXLVertexDynamics = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.c_void_p)
-NDXLVertexNoise = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.c_void_p)
-NDXLVertexCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.c_void_p)
+NDXLVertexDynamics = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.py_object)
+NDXLVertexNoise = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.py_object)
+NDXLVertexCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.py_object)
 NoneVFn = NDXLVertexDynamics(0)
 NoneVNz = NDXLVertexNoise(0)
 NoneVCb = NDXLVertexCallback(0)
@@ -15,7 +15,7 @@ NoneVCb = NDXLVertexCallback(0)
 # ^^^^^ Callbacks | constructor and destructor vvvvv
 
 core.ndxlCreateVertex.restype = core.NDXLVertex_p
-core.ndxlCreateVertex.argtypes = [core.NDXLNetwork_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, NDXLVertexDynamics, NDXLVertexNoise, core.ctypes.POINTER(core.NDXLChannel_p), core.ctypes.c_size_t, NDXLVertexCallback, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.c_void_p]
+core.ndxlCreateVertex.argtypes = [core.NDXLNetwork_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, NDXLVertexDynamics, NDXLVertexNoise, core.ctypes.POINTER(core.NDXLChannel_p), core.ctypes.c_size_t, NDXLVertexCallback, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.py_object]
 
 core.ndxlDestroyVertex.restype = core.ctypes.c_int
 core.ndxlDestroyVertex.argtypes = [core.NDXLVertex_p]
@@ -40,6 +40,9 @@ core.ndxlGetVertexDimension.argtypes = [core.NDXLVertex_p]
 core.ndxlGetVertexDynamics.restype = NDXLVertexDynamics
 core.ndxlGetVertexDynamics.argtypes = [core.NDXLVertex_p]
 
+core.ndxlGetVertexIndex.restype = core.ctypes.c_size_t
+core.ndxlGetVertexIndex.argtypes = [core.NDXLVertex_p]
+
 core.ndxlGetVertexInitialState.restype = core.ctypes.POINTER(core.ctypes.c_double)
 core.ndxlGetVertexInitialState.argtypes = [core.NDXLVertex_p]
 
@@ -61,8 +64,11 @@ core.ndxlGetVertexNoise.argtypes = [core.NDXLVertex_p]
 core.ndxlGetVertexNoiseDimension.restype = core.ctypes.c_size_t
 core.ndxlGetVertexNoiseDimension.argtypes = [core.NDXLVertex_p]
 
-core.ndxlGetVertexParams.restype = core.ctypes.c_void_p
+core.ndxlGetVertexParams.restype = core.ctypes.py_object
 core.ndxlGetVertexParams.argtypes = [core.NDXLVertex_p]
+
+core.ndxlGetVertexPosition.restype = core.ctypes.c_size_t
+core.ndxlGetVertexPosition.argtypes = [core.NDXLVertex_p]
 
 core.ndxlGetVertexTime.restype = core.ctypes.c_double
 core.ndxlGetVertexTime.argtypes = [core.NDXLVertex_p]
@@ -79,7 +85,7 @@ core.ndxlSetVertexNoise.restype = core.ctypes.c_int
 core.ndxlSetVertexNoise.argtypes = [core.NDXLVertex_p, NDXLVertexNoise]
 
 core.ndxlSetVertexParams.restype = core.ctypes.c_int
-core.ndxlSetVertexParams.argtypes = [core.NDXLVertex_p, core.ctypes.c_void_p]
+core.ndxlSetVertexParams.argtypes = [core.NDXLVertex_p, core.ctypes.py_object]
 
 # ^^^^^ Setters | functions vvvvv
 
@@ -108,14 +114,14 @@ class vertex:
 	----------
 	ptr : NDXLVertex_p
 		Pointer to NDXLVertex object.
-	args : ctypes.c_void_p
+	args : ctypes.py_object
 		User-defined `void* params` associated with the vertex.
 
 	Attributes
 	----------
 	_ptr : NDXLVertex_p
 		The underlying `C` NDXLVertex pointer.
-	_pptr : ctypes.c_void_p
+	_pptr : ctypes.py_object
 		`C void*` pointing to the noise vertex's metadata.
 	_params : list
 		`Python list` containing the vertex's metadata.
@@ -137,10 +143,9 @@ class vertex:
 	>>> print(f"Times = {nwk.params[0]}")
 	>>> print(f"States = {nwk.params[1]}")
 	"""
-	def __init__(self, ptr, args):
+	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._pptr = args
-		self._params = ctypes.cast(self._pptr, ctypes.POINTER(ctypes.py_object)).contents.value
+		self._params = params if params is not None else self.network._Params_vertex(self.index)
 		self._cplx = self._params[-3]
 
 	def __del__(self):
@@ -160,7 +165,6 @@ class vertex:
 		[`destroy`][ndxl.vertex.vertex.destroy] : Destroy the memory associated with this vertex.
 		"""
 		self._ptr = None
-		self._pptr = None
 		self._params = None
 
 	def __bool__(self):
@@ -238,10 +242,8 @@ class vertex:
 		"""
 		for e in list(self.edges):
 			e.destroy()
-		self.network._Deregister_vertex(self._Int_ptr)
+		self.network._Deregister_vertex(self.index)
 		_res = ndxlDestroyVertex(self._ptr)
-		del self._pptr
-		del self._params
 		return _res
 
 	@property
@@ -277,20 +279,16 @@ class vertex:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the noise channels affecting the vertex.
+		list
+			1D-list containing all the noise channels affecting the vertex.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
 		from .channel import channel
 		_nc = ndxlGetVertexNoiseDimension(self._ptr)
-		_cnls = np.empty(_nc, dtype=channel)
-		for i in range(_nc):
-			_cnl = ndxlVertexChannel(self._ptr, i)
-			_cnls[i] = channel(_cnl, ndxlGetChannelParams(_cnl))
-		return _cnls
+		return [channel(ndxlVertexChannel(self._ptr, i)) for i in range(_nc)]
 
 	@property
 	def cplx(self):
@@ -408,20 +406,16 @@ class vertex:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the edges connected to the vertex.
+		list
+			1D-list containing all the edges connected to the vertex.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
 		from .edge import edge
 		_ne = ndxlGetVertexDegree(self._ptr)
-		_edges = np.empty(_ne, dtype=edge)
-		for i in range(_ne):
-			_edge = ndxlVertexEdge(self._ptr, i)
-			_edges[i] = edge(_edge, ndxlGetEdgeParams(_edge))
-		return _edges
+		return [edge(ndxlVertexEdge(self._ptr, i)) for i in range(_ne)]
 
 	@property
 	def index(self):
@@ -467,8 +461,7 @@ class vertex:
 			The network that owns this vertex.
 		"""
 		from .network import network as nwk
-		_nwk = ndxlGetVertexNetwork(self._ptr)
-		return nwk(_nwk, ndxlGetNetworkParams(_nwk))
+		return nwk._nwklist[ndxlGetNetworkIndex(ndxlGetVertexNetwork(self._ptr))][0]
 
 	@property
 	def noise(self):
@@ -695,7 +688,7 @@ class vertex:
 		"""
 		_vert = ndxlGetVertexNeighbour(self._ptr, ed.c_ptr)
 		if _vert:
-			return vertex(_vert, ndxlGetVertexParams(_vert))
+			return vertex(_vert)
 		return None
 
 	def neighbour_shape(self, ed):
@@ -713,7 +706,7 @@ class vertex:
 		"""
 		_vert = ndxlGetVertexNeighbour(self._ptr, ed.c_ptr)
 		if _vert:
-			return vertex(_vert, ndxlGetVertexParams(_vert)).shape
+			return vertex(_vert).shape
 		return None
 
 	def neighbour_state(self, ed):
@@ -750,22 +743,20 @@ class vertex:
 
 @NDXLVertexDynamics
 def _vdyn_bridge(vert, dstate, state, time, args):
-	_v = vertex(vert, args)
+	from .network import network as nwk
+	_v = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._vlist[ndxlGetVertexIndex(vert)][0]
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_func = _meta[0]
-		if _func:
-			_userdata = _meta[-1]
+		if _v.dynamics:
 			_dim = _v.dimension
 			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
 			_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
 			if _v.cplx:
 				_len = len(_v)
-				_feval = _func(_v, _inview.view(complex).reshape(_v.shape), time, *_userdata)
+				_feval = _v.dynamics(_v, _inview.view(complex).reshape(_v.shape), time, *_v.params)
 				_result = np.full(_len, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
 				_outview[:] = _result.view(float)
 			else:
-				_feval = _func(_v, _inview.reshape(_v.shape), time, *_userdata)
+				_feval = _v.dynamics(_v, _inview.reshape(_v.shape), time, *_v.params)
 				_outview[:] = np.repeat(_feval, _dim) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
@@ -774,23 +765,21 @@ def _vdyn_bridge(vert, dstate, state, time, args):
 
 @NDXLVertexNoise
 def _vnoise_bridge(vert, dstate, state, time, args):
-	_v = vertex(vert, args)
+	from .network import network as nwk
+	_v = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._vlist[ndxlGetVertexIndex(vert)][0]
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_noise = _meta[1]
-		if _noise:
-			_userdata = _meta[-1]
+		if _v.noise:
 			_dim = _v.dimension
 			_m = _v.noise_dimension
 			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
 			_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
 			if _v.cplx:
 				_len = len(_v)
-				_feval = _noise(_v, _inview.view(complex).reshape(_v.shape), time, *_userdata)
+				_feval = _v.noise(_v, _inview.view(complex).reshape(_v.shape), time, *_v.params)
 				_result = np.full(_feval, _len * _m) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
 				_outview[:] = _result.view(float)
 			else:
-				_feval = _noise(_v, _inview.reshape(_v.shape), time, *_userdata)
+				_feval = _v.noise(_v, _inview.reshape(_v.shape), time, *_v.params)
 				_outview[:] = np.repeat(_feval, _dim * _m) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
@@ -799,20 +788,18 @@ def _vnoise_bridge(vert, dstate, state, time, args):
 
 @NDXLVertexCallback
 def _vcb_bridge(vert, state, time, args):
-	_v = vertex(vert, args)
+	from .network import network as nwk
+	_v = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._vlist[ndxlGetVertexIndex(vert)][0]
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_cb = _meta[2]
-		if _cb:
-			_userdata = _meta[-1]
+		if _v.callback:
 			_dim = _v.dimension
 			_view = np.ctypeslib.as_array(state, shape=(_dim,))
 			if _v.cplx:
 				_len = len(_v)
 				_tview = _view.view(complex).reshape(_v.shape)
-				_cb(_v, _tview, time, *_userdata)
+				_v.callback(_v, _tview, time, *_v.params)
 			else:
-				_cb(_v, _view.reshape(_v.shape), time, *_userdata)
+				_v.callback(_v, _view.reshape(_v.shape), time, *_v.params)
 		return 0
 	except BaseException as err:
 		_v.network._Set_error(err)

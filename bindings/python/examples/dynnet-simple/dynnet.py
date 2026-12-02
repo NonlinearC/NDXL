@@ -17,4 +17,4 @@ def cb(net, t):
 			print(f"Vertex {v.index} failed at {t=}")
 			v.destroy()
 
-nwk.simulate(2., method=ndxl.methods.ralston, step=1e-3, cb=cb)
+nwk.simulate(2., method=ndxl.methods.ralston, step=1e-5, cb=cb)

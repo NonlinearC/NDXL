@@ -5,9 +5,9 @@ __all__ = ["edge"]
 
 # Callbacks vvvvv
 
-NDXLEdgeDynamics = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLEdge_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.c_void_p)
-NDXLEdgeNoise = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLEdge_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.c_void_p)
-NDXLEdgeCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLEdge_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.c_void_p)
+NDXLEdgeDynamics = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLEdge_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.py_object)
+NDXLEdgeNoise = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLEdge_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.py_object)
+NDXLEdgeCallback = core.ctypes.CFUNCTYPE(core.ctypes.c_int, core.NDXLEdge_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_double, core.ctypes.py_object)
 NoneEFn = NDXLEdgeDynamics(0)
 NoneENz = NDXLEdgeNoise(0)
 NoneECb = NDXLEdgeCallback(0)
@@ -15,7 +15,7 @@ NoneECb = NDXLEdgeCallback(0)
 # ^^^^^ Callbacks | constructor and destructor vvvvv
 
 core.ndxlCreateEdge.restype = core.NDXLEdge_p
-core.ndxlCreateEdge.argtypes = [core.NDXLVertex_p, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, core.ctypes.c_double, core.ctypes.c_char, NDXLEdgeDynamics, NDXLEdgeNoise, core.ctypes.POINTER(core.NDXLChannel_p), core.ctypes.c_size_t, NDXLEdgeCallback, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.c_void_p]
+core.ndxlCreateEdge.argtypes = [core.NDXLVertex_p, core.NDXLVertex_p, core.ctypes.POINTER(core.ctypes.c_double), core.ctypes.c_size_t, core.ctypes.c_double, core.ctypes.c_char, NDXLEdgeDynamics, NDXLEdgeNoise, core.ctypes.POINTER(core.NDXLChannel_p), core.ctypes.c_size_t, NDXLEdgeCallback, core.ctypes.c_double, core.ctypes.c_double, core.ctypes.py_object]
 
 core.ndxlDestroyEdge.restype = core.ctypes.c_int
 core.ndxlDestroyEdge.argtypes = [core.NDXLEdge_p]
@@ -40,6 +40,9 @@ core.ndxlGetEdgeDirected.argtypes = [core.NDXLEdge_p]
 core.ndxlGetEdgeDynamics.restype = NDXLEdgeDynamics
 core.ndxlGetEdgeDynamics.argtypes = [core.NDXLEdge_p]
 
+core.ndxlGetEdgeIndex.restype = core.ctypes.c_size_t
+core.ndxlGetEdgeIndex.argtypes = [core.NDXLEdge_p]
+
 core.ndxlGetEdgeInitialState.restype = core.ctypes.POINTER(core.ctypes.c_double)
 core.ndxlGetEdgeInitialState.argtypes = [core.NDXLEdge_p]
 
@@ -52,8 +55,11 @@ core.ndxlGetEdgeNoise.argtypes = [core.NDXLEdge_p]
 core.ndxlGetEdgeNoiseDimension.restype = core.ctypes.c_size_t
 core.ndxlGetEdgeNoiseDimension.argtypes = [core.NDXLEdge_p]
 
-core.ndxlGetEdgeParams.restype = core.ctypes.c_void_p
+core.ndxlGetEdgeParams.restype = core.ctypes.py_object
 core.ndxlGetEdgeParams.argtypes = [core.NDXLEdge_p]
+
+core.ndxlGetEdgePosition.restype = core.ctypes.c_size_t
+core.ndxlGetEdgePosition.argtypes = [core.NDXLEdge_p]
 
 core.ndxlGetEdgeRelativeState.restype = core.ctypes.POINTER(core.ctypes.c_double)
 core.ndxlGetEdgeRelativeState.argtypes = [core.NDXLEdge_p]
@@ -76,7 +82,7 @@ core.ndxlSetEdgeNoise.restype = core.ctypes.c_int
 core.ndxlSetEdgeNoise.argtypes = [core.NDXLEdge_p, NDXLEdgeNoise]
 
 core.ndxlSetEdgeParams.restype = core.ctypes.c_int
-core.ndxlSetEdgeParams.argtypes = [core.NDXLEdge_p, core.ctypes.c_void_p]
+core.ndxlSetEdgeParams.argtypes = [core.NDXLEdge_p, core.ctypes.py_object]
 
 # ^^^^^ Setters | functions vvvvv
 
@@ -102,14 +108,14 @@ class edge:
 	----------
 	ptr : NDXLEdge_p
 		Pointer to NDXLEdge object.
-	args : ctypes.c_void_p
+	args : ctypes.py_object
 		User-defined `void* params` associated with the edge.
 
 	Attributes
 	----------
 	_ptr : NDXLEdge_p
 		The underlying `C` NDXLEdge pointer.
-	_pptr : ctypes.c_void_p
+	_pptr : ctypes.py_object
 		`C void*` pointing to the noise edge's metadata.
 	_params : list
 		`Python list` containing the edge's metadata.
@@ -136,10 +142,9 @@ class edge:
 	>>> print(f"Vertex 1 states = {nwk.params[1]}")
 	>>> print(f"Vertex 2 states = {nwk.params[2]}")
 	"""
-	def __init__(self, ptr, args):
+	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._pptr = args
-		self._params = ctypes.cast(self._pptr, ctypes.POINTER(ctypes.py_object)).contents.value
+		self._params = params if params is not None else self.network._Params_edge(self.index)
 		self._cplx = self._params[-3]
 
 	def __del__(self):
@@ -159,7 +164,6 @@ class edge:
 		[`destroy`][ndxl.edge.edge.destroy] : Destroy the memory associated with this edge.
 		"""
 		self._ptr = None
-		self._pptr = None
 		self._params = None
 
 	def __bool__(self):
@@ -233,10 +237,8 @@ class edge:
 		--------
 		[`__del__`][ndxl.edge.edge.__del__] : Destroy the `Python` wrapper without affecting the underlying memory allocations.
 		"""
-		self.network._Deregister_edge(self._Int_ptr)
+		self.network._Deregister_edge(self.index)
 		_res = ndxlDestroyEdge(self._ptr)
-		del self._pptr
-		del self._params
 		return _res
 
 	@property
@@ -272,20 +274,16 @@ class edge:
 
 		Returns
 		-------
-		NumPy.ndarray
-			1D-NumPy array containing all the noise channels affecting the edge.
+		list
+			1D-list containing all the noise channels affecting the edge.
 
 		Notes
 		-----
-		The returned array can be safely iterated over, its elements modified and/or destroyed, without affecting the array indexing.
+		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
 		from. channel import channel
 		_nc = ndxlGetEdgeNoiseDimension(self._ptr)
-		_cnls = np.empty(_nc, dtype=channel)
-		for i in range(_nc):
-			_cnl = ndxlEdgeChannel(self._ptr, i)
-			_cnls[i] = channel(_cnl, ndxlGetChannelParams(_cnl))
-		return _cnls
+		return [channel(ndxlEdgeChannel(self._ptr, i)) for i in range(_nc)]
 
 	@property
 	def cplx(self):
@@ -342,9 +340,7 @@ class edge:
 		--------
 		[source][ndxl.edge.edge.source] : Get the source vertex of the edge.
 		"""
-		from .vertex import vertex
-		_vert = ndxlGetEdgeDestination(self._ptr)
-		return vertex(_vert, ndxlGetVertexParams(_vert))
+		return self.network._vlist[ndxlGetVertexIndex(ndxlGetEdgeDestination(self._ptr))][0]
 
 	@property
 	def dimension(self):
@@ -453,8 +449,7 @@ class edge:
 			The network that owns this edge.
 		"""
 		from .network import network as nwk
-		_nwk = ndxlGetEdgeNetwork(self._ptr)
-		return nwk(_nwk, ndxlGetNetworkParams(_nwk))
+		return nwk._nwklist[ndxlGetNetworkIndex(ndxlGetEdgeNetwork(self._ptr))][0]
 
 	@property
 	def noise(self):
@@ -596,9 +591,7 @@ class edge:
 		--------
 		[destination][ndxl.edge.edge.destination] : Get the destination vertex of the edge.
 		"""
-		from .vertex import vertex
-		_vert = ndxlGetEdgeSource(self._ptr)
-		return vertex(_vert, ndxlGetVertexParams(_vert))
+		return self.network._vlist[ndxlGetVertexIndex(ndxlGetEdgeSource(self._ptr))][0]
 
 	@property
 	def src(self):
@@ -688,22 +681,20 @@ class edge:
 
 @NDXLEdgeDynamics
 def _edyn_bridge(ed, dstate, state, time, args):
-	_e = edge(ed, args)
+	from .network import network as nwk
+	_e = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._elist[ndxlGetEdgeIndex(ed)][0]
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_func = _meta[0]
-		if _func:
-			_userdata = _meta[-1]
+		if _e.dynamics:
 			_dim = _e.dimension
 			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
 			_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
 			if _e.cplx:
 				_len = len(_e)
-				_feval = _func(_e, _inview.view(complex).reshape(_e.shape), time, *_userdata)
+				_feval = _e.dynamics(_e, _inview.view(complex).reshape(_e.shape), time, *_e.params)
 				_result = np.full(_len, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
 				_outview[:] = _result.view(float)
 			else:
-				_feval = _func(_e, _inview.reshape(_e.shape), time, *_userdata)
+				_feval = _e.dynamics(_e, _inview.reshape(_e.shape), time, *_e.params)
 				_outview[:] = np.repeat(_feval, _dim) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
@@ -712,23 +703,21 @@ def _edyn_bridge(ed, dstate, state, time, args):
 
 @NDXLEdgeNoise
 def _enoise_bridge(ed, dstate, state, time, args):
-	_e = edge(ed, args)
+	from .network import network as nwk
+	_e = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._elist[ndxlGetEdgeIndex(ed)][0]
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_noise = _meta[1]
-		if _noise:
-			_userdata = _meta[-1]
+		if _e.noise:
 			_dim = _e.dimension
 			_m = _e.noise_dimension
 			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
 			_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
 			if _e.cplx:
 				_len = len(_e)
-				_feval = _noise(_e, _inview.view(complex).reshape(_e.shape), time, *_userdata)
+				_feval = _e.noise(_e, _inview.view(complex).reshape(_e.shape), time, *_e.params)
 				_result = np.full(_len * _m, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
 				_outview[:] = _result.view(float)
 			else:
-				_feval = _noise(_e, _inview.reshape(_e.shape), time, *_userdata)
+				_feval = _e.noise(_e, _inview.reshape(_e.shape), time, *_e.params)
 				_outview[:] = np.repeat(_feval, _dim * _m) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
@@ -737,20 +726,18 @@ def _enoise_bridge(ed, dstate, state, time, args):
 
 @NDXLEdgeCallback
 def _ecb_bridge(ed, state, time, args):
-	_e = edge(ed, args)
+	from .network import network as nwk
+	_e = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._elist[ndxlGetEdgeIndex(ed)][0]
 	try:
-		_meta = core.ctypes.cast(args, core.ctypes.POINTER(core.ctypes.py_object)).contents.value
-		_cb = _meta[2]
-		if _cb:
-			_userdata = _meta[-1]
+		if _e.callback:
 			_dim = _e.dimension
 			_view = np.ctypeslib.as_array(state, shape=(_dim,))
 			if _e.cplx:
 				_len = len(_e)
 				_tview = _view.view(complex).reshape(_e.shape)
-				_cb(_e, _tview, time, *_userdata)
+				_e.callback(_e, _tview, time, *_e.params)
 			else:
-				_cb(_e, _view.reshape(_e.shape), time, *_userdata)
+				_e.callback(_e, _view.reshape(_e.shape), time, *_e.params)
 		return 0
 	except BaseException as err:
 		_e.network._Set_error(err)

@@ -7,7 +7,7 @@ nwk = ndxl.create_network([], [[], [], [], [], []])
 def kuramoto(vert, y, t, w):
     return w + np.sum([e.state * np.sin(vert.neighbour_state(e) - y) for e in vert.edges])
 
-omega = np.linspace(9.9, 10.1, 5)
+omega = np.linspace(0.9, 1.1, 5)
 theta = np.linspace(-np.pi, np.pi, 5)
 oscillators = np.empty(5, dtype=ndxl.vertex)
 for i in range(5):
