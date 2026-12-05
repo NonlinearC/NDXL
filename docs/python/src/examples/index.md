@@ -4,7 +4,7 @@ For a brief introductory example using the Kuramoto model, see the <b>[`NDXL` Py
 
 We strongly recommend reading through the previous sections before continuing with the examples, as this section assumes familiarity with network construction, simulation output capture, dynamics, noise, state vectors, and simulation methods.
 
-<b>NOTE:</b> This is NOT a replacement for the <b>[API documentation](api/index.md)</b>, which provides detailed explanations on functions, classes, and error codes in `NDXL`. The sections should be absorbed in tandem.
+<b>NOTE:</b> This is NOT a replacement for the <b>[API documentation](../api/index.md)</b>, which provides detailed explanations on functions, classes, and error codes in `NDXL`. The sections should be absorbed in tandem.
 
 ## Your First Network
 
@@ -23,7 +23,7 @@ nwk = ndxl.create_network()
 ```
 
 We now need to populate `nwk` with some vertices, so that we have components to simulate.
-Each vertex needs a <b>[dynamics function](dynamics.md)</b> that describes how its state vector evolves over time $t$, expressed as a time ordinary differential equation (ODE).
+Each vertex needs a <b>[dynamics function](../dynamics.md)</b> that describes how its state vector evolves over time $t$, expressed as a time ordinary differential equation (ODE).
 For example, if we want a vertex wtih state vector $\vec{x}$ to evolve according to
 
 $$
@@ -119,12 +119,12 @@ plt.savefig("states.png", bbox_inches='tight')
 Congratulations! You have successfully set up and simulated your first network in `NDXL`.
 The remainder of the examples cover:
 
-- Multiple agents, defining topologies, and injecting perturbations using the <b>[Kuramoto model](examples/kuramoto-model/km.md)</b>
-- Simulating higher-order dynamics using the <b>[N-body problem](examples/many-body/nbody.md)</b>
-- Networks with heterogeneous dynamics using the <b>[Lotka-Volterra model](examples/lotka-volterra/lv.md)</b>
-- Delay differential equations (DDEs) using the <b>[optimal velocity model](examples/traffic-flow/ovm.md)</b>
-- Stochastic differential equations (SDEs) using an <b>[Ornstein-Uhlenbeck particle ensemble](examples/ornstein-uhlenbeck/ou.md)</b>
+- Multiple agents, defining topologies, and injecting perturbations using the <b>[Kuramoto model](kuramoto-model/km.md)</b>
+- Simulating higher-order dynamics using the <b>[N-body problem](many-body/nbody.md)</b>
+- Networks with heterogeneous dynamics using the <b>[Lotka-Volterra model](lotka-volterra/lv.md)</b>
+- Delay differential equations (DDEs) using the <b>[optimal velocity model](traffic-flow/ovm.md)</b>
+- Stochastic differential equations (SDEs) using an <b>[Ornstein-Uhlenbeck particle ensemble](ornstein-uhlenbeck/ou.md)</b>
 - Dynamic topologies:
-    - <b>[Failing vertex model](examples/dynnet-simple/dynnet.md)</b>
-    - <b>[Cascading failure in a power grid](examples/dynnet-cascfail/pgrid.md)</b>
-    - <b>[Cascading failure due to generator addition](examples/dynnet-cascfail/pgrid-restore.md)</b>
+    - <b>[Failing vertex model](dynnet-simple/dynnet.md)</b>
+    - <b>[Cascading failure in a power grid](dynnet-cascfail/pgrid.md)</b>
+    - <b>[Cascading failure due to generator addition](dynnet-cascfail/pgrid-restore.md)</b>

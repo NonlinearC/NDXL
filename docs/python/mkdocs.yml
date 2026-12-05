@@ -55,6 +55,9 @@ extra_javascript:
 extra_css:
   - stylesheets/extra.css
 
+extra:
+  NDXL_VERSION: !ENV [NDXL_VERSION, "v/latest"]
+
 nav:
   - Home: index.md
   - Getting Stared: getting-started.md

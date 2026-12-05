@@ -1,5 +1,5 @@
 # NDXL Documentation
-Welcome to the Network Dynamics eXperimentation Library (`NDXL`) documentation {{ environment.NDXL_VERSION }}.
+Welcome to the Network Dynamics eXperimentation Library (`NDXL`) documentation {{ NDXL_VERSION }}.
 
 Looking for another release? Visit the <b>[documentation version index](https://nonlinearc.github.io/NDXL/)</b>.
 
@@ -46,5 +46,5 @@ The documentation is split into seven parts, sorted according to a typical workf
 - <b>[State vectors](state-vectors.md)</b>
 - <b>[Agent dynamics](dynamics.md)</b>
 - <b>[Simulation](simulation.md)</b>
-- <b>[Examples](examples.md)</b>
+- <b>[Examples](examples/index.md)</b>
 - <b>[API reference](api/index.md)</b>

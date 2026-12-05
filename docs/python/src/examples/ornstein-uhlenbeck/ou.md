@@ -10,7 +10,7 @@ Before we can begin solving SDEs, we need to understand several key concepts use
 ### Brownian Path
 The random fluctuations in an SDE are assumed to follow Brownian motion, and the individual microscopic fluctuations over time are collectively referred to as a Wiener path.
 The system can have multiple Wiener paths simultaneously influencing its stochastic motion, and these are called noise channels.
-`NDXL` explicitly defines a single noise channel via the <b>[channel](../api/channel.md/#ndxl.channel.channel)</b> object i.e., each <b>[channel](../api/channel.md/#ndxl.channel.channel)</b> is an independent Wiener process.
+`NDXL` explicitly defines a single noise channel via the <b>[channel](../../api/channel.md/#ndxl.channel.channel)</b> object i.e., each <b>[channel](../../api/channel.md/#ndxl.channel.channel)</b> is an independent Wiener process.
 This makes local <b>[noise functions](../../dynamics.md/#vertnoise)</b> in `NDXL` only responsible for returning the $D^\prime\times M^\prime$ diffusion submatrix of the agent they are associated with, where $D^\prime$ and $M^\prime$ are respectively the state vector cardinality and number of noise channels of that agent.
 
 ### Drift and Diffusion
@@ -84,7 +84,7 @@ def diff(part, x, t, G, s):
 ```
 
 Because each particle's Wiener driver is unique, we do not have to create any noise channels.
-Instead, we can simply specify the noise function and number of noise channels, leaving the `channels` argument itself `None`, which `NDXL` interprets as "create a new noise channel" (see <b>[create_vertex](../api/network.md/#ndxl.network.network.create_vertex)</b>).
+Instead, we can simply specify the noise function and number of noise channels, leaving the `channels` argument itself `None`, which `NDXL` interprets as "create a new noise channel" (see <b>[create_vertex](../../api/network.md/#ndxl.network.network.create_vertex)</b>).
 
 ```python
 # ...
@@ -94,7 +94,7 @@ for i in range(N):
 	nwk.create_vertex(x0, dynamics=drift, noise=diff, args=(Gamma, sigma))
 ```
 
-Because our network has stochastic agents, `NDXL` will raise <b>[NDXL_SIM_ERR](../api/core.md/#ndxl.core.NDXL_SIM_ERR)</b> if we try to simulate the network using one of the deterministic methods shown previously (similarly, one cannot use the stochastic methods on a purely deterministic network).
+Because our network has stochastic agents, `NDXL` will raise <b>[NDXL_SIM_ERR](../../api/core.md/#ndxl.core.NDXL_SIM_ERR)</b> if we try to simulate the network using one of the deterministic methods shown previously (similarly, one cannot use the stochastic methods on a purely deterministic network).
 As explained above, we want to use an adaptive method so that the RSwM algorithm's path preservation is in effect.
 Similar to the <b>[N-body example](../many-body/nbody.md)</b>, we will also define a series of time stops at which to take snapshots of the simulated output.
 
@@ -106,7 +106,7 @@ nwk.simulate(14., method="heun")
 
 ## Specifying noise channels
 We will modify our Ornstein-Uhlenbeck ensemble above to have all particles driven by the same Wiener process; what we expect is the initial distribution to simply change position, not shape, as all particles are perturbed by the same random amount each time step.
-To achieve this, we will create a <b>[channel](../api/channel.md/#ndxl.channel.channel)</b> before the vertices and assign it as the only channel to each vertex's `channels` array.
+To achieve this, we will create a <b>[channel](../../api/channel.md/#ndxl.channel.channel)</b> before the vertices and assign it as the only channel to each vertex's `channels` array.
 
 ```python
 # ...

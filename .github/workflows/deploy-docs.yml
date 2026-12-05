@@ -106,7 +106,7 @@ jobs:
         if: steps.python_docs.outputs.available == 'true'
         working-directory: docs/python
         env:
-          NDXL_VERSION: v1.0.0
+          NDXL_VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdocs build --site-dir build/site
           test -f build/site/index.html

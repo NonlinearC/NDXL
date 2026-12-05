@@ -54,7 +54,7 @@ nwk = ndxl.create_network(1., [], [])
 ```
 
 We will demonstrate here the $N$-body problem in two dimensions, meaning our state vector has four elements: the first two are the position coordinates, and the second two are the velocities along those axes.
-Because each body depends on all other bodies, it would be a waste of memory and time to explicitly define the all-to-all coupling topology; instead, we shall query each body's <b>[parent network](../api/vertex.md/#ndxl.vertex.vertex.network)</b>, which we can then use to iterate over all other bodies to compute the interaction sum.
+Because each body depends on all other bodies, it would be a waste of memory and time to explicitly define the all-to-all coupling topology; instead, we shall query each body's <b>[parent network](../../api/vertex.md/#ndxl.vertex.vertex.network)</b>, which we can then use to iterate over all other bodies to compute the interaction sum.
 
 ```python
 # ...

@@ -65,7 +65,7 @@ def acc(car, state, t, a, e_dict):
 ```
 
 We then create our cars and the edges between them, baring in mind that `directed` edges allow information to travel from its source vertex to its destination vertex, but not the other way around.
-The order in which we specify the vertices in the <b>[edge constructor](../api/vertex.md/#ndxl.vertex.vertex.create_edge)</b> therefore becomes important, although their states can still be left as `None`.
+The order in which we specify the vertices in the <b>[edge constructor](../../api/vertex.md/#ndxl.vertex.vertex.create_edge)</b> therefore becomes important, although their states can still be left as `None`.
 
 ```python
 # ...

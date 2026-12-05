@@ -3,7 +3,7 @@ The fundamental object in `NDXL` is a <b>[`network`](api/network.md)</b>, which 
 Networks also serve as the <b>[simulation](simulation.md)</b> target.
 
 All `NDXL` programs begin with a `network`; multiple networks can exist simultaneously, but only one can be simulated at a time.
-Networks are created using <b>[create_network](api/network.md#create_network)</b>, which takes in a variadic `*args tuple` corresponding to extra data/objects used by the network.
+Networks are created using <b>[create_network](api/network.md/#create_network)</b>, which takes in a variadic `*args tuple` corresponding to extra data/objects used by the network.
 
 ```python
 import ndxl
