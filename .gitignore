@@ -69,10 +69,12 @@ docs/python/site/
 
 # Benchmarks build files
 /benchmarks/NDXL/*.exe
+/benchmarks/NDXL/*.out
 
 # Examples build files
 /bindings/python/examples/test.py
 /NDXL/examples/*/*.exe
+/NDXL/examples/*/*.out
 /NDXL/examples/*/*.csv
 /NDXL/examples/*/*.png
 
