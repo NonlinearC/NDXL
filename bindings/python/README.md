@@ -1,4 +1,4 @@
-![Network Dynamics eXperimentation Library](NDXL-logo.png)
+![Network Dynamics eXperimentation Library](https://raw.githubusercontent.com/NonlinearC/NDXL/main/NDXL-logo.png)
 
 ## Documentation
 
@@ -129,7 +129,7 @@ plt.legend()
 plt.savefig("example.png", bbox_inches='tight')
 ```
 
-![Kuramoto oscillators](./examples/getting-started/example.png)
+![Kuramoto oscillators](https://raw.githubusercontent.com/NonlinearC/NDXL/main/bindings/python/examples/getting-started/example.png)
 
 ## Output
 Congratulations! You now have an output figure showing the simulated outputs of all five oscillators over time.
