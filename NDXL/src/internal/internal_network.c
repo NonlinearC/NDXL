@@ -563,6 +563,7 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 	double _T = _Network->time;
 	size_t _Tidx = 0;
 	double errsum, hnew, tnext;
+    double* stemp;
 	size_t i, j;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
@@ -600,7 +601,9 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 		}
 
 		// Accept new state
-		memcpy(_Network->state, _Network->stage_state[0], _Network->jacn * sizeof(double));
+        stemp = _Network->state;
+        _Network->state = _Network->stage_state[0];
+        _Network->stage_state[0] = stemp;
 
 		// Resolve vertex callbacks
 		for (i = _Network->nv; i > 0; i--)

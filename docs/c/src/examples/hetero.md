@@ -1,7 +1,7 @@
 # Networks With Heterogeneous Agents {#hetero}
 \note This page assumes familiarity with the basic layout and API usage described in the main @ref examples page.
 
-### The full code for this example can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/heterogeneous-dynamics/).
+\note The full code for this example can be found <b>[here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/heterogeneous-dynamics/)</b>.
 
 As explained in the @ref hetero-dynamics section, agents in a network do not necessarily need to share dynamics, noise, or discrete callback functions.
 Whenever any of these are distinct for any two agents, the network is said to exhibit heterogeneous dynamics.

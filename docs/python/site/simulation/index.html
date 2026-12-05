@@ -1,0 +1,1132 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../dynamics/">
+      
+      
+        <link rel="next" href="../examples/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Simulation - NDXL Python Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#simulation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="NDXL Python Documentation" class="md-header__button md-logo" aria-label="NDXL Python Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NDXL Python Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Simulation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l137.3-137.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NDXL Python Documentation" class="md-nav__button md-logo" aria-label="NDXL Python Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NDXL Python Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Stared
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-vectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State vectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent dynamics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-the-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Understanding the Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#static-vs-adaptive-stepping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static vs. Adaptive stepping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-vs-implicit-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit vs. Implicit Stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deterministic-vs-stochastic-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic vs. Stochastic Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-simulation-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a Simulation Method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation Failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/channel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Channel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/vertex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vertex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/edge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Edge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-the-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Understanding the Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#static-vs-adaptive-stepping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static vs. Adaptive stepping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-vs-implicit-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit vs. Implicit Stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deterministic-vs-stochastic-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic vs. Stochastic Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-simulation-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a Simulation Method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation Failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="simulation">Simulation</h1>
+<p>We have used the <b><a href="../api/network/#ndxl.network.network.simulate">simulate()</a></b> method several times now to perform the numerical integration and give us some form of output.</p>
+<ul>
+<li>But, what actually goes on behind the scenes in this method?</li>
+<li>How do we choose a different simulation method?</li>
+<li>How many choices of simulation method are there?</li>
+<li>What parameters does each method take?</li>
+<li>Are vertices evaluated before edges, edges before vertices, or all at the same time?</li>
+<li>What if a simulation fails?</li>
+</ul>
+<p>All this and more will be covered in this section.</p>
+<h2 id="understanding-the-method">Understanding the Method</h2>
+<p>Firstly, what does <b><a href="../api/network/#ndxl.network.network.simulate">simulate()</a></b> actually do?</p>
+<p>The short answer is, <b>it simulates the network that called the method</b>.</p>
+<p>The more complete answer is, given an integration method, and the parameters associated with that method, the state vectors of the vertices and edges within the network evolve numerically according to their dynamics and/or noise functions.
+Any vertex or edge that does not have a dynamics function is said to be <b>static</b>, and those without noise are said to be <b>quiet</b>; the state vector of a <b>static, quiet</b> agent <u>does not evolve over time</u>.</p>
+<p>Integration methods are categorised into the following groups:</p>
+<ul>
+<li>Static/adaptive stepping</li>
+<li>Explicit/implicit stage evaluations</li>
+<li>Deterministic/stochastic methods</li>
+</ul>
+<h3 id="static-vs-adaptive-stepping">Static vs. Adaptive stepping</h3>
+<p>Numerical integration approximates the solution to the IVP <span class="arithmatex">\(\frac{dx}{dt}=f(x,~t);~y(t=t0)=y_0\)</span> from <span class="arithmatex">\(t_0\)</span> to <span class="arithmatex">\(t_f\)</span>.
+The first step is subdividing the interval <span class="arithmatex">\([t_0,~t_f]\)</span> into blocks of width <span class="arithmatex">\(h\)</span>, which is called the step size ("how far forward in time does the method step?").
+Next, each interval is further subdivided into <span class="arithmatex">\(i\)</span> intervals of width <span class="arithmatex">\(c_ih\)</span>, where <span class="arithmatex">\(c_i&lt;1\)</span> and is not necessarily constant.
+The integrand <span class="arithmatex">\(f\)</span> is then evaluated at the right-hand side of each sub-subinterval, and the solution at <span class="arithmatex">\(t+h\)</span> is approximated by computing a weighted sum of the areas defined by the intervals between <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\(t+h\)</span>.</p>
+<p>Methods where <span class="arithmatex">\(h\)</span> is constant are called static methods, because <span class="arithmatex">\(h\)</span> is static (provided by the user), and the interval width - and hence number of intervals - is fixed.
+Adaptive methods automatically adjust <span class="arithmatex">\(h\)</span> based on an estimated error in the solution, scaled by a user-defined absolute <span class="arithmatex">\(atol\)</span> and relative <span class="arithmatex">\(rtol\)</span> tolerance; larger errors result in smaller step-sizes, and vice versa.
+Adaptive methods may also retry a step if the error is deemed too large, in an attempt to maintain the desired level of accuracy - overall, however, they take far fewer steps than static methods, while often being more accurate because of the explicit error calculations.</p>
+<h3 id="explicit-vs-implicit-stages">Explicit vs. Implicit Stages</h3>
+<p>The sub-subintervals described in the previous section all result in what are called intermediate stages.
+An intermediate stage is the solution vector at one of the sub-subintervals, which is then used to calculate the next intermediate stage.
+Some methods calculate the first stage, then use it to calculate the second, and so on; these are called explicit methods, because each stage is explicitly and independently evaluated, and fed into the calculation for the next stage.
+Other methods calculate all stages simultaneously; these are called implicit methods, and, while more expensive computationally than explicit methods, offer far superior performance for highly stiff dynamics.</p>
+<h3 id="deterministic-vs-stochastic-methods">Deterministic vs. Stochastic Methods</h3>
+<p>If an agent has only a dynamics but not a noise function, it is said to have purely deterministic dynamics, because the result responds deterministically to different initial conditions.
+If a noise function is present, the dynamics become stochastic, because the result now depends on a random walk goverened by Brownian motion i.e., identical initial conditions can result in different but statistically correlated outcomes.</p>
+<p>As such, deterministic methods solve deterministic dynamics, whereas stochastic methods are used for stochastic dynamics.
+Stochastic methods factor in noise by assuming the functions return a diffusion matrix, whose entry <span class="arithmatex">\(ij\)</span> represents the noise amplitude of component <span class="arithmatex">\(i\)</span> of the agent's state vector due to <b><a href="../api/channel/">noise channel</a></b> <span class="arithmatex">\(j\)</span>.
+The diffusion matrix is then multiplied with a vector of Wiener increments representing the Brownian path for that agent.</p>
+<p>Adaptive stochastic methods take this process a step further; when a step is rejected, one cannot ignore the generated Wiener increment for that step, as doing so destroys statistical information associated with that particular path.
+This is where Rejection Sampling with Memory (RSwM) comes in; the rejected increment is preserved, and a new, in-between increment is generated corresponding to a smaller <span class="arithmatex">\(h\)</span> than the one associated with the rejected step.
+Once this step is complete, the solver advances to the step associated with the previous Wiener increment, and this whole process preserves the statistical and distribution properties associated with the Wiener path in question.</p>
+<h2 id="choosing-a-simulation-method">Choosing a Simulation Method</h2>
+<p>First, the method of choice must match the dynamics present in the network, as well as whatever constraints one might have for that particular network.</p>
+<ul>
+<li>Use static methods if you need a consistent time-scale and do not care about local error. This is ideal for simulating time-sensitive events such as cascading failures (provided <span class="arithmatex">\(h\)</span> is sufficiently small)</li>
+<li>Use adaptive methods for most networks. If events occur at known times, use the time-stops functionality of the <b><a href="../api/network/#ndxl.network.network.simulate">simulate()</a></b> method to force the solver to evaluate those times.</li>
+<li>Use explicit methods when dynamics are non-stiff to moderately stiff. Methods like Dormand-Prince can also handle somewhat stiff networks reasonably well.</li>
+<li>Use implicit methods when dynamics are highly to extremely stiff, and/or large initial transient behaviour needs to be damped out quickly.</li>
+<li>Use deterministic methods when no stochastic agents are present.</li>
+<li>Use stochastic methods when at least one stochastic agent is present.</li>
+</ul>
+<p>The method of choice is simply passed into the <b><a href="../api/network/#ndxl.network.network.simulate">simulate()</a></b> function after the simulation duration.
+You can pass either a string or the <code>NDXL</code> methods helper; some methods have multiple aliases (listed below):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Use default Dormand-Prince explicit adaptive method</span>
+<span class="n">nwk</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mf">10.</span><span class="p">)</span>
+
+<span class="c1"># Use static Ralston with step size of 0.05 (default 0.1)</span>
+<span class="n">nwk</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mf">10.</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ralston"</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="c1"># Use adaptive Cash-Karp with atol 1e-6 (default 1e-7) and rtol 1e-3 (default 1e-6)</span>
+<span class="n">nwk</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mf">10.</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">ndxl</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">rkck</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>
+
+<span class="c1"># Use implicit Radau IIA method with default atol and rtol</span>
+<span class="n">nwk</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mf">10.</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"radau"</span><span class="p">)</span>
+
+<span class="c1"># Use stochastic Heun-Euler method with atol 1e-6 (default 1e-3)</span>
+<span class="n">nwk</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mf">10.</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">ndxl</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">heun</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="simulation-methods">Simulation Methods</h2>
+<p>The table below details the method name, the <code>NDXL</code> helper method and aliases, and the <code>Python string</code> and aliases used to specify the various integration methods implemented in <code>NDXL</code>.
+Details on the methods' classifications can be found in the <b><a href="../api/network/#ndxl.network.network.simulate">simulation documentation</a></b> in the <b><a href="../api/">API reference</a></b>,</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Helper</th>
+<th style="text-align: center;">Helper Alias</th>
+<th style="text-align: center;">String</th>
+<th style="text-align: center;">String Aliases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Ralston</td>
+<td style="text-align: center;">ndxl.methods.ralston</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">"ralston"</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Nystr&ouml;m</td>
+<td style="text-align: center;">ndxl.methods.nystrom</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">"nystrom"</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Dormand-Prince</td>
+<td style="text-align: center;">ndxl.methods.dopri</td>
+<td style="text-align: center;">ndxl.methods.dormandprince</td>
+<td style="text-align: center;">"dopri"</td>
+<td style="text-align: center;">"dormand-prince"</td>
+</tr>
+<tr>
+<td style="text-align: center;">Cash-Karp</td>
+<td style="text-align: center;">ndxl.methods.rkck</td>
+<td style="text-align: center;">ndxl.methods.cashkarp</td>
+<td style="text-align: center;">"rkck"</td>
+<td style="text-align: center;">"cash-karp"</td>
+</tr>
+<tr>
+<td style="text-align: center;">Euler-Maruyama</td>
+<td style="text-align: center;">ndxl.methods.euler</td>
+<td style="text-align: center;">ndxl.methods.maruyama</td>
+<td style="text-align: center;">"euler"</td>
+<td style="text-align: center;">"euler-maruyama"</td>
+</tr>
+<tr>
+<td style="text-align: center;">Heun-Euler</td>
+<td style="text-align: center;">ndxl.methods.heun</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">"heun"</td>
+<td style="text-align: center;">"heun-euler"</td>
+</tr>
+<tr>
+<td style="text-align: center;">Radau IIA</td>
+<td style="text-align: center;">ndxl.methods.radau</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">"radau"</td>
+<td style="text-align: center;">"radau iia"</br>"radau 2a"</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For specifying methods by their string name, the strings are not case-sensitive, and surrounding whitespace is trimmed before evaluation.
+Additionally, any hyphen may be omitted or replaced by a space.</p>
+</div>
+<h2 id="call-order">Call Order</h2>
+<p>The call order describes the sequence of events involved in simulating a network, going from callbacks to dynamics/noise evaluations, to intermediate stage evaluations, to everything in between.
+The flowchart below shows the general call order used by all integration methods, though it should be noted method-specific differences</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Method called] --&gt; B{Network empty?}
+    B --&gt;|Yes| C[Raise internal error]
+    B --&gt;|No| D{Time is zero AND simulation has callback?}
+    C --&gt; E[Return NDXL_ERR]
+    D --&gt;|Yes| F(Call network callback)
+    D --&gt;|No| G(Initialise T to network time)</code></pre>
+<h2 id="simulation-failure">Simulation Failure</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../dynamics/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Agent dynamics">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l137.3-137.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Agent dynamics
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Examples">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Examples
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.indexes"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

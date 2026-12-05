@@ -5,11 +5,11 @@ For a brief introductory example using the Kuramoto model, see the <b>[`NDXL` so
 We recommend reading through the @ref installation guide before writing any code, as this section assumes a similar file structure, familiarity with library linking, and that call source code is placed in `main.c`.
 We also strongly recommend first reading through the @ref concepts page, as we will assume you are familiar with the network dynamics-specific terminology.
 
-\note This is NOT a replacement for the <b>[API documentation](topics.html)</b>, which provides detailed explanations on functions, objects, and typedefs used. The sections should be absorbed in tandem.
+<b>NOTE:</b> This is NOT a replacement for the <b>[API documentation](topics.html)</b>, which provides detailed explanations on functions, objects, and typedefs used. The sections should be absorbed in tandem.
 
 ## Getting Started
 
-### The full code for this example can be found [here](https://github.com/NonlinearC/`NDXL`/tree/main/`NDXL`/examples/getting-started/).
+\note The full code for this example can be found <b>[here](https://github.com/NonlinearC/`NDXL`/tree/main/`NDXL`/examples/getting-started/)</b>.
 
 Before the program starts, `NDXL` registers garbage collection functions that automatically and safely release any remaining `NDXL` objects when the program terminates.
 
@@ -30,7 +30,7 @@ int main(int argc, char** argv)
 ```
 
 We now need to populate `nwk` with some vertices, so that we have components to simulate.
-Each vertex needs a @ref NDXLVertexDynamics "dynamics function" that describes how its state vector evolves over time \f$t\f$, expressed as a time ordinary differential equations (ODE).
+Each vertex needs a @ref NDXLVertexDynamics "dynamics function" that describes how its state vector evolves over time \f$t\f$, expressed as a time ordinary differential equation (ODE).
 For example, if we want a vertex wtih state vector \f$\vec{x}\f$ to evolve according to
 
 \f[
@@ -154,7 +154,7 @@ int main(int argc, char** argv)
 We are now ready to simulate our network using one of the @ref network_simulation "simulation" functions.
 We will use @ref ndxlNetworkSimulateDopri, which uses the Dormand-Prince Runge-Kutta pair of order 5(4) to integrate the network agents.
 Integration starts at the network's current local simulation time, which is set to `0` by default when we created the network, and we simply specify the duration of the simulation.
-We can also verify the success of the simulation by checking against @ref NDXL_ERR.
+We can also verify the success of the simulation by checking against the return value against @ref NDXL_ERR.
 
 ```c
 #include <stdio.h>

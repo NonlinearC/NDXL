@@ -114,15 +114,13 @@ class vertex:
 	----------
 	ptr : NDXLVertex_p
 		Pointer to NDXLVertex object.
-	args : ctypes.py_object
-		User-defined `void* params` associated with the vertex.
+	params : list
+		Python-side metadata associated with the vertex.
 
 	Attributes
 	----------
 	_ptr : NDXLVertex_p
 		The underlying `C` NDXLVertex pointer.
-	_pptr : ctypes.py_object
-		`C void*` pointing to the noise vertex's metadata.
 	_params : list
 		`Python list` containing the vertex's metadata.
 	_cplx : Bool

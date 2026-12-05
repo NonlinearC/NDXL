@@ -34,8 +34,8 @@ int main(int argc, char** argv)
 {
 	printf("Creating network\n");
 	double t_set0, t_set1, t_sim0, t_sim1, set_mean, set_std, sim_mean, sim_std;
-	FILE* f_bm = fopen("ndxl.csv", "w");
 	const double simtimes[3] = { 10.0, 20.0, 30.0 };
+	FILE* f_bm;
 	printf("Running\n");
 
 	for (long n = 20, j = 0; n <= 2000; n *= 10, j++)
@@ -50,6 +50,7 @@ int main(int argc, char** argv)
 			double t_set[30], t_sim[30];
 			set_mean = 0.0;
 			sim_mean = 0.0;
+			f_bm = fopen("ndxl.csv", "a");
 
 			for (long rep = 0; rep < 30; rep++)
 			{
@@ -96,11 +97,11 @@ int main(int argc, char** argv)
 			sim_std = sqrt(sim_std / 30.0);
 			
 			fprintf(f_bm, "%f,%f,%f,%f\n", set_mean, set_std, sim_mean, sim_std);
+			fclose(f_bm);
 		}
 		free(omega);
         printf("\n");
 	}
 	
-	fclose(f_bm);
 	return 0;
 }

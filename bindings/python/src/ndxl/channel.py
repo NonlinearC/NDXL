@@ -57,15 +57,13 @@ class channel:
 	----------
 	ptr : NDXLChannel_p
 		Pointer to NDXLChannel object.
-	args : ctypes.py_object
-		User-defined `void* params` associated with the noise channel.
+	params : list
+		Python-side metadata associated with the noise channel.
 
 	Attributes
 	----------
 	_ptr : NDXLChannel_p
 		The underlying `C` NDXLChannel pointer.
-	_pptr : ctypes.py_object
-		`C void*` pointing to the noise channel's metadata.
 	_params : list
 		`Python list` containing the noise channel's metadata.
 

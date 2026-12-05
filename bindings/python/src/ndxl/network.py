@@ -125,6 +125,10 @@ class methodnames(type):
 		return simulationmethod(core.ndxlNetworkSimulateDopri, False, (1e-6, 1e-3))
 
 	@property
+	def dormandprince(self):
+		return simulationmethod(core.ndxlNetworkSimulateDopri, False, (1e-6, 1e-3))
+
+	@property
 	def rkck(self):
 		return simulationmethod(core.ndxlNetworkSimulateRkck, False, (1e-7, 1e-6))
 
@@ -134,6 +138,10 @@ class methodnames(type):
 
 	@property
 	def euler(self):
+		return simulationmethod(core.ndxlNetworkSimulateEuler, True, (0.05,))
+
+	@property
+	def maruyama(self):
 		return simulationmethod(core.ndxlNetworkSimulateEuler, True, (0.05,))
 
 	@property
@@ -157,7 +165,7 @@ class methodnames(type):
 			return self.euler
 		if re.match(r"(?i)heun((-| )?euler)?", name):
 			return self.heun
-		if re.match(r"(?i)radau((ii)|2a)?", name):
+		if re.match(r"(?i)radau( (ii)|2a)?", name):
 			return self.radau
 		return None
 
@@ -171,15 +179,13 @@ class network:
 	----------
 	ptr : NDXLNetwork_p
 		Pointer to NDXLNetwork object.
-	args : ctypes.py_object
-		User-defined `void* params` associated with the network.
+	params : list
+		Python-side metadata associated with the network.
 
 	Attributes
 	----------
 	_ptr : NDXLNetwork_p
 		The underlying `C` NDXLNetwork pointer.
-	_pptr : ctypes.py_object
-		`C void*` pointing to the network's metadata.
 	_params : list
 		`Python list` containing the network's metadata.
 	_vdict : dict
@@ -208,9 +214,11 @@ class network:
 
 	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		if len(network._nwklist) <= self.index:
-			network._nwklist.append((self, params))
-		self._params = network._nwklist[self.index][1].value
+		if params is not None:
+			network._nwklist.append((self, ctypes.py_object(params)))
+			self._params = params
+		else:
+			self._params = network._nwklist[self.index][1].value
 		self._vlist = self._params[1]
 		self._elist = self._params[2]
 		self._clist = self._params[3]
@@ -925,12 +933,12 @@ def create_network(*args):
 		A new, empty network.
 	"""
 	_args = tuple([arg for arg in args])
-	_nparams = ctypes.py_object([None, [], [], [], None, _args])
-	return network(ndxlCreateNetwork(_nparams), _nparams)
+	_nparams = [None, [], [], [], None, _args]
+	return network(ndxlCreateNetwork(None), _nparams)
 
 @NDXLNetworkCallback
 def _ncb_bridge(nwk, time, args):
-	_n = network(nwk)
+	_n = network._nwklist[ndxlGetNetworkIndex(nwk)][0]
 	try:
 		if _n._Sim_cb:
 			_n._Sim_cb(_n, time, *_n.params)

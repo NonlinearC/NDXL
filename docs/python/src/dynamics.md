@@ -1,6 +1,6 @@
 # Dynamics, Noise, and Callbacks
 In [network construction](network-construction.md), we saw how to create a host `network` object on which to eventually create and simulate vertices and edges.
-We also discussed what is meant by a "state vector" on the [previous page](state-vectors.md).
+We also discussed what is meant by a "state vector" on the <b>[previous page](state-vectors.md)</b>.
 Dynamics and noise are the next step in the `NDXL` workflow: once we have our state vectors, we need to define how they evolve over time.
 
 ## Creating a Vertex
@@ -73,8 +73,8 @@ nwk.simulate(2., method=ndxl.methods.cashkarp, cb=cb)
 
 ![Mixed States](examples/dynamics/dynamics.png)
 
-## Vertex Noise
-Vertices subject to a stochastic process require two additional components for modelling: a noise function, which returns its diffusion matrix, and an array of <b>[noise channels](api/channel.md)</b> that drive the stochastic process itself.
+## Vertex Noise {#vertnoise}
+Vertices subject to a stochastic process require two additional components for modelling: a noise function, which returns its diffusion matrix, and an array of <b>[noise channels](api/channel.md/#ndxl.channel.channel)</b> that drive the stochastic process itself.
 The number of columns in the diffusion matrix is equal to the number of noise channels affecting the vertex, called its <b>[noise dimension](api/vertex.md/#ndxl.vertex.vertex.noise_dimension)</b>.
 When we define a noise function in `Python`, its return value is the diffusion matrix, which may be scalar if either:
 
@@ -118,6 +118,7 @@ However, because `v1` is now described by a stochastic differential equation (SD
 - Euler-Maruyama static It&ocirc; solver of strong order 0.5: `ndxl.methods.euler` or the string `"euler"`
 
 This would be true even if a million agents were purely deterministic and only one stochastic; the moment stochastic agents are present, one of these solvers must be used.
+The process for simulating SDEs in `NDXL` is further explained in the <b>[SDE example](examples/ornstein-uhlenbeck/ou.md)</b>.
 
 ```python
 nwk.siumulate(2., method=ndxl.methods.heun)

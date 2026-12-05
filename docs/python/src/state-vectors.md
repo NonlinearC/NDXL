@@ -39,7 +39,7 @@ particle_state = [
 ```
 
 Let us now introduce into this network a stationary object at the center of the ensemble, so that velocity is no longer part of its state vector.
-`NDXL` completely allows this, as long as we remember the shape of each agent wherever necessary (see [agent dynamics](dynamics.md)).
+`NDXL` completely allows this, as long as we remember the shape of each agent wherever necessary (see <b>[agent dynamics](dynamics.md)</b>).
 
 ```python
 obj_state = [x0, y0, z0]

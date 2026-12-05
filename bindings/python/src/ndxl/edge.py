@@ -108,15 +108,13 @@ class edge:
 	----------
 	ptr : NDXLEdge_p
 		Pointer to NDXLEdge object.
-	args : ctypes.py_object
-		User-defined `void* params` associated with the edge.
+	params : list
+		Python-side metadata associated with the edge.
 
 	Attributes
 	----------
 	_ptr : NDXLEdge_p
 		The underlying `C` NDXLEdge pointer.
-	_pptr : ctypes.py_object
-		`C void*` pointing to the noise edge's metadata.
 	_params : list
 		`Python list` containing the edge's metadata.
 	_cplx : Bool

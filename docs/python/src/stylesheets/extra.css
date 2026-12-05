@@ -25,3 +25,14 @@
   white-space: pre-wrap !important;
   word-break: break-word;
 }
+
+/* Bold-font all headers and list numbers */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6,
+ol > li::marker {
+  font-weight: 700;
+}

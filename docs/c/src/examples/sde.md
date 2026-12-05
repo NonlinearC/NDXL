@@ -1,7 +1,7 @@
 # Adding Stochasticity {#sde}
 \note This page assumes familiarity with the basic layout and API usage described in the main @ref examples page.
 
-### The full code for these examples can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/ornstein-uhlenbeck/).
+\note The full code for these examples can be found <b>[here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/ornstein-uhlenbeck/)</b>.
 
 The preceeding examples have all looked at vertices whose agents evolve deterministically i.e., repeated runs of the same simulation result in the same outputs and have the same analytical solution.
 This is not the case for stochastic differential equations (SDEs), which are explicitly designed to simulate agents that have an element of randomness in their dynamics.
@@ -127,9 +127,9 @@ int main(int argc, char** argv)
 }
 ```
 
-Because our network has stochastic agents, `NDXL` will raise a @ref NDXL_SIM_ERR if we try to simulate the network using one of the deterministic methods shown previously (similarly, one cannot use the stochastic methods on a purely deterministic network).
+Because our network has stochastic agents, `NDXL` will raise @ref NDXL_SIM_ERR if we try to simulate the network using one of the deterministic methods shown previously (similarly, one cannot use the stochastic methods on a purely deterministic network).
 As explained above, we want to use an adaptive method so that the RSwM algorithm's path preservation is in effect.
-Similar to the @ref highorder "N-Body example", we will also define a series of time stops at which to take snapshots of the simulated output.
+Similar to the @ref highorder "N-body example", we will also define a series of time stops at which to take snapshots of the simulated output.
 
 ```c
 // ...

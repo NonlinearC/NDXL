@@ -42,6 +42,11 @@ markdown_extensions:
   - pymdownx.superfences  # Optional: allows code blocks inside admonitions
   - pymdownx.arithmatex:
       generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
@@ -56,7 +61,16 @@ nav:
   - State vectors: state-vectors.md
   - Agent dynamics: dynamics.md
   - Simulation: simulation.md
-  - Examples: examples.md
+  - Examples:
+      - examples.md
+      - Kuramoto model: examples/kuramoto-model/km.md
+      - N-body problem: examples/many-body/nbody.md
+      - Lotka-Volterra model: examples/lotka-volterra/lv.md
+      - Optimal velocity model: examples/traffic-flow/ovm.md
+      - Ornstein-Uhlenbeck particle ensemble: examples/ornstein-uhlenbeck/ou.md
+      - Failing vertex model: examples/dynnet-simple/dynnet.md
+      - Cascading power failure model: examples/dynnet-cascfail/pgrid.md
+      - Cascading failure model due to generator addition: examples/dynnet-cascfail/pgrid-restore.md
   - API Reference:
       - api/index.md
       - Core: api/core.md

@@ -1,21 +1,37 @@
-/* Force wrapping inside standard Markdown and ReadTheDocs tables */
-.wy-table-responsive table td,
-.wy-table-responsive table th,
-.md-typeset table td,
-.md-typeset table th {
-    white-space: normal !important;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+/* For Material for MkDocs (and general MkDocs tables) */
+.md-typeset table:not([class]) {
+  table-layout: variable;
+  width: 100%;
 }
 
-.wy-table-responsive {
-    overflow: visible !important;
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  white-space: normal !important;
+  overflow-wrap: break-word; /* Breaks long words only when they exceed cell width */
+  word-break: normal;
 }
 
-/* Wrap long parameter descriptions and unbreakable strings in mkdocstrings */
-.doc-md-description,
-.doc-section-item td {
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-    word-break: normal;
+/* Target definition lists, admonitions, and inline code */
+.md-typeset dd,
+.md-typeset .admonition,
+.md-typeset details {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Force inline code (e.g., long function names or types) to wrap */
+.md-typeset td code,
+.md-typeset dd code {
+  white-space: pre-wrap !important;
+  word-break: break-word;
+}
+
+/* Bold-font all headers */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-weight: 700;
 }

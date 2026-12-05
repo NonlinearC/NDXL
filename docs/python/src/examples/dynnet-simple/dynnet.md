@@ -1,0 +1,106 @@
+# Failing Vertex Model
+
+!!! note
+	The full code for these examples can be found <b>[here](https://github.com/NonlinearC/NDXL/tree/main/bindings/python/examples/dynnet-simple)</b>.
+
+The focal point of `NDXL`'s architecture is its ability to simulate dynamic networks.
+This is facilitated first by constructing the network in the reverse order to convention: instead of defining our vertices and edges, then building a static network, we construct the agents directly on a pre-existing network host object.
+Agents can therefore be added during simulation, though there are general guides for "when in a simulation" to do this.
+For clarity on this process, we distinguish between <b>calculation</b> (something that evolves an agent's state vector) and <b>modification</b> (something that alters the dynamics, noise, `*args`, or callback of an agent).
+
+### Agent dynamics and noise functions must ONLY be used for calculation
+These functions are called multiple times per step, because all integration methods have multiple stages, and steps in an adaptive stepping algorithm may fail, triggering a retry with a smaller step.
+Furthermore, intermediate stages are evaluated at fractional increments of the time step between the previous and next step, meaning any modifications in these functions would happen at different times, on different scales, multiple times per step.
+Such modifications could therefore cause, among other issues: unexpected arithmetic errors, numerical instability, and incorrect error calculations.
+
+<b>Your program will not necessarily crash, your simulation will just be very, very wrong!</b>
+
+### Agent callbacks can be used for calculation and modification
+Callbacks are only evaluated once at the end of a successful time step, so modifications made will take effect on the next step.
+You could even use the callback of one agent to modify the properties of another agent, or destroy the calling agent (though this should be the last action taken in the callback to avoid referencing invalid object memory).
+
+### Network callbacks can be used for calculation and modification
+A network callback is like Annie Oakley: anything the agent callback can do, the network callback can do better.
+
+Network callbacks, as we have seen before, are primarily used to capture simulation output over the whole network as once.
+In the context of dynamic networks, they are also typically used to
+
+- Update the states of agents based on network wide rules
+- Evaluate agents and add or remove agents based on certain criteria
+- Reconfigure the topology by changing edge properties
+
+## Failing Vertices {#failvert}
+As an introductory example, let us consider a network with $10$ homogeneous vertices whose state vectors evolve according to
+
+$$
+    \frac{dx}{dt} = xt
+$$
+
+$$
+    x_0 = 1
+$$
+
+Each vertex is then given a unique "upper limit" to their state, uniformly random between $0.5$ and $7$.
+
+```python
+# ...
+
+nwk = ndxl.create_network()
+for i in range(10):
+	destruct_state = np.random.uniform(0.5, 7.)
+	nwk.create_vertex(1., dynamics=lambda v, y, t, *args: y * t, args=destruct_state)
+```
+
+What makes this network dynamic is the upper limit: if the state of a vertex reaches or exceeds this limit, the vertex "fails" and is removed from the network.
+To do this, we'll extend the network callback to destroy vertices if this condition is met.
+
+```python
+# ...
+
+def cb(net, t):
+	for v in net.vertices:
+		if v.state[0] >= v.params[0]:
+			print(f"Vertex {v.index} failed at {t=}")
+			v.destroy()
+```
+
+Before simulating the network, there is one thing we need to decide, namely, time scale.
+Because `cb` is evaluated after each successful time step, a vertex could be destroyed much later than it is supposed to be; consider, for example:
+
+- Vertex $1$ has state $3$ at time $2$ with a `destruct_state` of $5$
+- The next time step size is 1.7, taking us to time $3.7$
+- At $t=3.7$, vertex $1$ has a state of $6$, meaning it will be destroyed
+- But $6$ is so much larger than $5$ that it should have been destroyed quite some time before $3.7$
+
+Ordinarily this is solved with a continuous condition checker e.g., continuous callbacks in Julia's <b>[`DifferentialEquations.jl`](https://docs.sciml.ai/DiffEqDocs/stable/)</b>, or events in Python's <b>[`SciPy`](https://scipy.org/)</b>.
+However, `NDXL` does not (yet) have a mechanism for this, so we must instead poll the callback on such a small time scale that the time of each vertex's destruction is sufficiently accurate.
+We could do this in one of two ways:
+
+- Use an adaptive method with time stops at regular intervals
+- Use a static method with a very small step size
+
+Efficiency points us to the second option, so we will use the static Ralston method (`ndxl.methods.ralston`) with $h=10^{-3}$.
+We will also print the number of vertices in `nwk` afterwards to verify the agents have all been destroyed.
+
+```python
+# ...
+
+nwk.simulate(2., method=ndxl.methods.ralston, step=1e-5, cb=cb)
+print(f"After simulation, network has {nwk.order} vertices left")
+```
+
+The simulation outputs to `stdout`:
+
+```
+Vertex 5 destroyed at t = 0.001000
+Vertex 4 destroyed at t = 0.544000
+Vertex 3 destroyed at t = 0.967000
+Vertex 0 destroyed at t = 1.098000
+Vertex 8 destroyed at t = 1.724000
+Vertex 7 destroyed at t = 1.750000
+Vertex 6 destroyed at t = 1.821000
+Vertex 2 destroyed at t = 1.919000
+Vertex 9 destroyed at t = 1.929000
+Vertex 1 destroyed at t = 1.960000
+After simulation, network has 0 vertices left
+```

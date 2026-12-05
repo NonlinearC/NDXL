@@ -1,7 +1,7 @@
 # Simulating Networks With Dynamic Topologies {#dynnet}
 \note This page assumes familiarity with the basic layout and API usage described in the main @ref examples page.
 
-### The full code for these examples can be found [here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/failing-vertices/).
+\note The full code for these examples can be found <b>[here](https://github.com/NonlinearC/NDXL/tree/main/NDXL/examples/failing-vertices/)</b>.
 
 The focal point of `NDXL`'s architecture is its ability to simulate dynamic networks, which we @ref dyntop "outlined earlier".
 This is facilitated first by constructing the network in the reverse order to convention: instead of defining our vertices and edges, then building a static network, we construct the agents directly on a pre-existing network host object.
