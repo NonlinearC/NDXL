@@ -467,6 +467,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#timestops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forcing Evaluations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#call-order" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -502,9 +513,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../examples/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -518,7 +560,275 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Network
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/kuramoto-model/km/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kuramoto model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/many-body/nbody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N-body problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/lotka-volterra/lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotka-Volterra model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/traffic-flow/ovm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimal velocity model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ornstein-uhlenbeck/ou/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ornstein-Uhlenbeck particle ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dynnet-simple/dynnet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Failing vertex model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dynnet-cascfail/pgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cascading power failure model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dynnet-cascfail/pgrid-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cascading failure model due to generator addition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -841,6 +1151,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#timestops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forcing Evaluations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#call-order" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1020,17 +1341,79 @@ Details on the methods' classifications can be found in the <b><a href="../api/n
 <p>For specifying methods by their string name, the strings are not case-sensitive, and surrounding whitespace is trimmed before evaluation.
 Additionally, any hyphen may be omitted or replaced by a space.</p>
 </div>
+<h2 id="timestops">Forcing Evaluations</h2>
 <h2 id="call-order">Call Order</h2>
 <p>The call order describes the sequence of events involved in simulating a network, going from callbacks to dynamics/noise evaluations, to intermediate stage evaluations, to everything in between.
-The flowchart below shows the general call order used by all integration methods, though it should be noted method-specific differences</p>
-<pre class="mermaid"><code>flowchart TD
-    A[Method called] --&gt; B{Network empty?}
-    B --&gt;|Yes| C[Raise internal error]
-    B --&gt;|No| D{Time is zero AND simulation has callback?}
-    C --&gt; E[Return NDXL_ERR]
-    D --&gt;|Yes| F(Call network callback)
-    D --&gt;|No| G(Initialise T to network time)</code></pre>
+We describe here the general steps taken by the integration methods, though it should be noted that explicit and implicit methods implement each step slightly differently.</p>
+<ol>
+<li>If <b><a href="../api/network/#ndxl.network.network.time">network time</a></b> is zero, evaluate the network callback (if provided)<ol>
+<li>If network callback raises external error, raise <b><a href="../api/core/#ndxl.core.NDXL_SIM_ERR">NDXL_SIM_ERR</a></b> internally and return <b><a href="../api/core/#ndxl.core.NDXL_ERR">NDXL_ERR</a></b></li>
+</ol>
+</li>
+<li>Set <code>T</code> to <b><a href="../api/network/#ndxl.network.network.time">network time</a></b>, and <code>Endtime</code> to <b><a href="../api/network/#ndxl.network.network.time">network time</a></b> plus the <b><a href="../api/network/#ndxl.network.network.simulate">simulation duration</a></b><ul>
+<li>Static methods: set <code>Steps</code> equal to simulation duration divided by step size</li>
+</ul>
+</li>
+<li>Set <code>h</code> to initial step size<ol>
+<li>Adaptive methods: automatically determine step size based on Hairer initial step heuristic</li>
+<li>Static methods: use step size provided by user, step <code>Step</code> to <span class="arithmatex">\(1\)</span></li>
+</ol>
+</li>
+<li>Evaluate the first derivative for all vertices<ol>
+<li>If any vertex is stochastic, evaluate its local diffusion matrix and multiply it into the stage equation<ul>
+<li>If any derivative or noise call raises an external error, raise <b><a href="../api/core/#ndxl.core.NDXL_SIM_ERR">NDXL_SIM_ERR</a></b> internally and return <b><a href="../api/core/#ndxl.core.NDXL_ERR">NDXL_ERR</a></b></li>
+</ul>
+</li>
+</ol>
+</li>
+<li>Evaluate the first derivative for all edges<ol>
+<li>If any edge is stochastic, evaluate its local diffusion matrix and multiply it into the stage equation<ul>
+<li>If any derivative or noise call raises an external error, raise <b><a href="../api/core/#ndxl.core.NDXL_SIM_ERR">NDXL_SIM_ERR</a></b> internally and return <b><a href="../api/core/#ndxl.core.NDXL_ERR">NDXL_ERR</a></b></li>
+</ul>
+</li>
+</ol>
+</li>
+<li>Compute the first Runge-Kutta stage across the whole network</li>
+<li>Repeat steps 4-6 for the number of Runge-Kutta stages in the method</li>
+<li>Decide to reject or accept step<ol>
+<li>Adaptive methods: set <code>err</code> to network-wide L2 error norm<ul>
+<li>If <code>err</code> is greater than <span class="arithmatex">\(1\)</span>, reject the step and repeat steps 4-7 with smaller step size</li>
+<li>If <code>err</code> is less than <span class="arithmatex">\(1\)</span>, accept step and increment <code>T</code> by <code>h</code></li>
+</ul>
+</li>
+<li>Static methods: accept the step and increment <code>T</code> by <code>h</code></li>
+</ol>
+</li>
+<li>Increment each edge's <b><a href="../api/edge/#ndxl.edge.edge.time">time</a></b> by <code>h</code>, and evaluate its callback (if it has)</li>
+<li>Increment each vertex's <b><a href="../api/vertex/#ndxl.vertex.vertex.time">time</a></b> by <code>h</code>, and evaluate its callback (if it has)</li>
+<li>Update step size<ol>
+<li>Adaptive methods: determine the minimum step size increment between the recommended step size and next <b><a href="../api/network/#ndxl.network.network.simulate">time stop</a></b></li>
+<li>Static methods: <code>h</code> remains fixed</li>
+</ol>
+</li>
+<li>Check if simulation is complete<ol>
+<li>Adaptive methods: if <code>T</code> &lt; <code>Endtime</code>, repeat steps 4-11, otherwise set <b><a href="../api/network/#ndxl.network.network.time">network time</a></b> to <code>Endtime</code> and return <b><a href="../api/core/#ndxl.core.NDXL_OK">NDXL_OK</a></b></li>
+<li>Static methods: if <code>Step</code> is less than <code>Steps</code>, repeat steps 4-11, otherwise set <b><a href="../api/network/#ndxl.network.network.time">network time</a></b> to <code>Endtime</code> and return <b><a href="../api/core/#ndxl.core.NDXL_OK">NDXL_OK</a></b></li>
+</ol>
+</li>
+</ol>
 <h2 id="simulation-failure">Simulation Failure</h2>
+<p>Each network in <code>NDXL</code> functions as its own state machine, which has several important consequences for simulations that fail prematurely:</p>
+<ul>
+<li>Changes made to the internal state vector are <b>not</b> reversed</li>
+<li>Vertices, edges, and noise channels that are added, removed, and/or modified during simulation remain in their most up-to-date state</li>
+<li>The network's <b><a href="../api/network/#ndxl.network.network.time">network time</a></b> still advances to the time before failure</li>
+</ul>
+<p>Simulation failure is triggered by an external error in any callback, dynamics, or noise function.
+In <code>C</code>, these functions have an <code>int</code> return value, where any nonzero value is interpreted as an external error.
+In <code>Python</code>, zero is only returned to these functions if the user-side function runs without raising any errors, otherwise <span class="arithmatex">\(-1\)</span> is returned.
+For example, if the vertex dynamics are defined by</p>
+<div class="arithmatex">\[
+\frac{dx}{dt} = \frac{x}{t},
+\]</div>
+<p>then at <span class="arithmatex">\(t=0\)</span> a <code>ZeroDivisionError</code> will be raised in <code>Python</code>, and <span class="arithmatex">\(-1\)</span> returned to the <code>C</code> function.
+<code>NDXL</code> then internally raises <b><a href="../api/core/#ndxl.core.NDXL_SIM_ERR">NDXL_SIM_ERR</a></b>, and the simulation method returns <b><a href="../api/core/#ndxl.core.NDXL_ERR">NDXL_ERR</a></b>.
+<code>Python</code> subsequently receives <b><a href="../api/core/#ndxl.core.NDXL_ERR">NDXL_ERR</a></b> (a nonzero return value from the underlying integration method), and re-raises the error along with a traceback of where the error was initially caught.</p>
 
 
 
@@ -1077,13 +1460,13 @@ The flowchart below shows the general call order used by all integration methods
         
         
           
-          <a href="../examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Examples">
+          <a href="../examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Basic Network">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Examples
+                Basic Network
               </div>
             </div>
             <div class="md-footer__button md-icon">

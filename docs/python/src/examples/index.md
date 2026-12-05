@@ -1,4 +1,4 @@
-# Basic Network
+# Examples
 The examples shown here are those used in the `NDXL` publication.
 For a brief introductory example using the Kuramoto model, see the <b>[`NDXL` Python repository](https://github.com/NonlinearC/NDXL/tree/main/bindings/python)</b>.
 
@@ -6,7 +6,7 @@ We strongly recommend reading through the previous sections before continuing wi
 
 <b>NOTE:</b> This is NOT a replacement for the <b>[API documentation](api/index.md)</b>, which provides detailed explanations on functions, classes, and error codes in `NDXL`. The sections should be absorbed in tandem.
 
-## Getting Started
+## Your First Network
 
 !!! note
 	The full code for this example can be found <b>[here](https://github.com/NonlinearC/NDXL/tree/main/bindings/python/examples/getting-started/)</b>.
@@ -114,7 +114,7 @@ plt.legend(loc="upper left")
 plt.savefig("states.png", bbox_inches='tight')
 ```
 
-![States](examples/getting-started/example.png)
+![States](getting-started/example.png)
 
 Congratulations! You have successfully set up and simulated your first network in `NDXL`.
 The remainder of the examples cover:

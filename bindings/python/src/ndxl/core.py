@@ -28,10 +28,33 @@ lib = ctypes.CDLL(str(_cwd / "lib" / libname))
 
 # Error definitions from library header
 NDXL_OK		 	= 0
+"""Success indicator.
+Returned by functions returning `int` when no errors were encountered during the function's execution.
+"""
+
 NDXL_ERR		= -1
+"""Failure indicator.
+Returned by functions returning `int` when an error was encountered during the function's execution.
+In these cases, [`get_last_error_code`][ndxl.core.get_last_error_code] should be used to determine what error was raised, and [`get_last_error_msg`][ndxl.core.get_last_error_msg] for the accompanying human-readable error string.
+[`print_error`][ndxl.core.print_error] can also be a suitable choice for quick console output.
+"""
+
 NDXL_VALUE_ERR  = 1
+"""Invalid value indicator.
+Raised by a function when one of its arguments had an invalid value e.g., passing a negative delay to the [`create_edge`][ndxl.network.network.create_edge] function.
+"""
+
 NDXL_ARG_ERR	= 2
+"""Invalid argument indicator.
+Raised by a function when one of its arguments was invalid e.g., calling [`dimension`][ndxl.vertex.vertex.dimension] on a `None` vertex.
+
+Typically, you will not encounter this error if using `NDXL` through the `Python` ABI.
+"""
+
 NDXL_SIM_ERR	= 3
+"""Simulation failure indicator.
+Raised by the [`simulate`][ndxl.network.network.simulate] when an external error is encountered, and one of the callbacks, dynamics, or noise functions returns a nonzero value.
+"""
 
 
 # NDXL object definitions
@@ -135,7 +158,9 @@ def get_network(idx: int)->NDXLNetwork_p:
 	A return value of `None` does not necessarily indicate an error, as no networks could exist yet. If unsure, use `get_last_error_code()` to check.
 
 	See Also
+	--------
 	[`get_last_error_code`][ndxl.core.get_last_error_code] : Verify that the function raised no internal errors.
+
 	[`get_network_count`][ndxl.core.get_network_count] : Get the total number of existing networks (also the length of the network array).
 	"""
 	_ptr = ndxlGetNetwork(idx)
@@ -161,6 +186,7 @@ def get_network_by_index(idx: int)->NDXLNetwork_p:
 	See Also
 	--------
 	[`get_last_error_code`][ndxl.core.get_last_error_code] : Verify that the function raised no internal errors.
+
 	[`network.index`][ndxl.network.network.index] : Get the unique id of a network.
 	"""
 	_ptr = ndxlGetNetworkByIndex(idx)

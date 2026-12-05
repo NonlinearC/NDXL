@@ -315,6 +315,7 @@ class vertex:
 		See Also
 		--------
 		[degree_in][ndxl.vertex.vertex.degree_in] : Get only the number of edges flowing "into" this vertex.
+
 		[degree_out][ndxl.vertex.vertex.degree_out] : Get only the number of edges flowing "out of" this vertex.
 		"""
 		return ndxlGetVertexDegree(self._ptr)
@@ -331,6 +332,7 @@ class vertex:
 		See Also
 		--------
 		[degree][ndxl.vertex.vertex.degree] : Get the total number of edges connected to this vertex.
+
 		[degree_out][ndxl.vertex.vertex.degree_out] : Get only the number of edges flowing "out of" this vertex.
 		"""
 		return ndxlGetVertexDegreeIn(self._ptr)
@@ -347,6 +349,7 @@ class vertex:
 		See Also
 		--------
 		[degree][ndxl.vertex.vertex.degree] : Get the total number of edges connected to this vertex.
+
 		[degree_in][ndxl.vertex.vertex.degree_in] : Get only the number of edges flowing "into" this vertex.
 		"""
 		return ndxlGetVertexDegreeOut(self._ptr)
@@ -642,7 +645,9 @@ class vertex:
 		Edges can also be created directly in the network using `nwk.create_edge(self, vert, ...)`.
 
 		See Also
+		--------
 		[network][ndxl.vertex.vertex.network] : Get the owning network of the vertex.
+
 		[network.create_edge][ndxl.network.network.create_edge] : Create an edge between two vertices in a network.
 		"""
 		return self.network.create_edge(self, vert, state, delay, directed, dynamics, noise, channels, cb, atol, rtol, args, cplx)
@@ -731,6 +736,7 @@ class vertex:
 		See Also
 		--------
 		[neighbour_shape][ndxl.vertex.vertex.neighbour_shape] : Get the shape of a neighbouring vertex's state vector.
+
 		[relative_state][ndxl.edge.edge.relative_state] : Get the state vector of an edge relative to a vertex after accounting for delays and directionality.
 		"""
 		_vert = self.neighbour(ed)

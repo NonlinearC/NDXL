@@ -62,7 +62,7 @@ nav:
   - Agent dynamics: dynamics.md
   - Simulation: simulation.md
   - Examples:
-      - examples.md
+      - examples/index.md
       - Kuramoto model: examples/kuramoto-model/km.md
       - N-body problem: examples/many-body/nbody.md
       - Lotka-Volterra model: examples/lotka-volterra/lv.md

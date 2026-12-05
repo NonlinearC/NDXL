@@ -390,7 +390,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vertex-noise" class="md-nav__link">
+  <a href="#vertnoise" class="md-nav__link">
     <span class="md-ellipsis">
       
         Vertex Noise
@@ -463,9 +463,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../examples/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -479,7 +510,275 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Network
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/kuramoto-model/km/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kuramoto model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/many-body/nbody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N-body problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/lotka-volterra/lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lotka-Volterra model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/traffic-flow/ovm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimal velocity model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ornstein-uhlenbeck/ou/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ornstein-Uhlenbeck particle ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dynnet-simple/dynnet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Failing vertex model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dynnet-cascfail/pgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cascading power failure model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dynnet-cascfail/pgrid-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cascading failure model due to generator addition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -752,7 +1051,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vertex-noise" class="md-nav__link">
+  <a href="#vertnoise" class="md-nav__link">
     <span class="md-ellipsis">
       
         Vertex Noise
@@ -861,8 +1160,8 @@ We will then simulate the network and plot both outputs - recall that output cap
 <span class="n">nwk</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">ndxl</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">cashkarp</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="n">cb</span><span class="p">)</span>
 </code></pre></div>
 <p><img alt="Mixed States" src="../examples/dynamics/dynamics.png" /></p>
-<h2 id="vertex-noise">Vertex Noise</h2>
-<p>Vertices subject to a stochastic process require two additional components for modelling: a noise function, which returns its diffusion matrix, and an array of <b><a href="../api/channel/">noise channels</a></b> that drive the stochastic process itself.
+<h2 id="vertnoise">Vertex Noise</h2>
+<p>Vertices subject to a stochastic process require two additional components for modelling: a noise function, which returns its diffusion matrix, and an array of <b><a href="../api/channel/#ndxl.channel.channel">noise channels</a></b> that drive the stochastic process itself.
 The number of columns in the diffusion matrix is equal to the number of noise channels affecting the vertex, called its <b><a href="../api/vertex/#ndxl.vertex.vertex.noise_dimension">noise dimension</a></b>.
 When we define a noise function in <code>Python</code>, its return value is the diffusion matrix, which may be scalar if either:</p>
 <ul>
@@ -900,7 +1199,8 @@ However, because <code>v1</code> is now described by a stochastic differential e
 <li>Heun-Euler adaptive Stratonovich solver of strong order 1: <code>ndxl.methods.heun</code> or the string <code>"heun"</code></li>
 <li>Euler-Maruyama static It&ocirc; solver of strong order 0.5: <code>ndxl.methods.euler</code> or the string <code>"euler"</code></li>
 </ul>
-<p>This would be true even if a million agents were purely deterministic and only one stochastic; the moment stochastic agents are present, one of these solvers must be used.</p>
+<p>This would be true even if a million agents were purely deterministic and only one stochastic; the moment stochastic agents are present, one of these solvers must be used.
+The process for simulating SDEs in <code>NDXL</code> is further explained in the <b><a href="../examples/ornstein-uhlenbeck/ou/">SDE example</a></b>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">nwk</span><span class="o">.</span><span class="n">siumulate</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">ndxl</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">heun</span><span class="p">)</span>
 
 <span class="c1"># Alternatively</span>

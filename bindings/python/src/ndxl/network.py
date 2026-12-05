@@ -880,7 +880,9 @@ class network:
 		Edges can also be created directly on the source vertex using `src.create_edge(dest, ...)`.
 
 		See Also
+		--------
 		[vertex.network][ndxl.vertex.vertex.network] : Get the owning network of a vertex.
+
 		[vertex.create_edge][ndxl.vertex.vertex.create_edge] : Create an edge from the source vertex.
 		"""
 		from .edge import edge, _edyn_bridge, _enoise_bridge, _ecb_bridge, NoneEFn, NoneENz, NoneECb

@@ -295,6 +295,7 @@ class edge:
 		See Also
 		--------
 		[create_edge][ndxl.network.network.create_edge] : Create an edge with complex-valued state vector in a network.
+
 		[create_edge][ndxl.vertex.vertex.create_edge] : Create an edge with complex-valued state vector from a source vertex.
 		"""
 		return self._cplx
@@ -372,6 +373,7 @@ class edge:
 		See Also
 		--------
 		[create_edge][ndxl.network.network.create_edge] : Create a directed edge in a network.
+
 		[create_edge][ndxl.vertex.vertex.create_edge] : Create a directed edge on a vertex.
 		"""
 		return True if ndxlGetEdgeDirected(self._ptr) == 1 else False
@@ -508,6 +510,7 @@ class edge:
 		See Also
 		--------
 		[`create_edge`][ndxl.network.network.create_edge] : Create an edge in a network.
+
 		[`create_edge`][ndxl.vertex.vertex.create_edge] : Create an edge from a source vertex.
 		"""
 		return self._params[-1]
@@ -649,6 +652,7 @@ class edge:
 		See Also
 		--------
 		[source][ndxl.edge.edge.source] : Get the source vertex of the edge.
+
 		[destination][ndxl.edge.edge.destination] : Get the destination vertex of the edge.
 		"""
 		return (self.source, self.destination)
