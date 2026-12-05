@@ -3,5 +3,4 @@
 mkdocs
 mkdocs-material
 mkdocstrings[python]
-mkdocs-typeset
 pymdown-extensions

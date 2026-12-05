@@ -65,7 +65,7 @@ htmlcov/
 
 # Doxygen generated output
 docs/c/build/
-docs/python/build/
+docs/python/site/
 
 # Benchmarks build files
 /benchmarks/NDXL/*.exe
