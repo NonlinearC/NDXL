@@ -1,4 +1,4 @@
-name: Build and Deploy C Documentation
+name: Build and Deploy Documentation
 
 on:
   release:
@@ -24,9 +24,15 @@ jobs:
   deploy:
     runs-on: ubuntu-22.04
 
+    # Add a language here when its documentation is introduced.
+    # The slug determines its directory under each version and under /latest/.
+    env:
+      DOC_LANGUAGES: |
+        C|
+        Python|python
+
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout release source
@@ -64,7 +70,7 @@ jobs:
 
           doxygen --version
 
-      - name: Build documentation
+      - name: Build C documentation
         working-directory: docs/c
         env:
           NDXL_VERSION: ${{ steps.version.outputs.version }}
@@ -73,6 +79,35 @@ jobs:
           doxygen
 
           test -f build/html/index.html
+
+      - name: Check for Python documentation
+        id: python_docs
+        run: |
+          if [[ -f docs/python/mkdocs.yml ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.python_docs.outputs.available == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Install Python documentation dependencies
+        if: steps.python_docs.outputs.available == 'true'
+        working-directory: docs/python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build Python documentation
+        if: steps.python_docs.outputs.available == 'true'
+        working-directory: docs/python
+        run: |
+          mkdocs build --site-dir build/site
+          test -f build/site/index.html
 
       - name: Checkout published website
         uses: actions/checkout@v6
@@ -84,6 +119,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ steps.version.outputs.version }}
           MINOR_VERSION: ${{ steps.version.outputs.minor }}
+          PYTHON_DOCS_AVAILABLE: ${{ steps.python_docs.outputs.available }}
         run: |
           TARGET="published/$MINOR_VERSION"
 
@@ -105,37 +141,68 @@ jobs:
             rm -rf "$TARGET"
             mkdir -p "$TARGET"
 
+            # C documentation remains at the version root to preserve existing URLs.
             cp -a docs/c/build/html/. "$TARGET/"
             echo "$RELEASE_TAG" > "$TARGET/NDXL_VERSION.txt"
+
+            # Language-specific documentation is stored in its own subdirectory.
+            if [[ "$PYTHON_DOCS_AVAILABLE" == "true" ]]; then
+              mkdir -p "$TARGET/python"
+              cp -a docs/python/build/site/. "$TARGET/python/"
+              echo "$RELEASE_TAG" > "$TARGET/python/NDXL_VERSION.txt"
+            fi
           fi
 
       - name: Update latest documentation
         run: |
+          # The C version marker is the canonical marker for each release.
           LATEST_VERSION=$(
-            find published \
-              -mindepth 2 -maxdepth 2 \
-              -type f -name NDXL_VERSION.txt \
-              -not -path 'published/latest/*' \
-              -exec cat {} \; \
-              | sort -V \
-              | tail -n 1
+            for VERSION_DIR in published/v*; do
+              [[ -d "$VERSION_DIR" ]] || continue
+              [[ -f "$VERSION_DIR/NDXL_VERSION.txt" ]] || continue
+              printf '%s\n' "$(cat "$VERSION_DIR/NDXL_VERSION.txt")"
+            done | sort -V | tail -n 1
           )
 
           if [[ -z "$LATEST_VERSION" ]]; then
-            echo "No published documentation versions found."
+            echo "No C documentation versions found."
             exit 1
           fi
 
           LATEST_MINOR="${LATEST_VERSION%.*}"
 
+          # All language latest links use this same release.
           rm -rf published/latest
           mkdir -p published/latest
-
           cp -a "published/$LATEST_MINOR/." published/latest/
 
-      
+          # Once a language has documentation, every later release must include it.
+          # This enforces the project's all-wrappers-before-release policy.
+          while IFS='|' read -r LANGUAGE SLUG; do
+            [[ -n "$LANGUAGE" ]] || continue
+            [[ -n "$SLUG" ]] || continue
+
+            HAS_DOCUMENTATION=false
+            for VERSION_DIR in published/v*; do
+              [[ -d "$VERSION_DIR" ]] || continue
+              if [[ -f "$VERSION_DIR/$SLUG/NDXL_VERSION.txt" ]]; then
+                HAS_DOCUMENTATION=true
+                break
+              fi
+            done
+
+            if [[ "$HAS_DOCUMENTATION" == true ]] && \
+               [[ ! -f "published/latest/$SLUG/NDXL_VERSION.txt" ]]; then
+              echo "Missing $LANGUAGE documentation for latest release $LATEST_VERSION."
+              echo "A language with published documentation must be included in every later release."
+              exit 1
+            fi
+          done <<< "$DOC_LANGUAGES"
+
       - name: Generate version index
         run: |
+          # Read the actual global latest marker. This also handles manual rebuilds
+          # of older releases without changing the latest-version display.
           LATEST_VERSION=$(cat published/latest/NDXL_VERSION.txt)
 
           {
@@ -333,6 +400,7 @@ jobs:
                 }
               }
             </style>
+
           </head>
 
           <body>
@@ -357,38 +425,93 @@ jobs:
 
             cat <<'EOF'
                 </p>
+          EOF
 
-                <a class="latest-link" href="latest/">
-                  Browse latest documentation →
-                </a>
+            while IFS='|' read -r LANGUAGE SLUG; do
+              [[ -n "$LANGUAGE" ]] || continue
+
+              if [[ -z "$SLUG" ]]; then
+                MARKER_NAME="NDXL_VERSION.txt"
+                LATEST_PATH="latest"
+              else
+                MARKER_NAME="$SLUG/NDXL_VERSION.txt"
+                LATEST_PATH="latest/$SLUG"
+              fi
+
+              # A latest link is shown only after documentation has been published.
+              HAS_DOCUMENTATION=false
+              for VERSION_DIR in published/v*; do
+                [[ -d "$VERSION_DIR" ]] || continue
+                if [[ -f "$VERSION_DIR/$MARKER_NAME" ]]; then
+                  HAS_DOCUMENTATION=true
+                  break
+                fi
+              done
+
+              [[ "$HAS_DOCUMENTATION" == true ]] || continue
+
+              printf '                <a class="latest-link" href="%s/">Browse latest %s documentation →</a>\n' \
+                "$LATEST_PATH" "$LANGUAGE"
+            done <<< "$DOC_LANGUAGES"
+
+            cat <<'EOF'
               </section>
+          EOF
 
+            while IFS='|' read -r LANGUAGE SLUG; do
+              [[ -n "$LANGUAGE" ]] || continue
+
+              if [[ -z "$SLUG" ]]; then
+                MARKER_NAME="NDXL_VERSION.txt"
+              else
+                MARKER_NAME="$SLUG/NDXL_VERSION.txt"
+              fi
+
+              # Do not show a language until at least one published version exists.
+              HAS_DOCUMENTATION=false
+              for VERSION_DIR in published/v*; do
+                [[ -d "$VERSION_DIR" ]] || continue
+                if [[ -f "$VERSION_DIR/$MARKER_NAME" ]]; then
+                  HAS_DOCUMENTATION=true
+                  break
+                fi
+              done
+
+              [[ "$HAS_DOCUMENTATION" == true ]] || continue
+
+              cat <<EOF
               <section class="previous">
-                <h2>Release history</h2>
-
+                <h2>${LANGUAGE} Documentation</h2>
                 <ul class="release-list">
           EOF
 
-            while IFS= read -r VERSION_DIR; do
-              RELEASE=$(cat "published/$VERSION_DIR/NDXL_VERSION.txt")
+              while IFS= read -r VERSION_DIR; do
+                RELEASE=$(cat "published/$VERSION_DIR/$MARKER_NAME")
 
-              printf '<li><a href="%s/"><span class="release-name">%s</span><span class="release-detail">Documentation for %s →</span></a></li>\n' \
-                "$VERSION_DIR" "$VERSION_DIR" "$RELEASE"
+                if [[ -z "$SLUG" ]]; then
+                  HREF="$VERSION_DIR/"
+                else
+                  HREF="$VERSION_DIR/$SLUG/"
+                fi
 
-            done < <(
-              find published \
-                -mindepth 2 -maxdepth 2 \
-                -type f -name NDXL_VERSION.txt \
-                -not -path 'published/latest/*' \
-                -printf '%h\n' \
-                | sed 's#^published/##' \
-                | sort -Vr
-            )
+                printf '                  <li><a href="%s"><span class="release-name">%s</span><span class="release-detail">Documentation for %s →</span></a></li>\n' \
+                  "$HREF" "$VERSION_DIR" "$RELEASE"
+              done < <(
+                for VERSION_PATH in published/v*; do
+                  [[ -d "$VERSION_PATH" ]] || continue
+                  if [[ -f "$VERSION_PATH/$MARKER_NAME" ]]; then
+                    printf '%s\n' "${VERSION_PATH#published/}"
+                  fi
+                done | sort -Vr
+              )
 
-            cat <<'EOF'
+              cat <<'EOF'
                 </ul>
               </section>
+          EOF
+            done <<< "$DOC_LANGUAGES"
 
+            cat <<'EOF'
               <footer>
                 NDXL · Network Dynamics eXperimentation Library
               </footer>
@@ -397,7 +520,6 @@ jobs:
           </html>
           EOF
           } > published/index.html
-
 
       - name: Commit updated website
         run: |
