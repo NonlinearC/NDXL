@@ -98,6 +98,8 @@ jobs:
       - name: Install Python documentation dependencies
         if: steps.python_docs.outputs.available == 'true'
         working-directory: docs/python
+        env:
+          NDXL_VERSION: ${{ steps.version.outputs.version }}
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
