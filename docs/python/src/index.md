@@ -1,5 +1,5 @@
 # NDXL Documentation
-Welcome to the Network Dynamics eXperimentation Library (`NDXL`) documentation !ENV NDXL_VERSION.
+Welcome to the Network Dynamics eXperimentation Library (`NDXL`) documentation {{ environment.NDXL_VERSION }}.
 
 Looking for another release? Visit the <b>[documentation version index](https://nonlinearc.github.io/NDXL/)</b>.
 
