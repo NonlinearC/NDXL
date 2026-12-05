@@ -1,5 +1,11 @@
 ![Network Dynamics eXperimentation Library](NDXL-logo.png)
 
+## Documentation
+
+- [Latest documentation](https://nonlinearc.github.io/NDXL/latest/python/)
+- [Version 1.0](https://nonlinearc.github.io/NDXL/v1.0/python/)
+
+## Installing
 This page serves as a brief introduction to the Python wrapper for NDXL; for the C API and source code, see the [C API](https://github.com/NonlinearC/NDXL).
 NDXL can be installed via pip:
 
@@ -132,9 +138,9 @@ With this example, we have covered the fundamental steps involved in using NDXL:
 
 This is, of course, only a small demonstration of what NDXL can do. Vertices and edges can have independent dynamics, state vectors can have arbitrary dimensions, and simulations can incorporate stochastic processes, delays, and dynamically changing network structures.
 
-For a more comprehensive understanding of the library, including its architecture, available functions, numerical methods, and additional examples, please refer to the [Python documentation](https://github.com/NonlinearC/bindings/python/).
+For a more comprehensive understanding of the library, including its architecture, available functions, numerical methods, and additional examples, please refer to the [Python documentation](https://nonlinearc.github.io/NDXL/latest/python/).
 
 ## License
 NDXL is released under the GNU GPL-3.0 license, allowing users to create their own derivative works and distribute them under the same licensing conditions.
 Official language bindings are distributed under the same licence.
-Users are also welcome to develop their own external wrappers for NDXL (see the [documentation](https://github.com/NonlinearC/NDXL) for details).
+Users are also welcome to develop their own external wrappers for NDXL (see the [documentation](https://nonlinearc.github.io/NDXL/latest/) for details).
