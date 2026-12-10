@@ -9,7 +9,7 @@ double __radauMat[9] = { 0.094438762488975, -0.141255295020954,  0.0300291941051
 double __radauInv[9] = { 4.178718591551905, 0.327682820761062,  0.523376445499450, -4.178718591551905, -0.327682820761062,  0.476623554500550, 0.502872634945787, -2.571926949855605,  0.596039204828225 };
 double __radauErr[3] = { -10.048809399827414, 1.382142733160748, -0.333333333333333 };
 
-// ^^^^^ Table initialisation | stage equations vvvvv
+// ^^^^^ Table initialisation | integration vvvvv
 
 const int __ndxlRadauSlopes(NDXLNetwork* _Network, double* _Jac, double *_Mlhsreal, double* _Mrhsreal, double* _Decoupreal, complex_t* _Mlhsimag, complex_t* _Mrhsimag, complex_t* _Decoupimag, double* _Erhs, double* _Errloc, size_t** _Pivots)
 {
@@ -247,3 +247,5 @@ const double __ndxlRadauError(NDXLNetwork* _Network, double* _Mlhsreal, double* 
 	// Return error
 	return fmax(sqrt(err / _Network->jacn), EPS);
 }
+
+// ^^^^^ Integration

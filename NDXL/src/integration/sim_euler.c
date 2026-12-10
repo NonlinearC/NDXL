@@ -1,9 +1,10 @@
 #include "integration.h"
 
-// Stage equations vvvvv
+// Integration vvvvv
 
-const int __ndxlEulerStage0(NDXLNetwork* _Network)
+const int __ndxlIntegrateEuler(NDXLNetwork* _Network)
 {
+    // Algorithm variables
 	size_t i, j, k, nidx;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
@@ -20,8 +21,7 @@ const int __ndxlEulerStage0(NDXLNetwork* _Network)
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(_Network->rkf[0] + vert->nidx, 0, vert->datsz);
+
 		if (vert->noise)
 		{
 			if (vert->noise(vert, vert->rkg[0], _Network->state + vert->nidx, vert->time, vert->params))
@@ -30,17 +30,15 @@ const int __ndxlEulerStage0(NDXLNetwork* _Network)
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(vert->rkg[0], 0, vert->nc * vert->datsz);
 
-		// Update network stage equation in same loop
-		for (j = 0; j < vert->dimension; j++)
-		{
-			nidx = vert->nidx + j;
-			_Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * _Network->rkf[0][nidx];
-			for (k = 0; k < vert->nc; k++)
-				_Network->stage_state[1][nidx] += vert->channels[k]->channel->dw * vert->rkg[0][j * vert->nc + k];
-		}
+        // Update network stage equation in same loop
+        for (j = 0; j < vert->dimension; j++)
+        {
+            nidx = vert->nidx + j;
+            _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * _Network->rkf[0][nidx];
+            for (k = 0; k < vert->nc; k++)
+                _Network->stage_state[0][nidx] += vert->channels[k]->channel->dw * vert->rkg[0][j * vert->nc + k];
+        }
 	}
 
 	// Iterate over edges
@@ -55,8 +53,7 @@ const int __ndxlEulerStage0(NDXLNetwork* _Network)
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(_Network->rkf[0] + edge->nidx, 0, edge->datsz);
+
 		if (edge->noise)
 		{
 			if (edge->noise(edge, edge->rkg[0], _Network->state + edge->nidx, edge->time, edge->params))
@@ -65,20 +62,19 @@ const int __ndxlEulerStage0(NDXLNetwork* _Network)
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(edge->rkg[0], 0, edge->nc * edge->datsz);
 
-		// Update network stage equation in same loop
-		for (j = 0; j < edge->dimension; j++)
-		{
-			nidx = edge->nidx + j;
-			_Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * _Network->rkf[0][nidx];
-			for (k = 0; k < edge->nc; k++)
-				_Network->stage_state[1][nidx] += edge->channels[k]->channel->dw * edge->rkg[0][j * edge->nc + k];
-		}
+        // Update network stage equation in same loop
+        for (j = 0; j < edge->dimension; j++)
+        {
+            nidx = edge->nidx + j;
+            _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * _Network->rkf[0][nidx];
+            for (k = 0; k < edge->nc; k++)
+                _Network->stage_state[0][nidx] += edge->channels[k]->channel->dw * edge->rkg[0][j * edge->nc + k];
+        }
 	}
 
+    // Return success
 	return NDXL_OK;
 }
 
-// ^^^^^ Stage equations
+// ^^^^^ Integration

@@ -24,19 +24,27 @@ int kuramoto(NDXLVertex* vert, double* dtheta, double* theta, double t, void* p)
 	for (size_t i = 0; i < N_i; i++)
 	{
 		edge = ndxlVertexEdge(vert, i);
-		*dtheta += *ndxlEdgeState(edge) * sin(*ndxlGetVertexNeighbourState(vert, edge) - *theta);
+        if (vert == ndxlGetEdgeSource(edge))
+            *dtheta += ndxlEdgeState(edge)[0];
+        else
+            *dtheta -= ndxlEdgeState(edge)[0];
 	}
 	*dtheta = w + (*dtheta / (1.0 + N_i));
 	return 0;
 }
 
+int km_edge(NDXLEdge* edge, double* dK, double* K, double t, void* p)
+{
+    K[0] = *(double*)p * sin(ndxlVertexState(ndxlGetEdgeDestination(edge))[0] - ndxlVertexState(ndxlGetEdgeSource(edge))[0]);
+    dK[0] = 0.0;
+    return 0;
+}
+
 int main(int argc, char** argv)
 {
-	printf("Creating network\n");
 	double t_set0, t_set1, t_sim0, t_sim1, set_mean, set_std, sim_mean, sim_std;
+	FILE* f_bm = fopen("ndxl.csv", "w");
 	const double simtimes[3] = { 10.0, 20.0, 30.0 };
-	FILE* f_bm;
-	printf("Running\n");
 
 	for (long n = 20, j = 0; n <= 2000; n *= 10, j++)
 	{
@@ -50,7 +58,6 @@ int main(int argc, char** argv)
 			double t_set[30], t_sim[30];
 			set_mean = 0.0;
 			sim_mean = 0.0;
-			f_bm = fopen("ndxl.csv", "a");
 
 			for (long rep = 0; rep < 30; rep++)
 			{
@@ -63,11 +70,15 @@ int main(int argc, char** argv)
 					ndxlCreateVertex(nwk, &theta0, 1, kuramoto, NULL, NULL, 0, NULL, 0.0, 0.0, omega + i);
 				}
 				
-				const double K = 1.0;
+				const double K0 = 1.0;
+                double K;
 				for (long i = 0; i < n; i++)
 					for (long k = i + 1; k < n; k++)
-						if (randdbl(0.0, 1.0) < s)
-							ndxlCreateEdge(ndxlNetworkVertex(nwk, i), ndxlNetworkVertex(nwk, k), &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, NULL);
+                        if (randdbl(0.0, 1.0) < s)
+                        {
+                            K = sin(ndxlVertexState(ndxlNetworkVertex(nwk, k))[0] - ndxlVertexState(ndxlNetworkVertex(nwk, i))[0]);
+                            ndxlCreateEdge(ndxlNetworkVertex(nwk, i), ndxlNetworkVertex(nwk, k), &K, 1, 0.0, 0, NULL, NULL, NULL, 0, NULL, 0.0, 0.0, &K0);
+                        }
 
 				t_set1 = uniTime();
 				t_set[rep] = t_set1 - t_set0;
@@ -97,11 +108,11 @@ int main(int argc, char** argv)
 			sim_std = sqrt(sim_std / 30.0);
 			
 			fprintf(f_bm, "%f,%f,%f,%f\n", set_mean, set_std, sim_mean, sim_std);
-			fclose(f_bm);
 		}
 		free(omega);
         printf("\n");
 	}
 	
+	fclose(f_bm);
 	return 0;
 }

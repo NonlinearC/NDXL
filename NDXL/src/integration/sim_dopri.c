@@ -29,9 +29,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
+
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[0] * _Network->rkf[0][nidx]);
+                _Network->rkf[7][nidx] = (__butcherDopriB[0] * _Network->rkf[0][nidx]);
+            }
         }
-        else
-            memset(_Network->rkf[0] + vert->nidx, 0, vert->datsz);
     }
 
     // Iterate over edges
@@ -45,16 +51,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[0] + edge->nidx, 0, edge->datsz);
-    }
 
-    // Update network stage equation and error estimate in same loop
-    for (i = 0; i < _Network->jacn; i++)
-    {
-        _Network->stage_state[1][i] = _Network->state[i] + _Network->h * (__butcherDopriA[0] * _Network->rkf[0][i]);
-        _Network->rkf[7][i] = (__butcherDopriB[0] * _Network->rkf[0][i]);
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[0] * _Network->rkf[0][nidx]);
+                _Network->rkf[7][nidx] = (__butcherDopriB[0] * _Network->rkf[0][nidx]);
+            }
+        }
     }
 
     // Increment stage counter
@@ -73,9 +78,14 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
+
+            // Update network stage equation in same loop
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[1] * _Network->rkf[0][nidx] + __butcherDopriA[2] * _Network->rkf[1][nidx]);
+            }
         }
-        else
-            memset(_Network->rkf[1] + vert->nidx, 0, vert->datsz);
     }
 
     // Iterate over edges
@@ -89,14 +99,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[1] + edge->nidx, 0, edge->datsz);
-    }
 
-    // Update network stage equation in same loop
-    for (i = 0; i < _Network->jacn; i++)
-        _Network->stage_state[0][i] = _Network->state[i] + _Network->h * (__butcherDopriA[1] * _Network->rkf[0][i] + __butcherDopriA[2] * _Network->rkf[1][i]);
+            // Update network stage equation in same loop
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[1] * _Network->rkf[0][nidx] + __butcherDopriA[2] * _Network->rkf[1][nidx]);
+            }
+        }
+    }
 
     // Increment stage counter
     _Network->stage = 2;
@@ -114,9 +125,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
+
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[3] * _Network->rkf[0][nidx] + __butcherDopriA[4] * _Network->rkf[1][nidx] + __butcherDopriA[5] * _Network->rkf[2][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[1] * _Network->rkf[2][nidx]);
+            }
         }
-        else
-            memset(_Network->rkf[2] + vert->nidx, 0, vert->datsz);
     }
 
     // Iterate over edges
@@ -130,16 +147,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[2] + edge->nidx, 0, edge->datsz);
-    }
 
-    // Update network stage equation and error estimate in same loop
-    for (i = 0; i < _Network->jacn; i++)
-    {
-        _Network->stage_state[1][i] = _Network->state[i] + _Network->h * (__butcherDopriA[3] * _Network->rkf[0][i] + __butcherDopriA[4] * _Network->rkf[1][i] + __butcherDopriA[5] * _Network->rkf[2][i]);
-        _Network->rkf[7][i] += (__butcherDopriB[1] * _Network->rkf[2][i]);
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[3] * _Network->rkf[0][nidx] + __butcherDopriA[4] * _Network->rkf[1][nidx] + __butcherDopriA[5] * _Network->rkf[2][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[1] * _Network->rkf[2][nidx]);
+            }
+        }
     }
 
     // Increment stage counter
@@ -158,9 +174,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
+
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[6] * _Network->rkf[0][nidx] + __butcherDopriA[7] * _Network->rkf[1][nidx] + __butcherDopriA[8] * _Network->rkf[2][nidx] + __butcherDopriA[9] * _Network->rkf[3][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[2] * _Network->rkf[3][nidx]);
+            }
         }
-        else
-            memset(_Network->rkf[3] + vert->nidx, 0, vert->datsz);
     }
 
     // Iterate over edges
@@ -174,16 +196,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[3] + edge->nidx, 0, edge->datsz);
-    }
 
-    // Update network stage equation and error estimate in same loop
-    for (i = 0; i < _Network->jacn; i++)
-    {
-        _Network->stage_state[0][i] = _Network->state[i] + _Network->h * (__butcherDopriA[6] * _Network->rkf[0][i] + __butcherDopriA[7] * _Network->rkf[1][i] + __butcherDopriA[8] * _Network->rkf[2][i] + __butcherDopriA[9] * _Network->rkf[3][i]);
-        _Network->rkf[7][i] += (__butcherDopriB[2] * _Network->rkf[3][i]);
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[6] * _Network->rkf[0][nidx] + __butcherDopriA[7] * _Network->rkf[1][nidx] + __butcherDopriA[8] * _Network->rkf[2][nidx] + __butcherDopriA[9] * _Network->rkf[3][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[2] * _Network->rkf[3][nidx]);
+            }
+        }
     }
 
     // Increment stage counter
@@ -202,9 +223,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
+
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[10] * _Network->rkf[0][nidx] + __butcherDopriA[11] * _Network->rkf[1][nidx] + __butcherDopriA[12] * _Network->rkf[2][nidx] + __butcherDopriA[13] * _Network->rkf[3][nidx] + __butcherDopriA[14] * _Network->rkf[4][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[3] * _Network->rkf[4][nidx]);
+            }
         }
-        else
-            memset(_Network->rkf[4] + vert->nidx, 0, vert->datsz);
     }
 
     // Iterate over edges
@@ -218,16 +245,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[4] + edge->nidx, 0, edge->datsz);
-    }
 
-    // Update network stage equation and error estimate in same loop
-    for (i = 0; i < _Network->jacn; i++)
-    {
-        _Network->stage_state[1][i] = _Network->state[i] + _Network->h * (__butcherDopriA[10] * _Network->rkf[0][i] + __butcherDopriA[11] * _Network->rkf[1][i] + __butcherDopriA[12] * _Network->rkf[2][i] + __butcherDopriA[13] * _Network->rkf[3][i] + __butcherDopriA[14] * _Network->rkf[4][i]);
-        _Network->rkf[7][i] += (__butcherDopriB[3] * _Network->rkf[4][i]);
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->stage_state[1][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[10] * _Network->rkf[0][nidx] + __butcherDopriA[11] * _Network->rkf[1][nidx] + __butcherDopriA[12] * _Network->rkf[2][nidx] + __butcherDopriA[13] * _Network->rkf[3][nidx] + __butcherDopriA[14] * _Network->rkf[4][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[3] * _Network->rkf[4][nidx]);
+            }
+        }
     }
 
     // Increment stage counter
@@ -246,9 +272,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
+
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[15] * _Network->rkf[0][nidx] + __butcherDopriA[16] * _Network->rkf[2][nidx] + __butcherDopriA[17] * _Network->rkf[3][nidx] + __butcherDopriA[18] * _Network->rkf[4][nidx] + __butcherDopriA[19] * _Network->rkf[5][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[4] * _Network->rkf[5][nidx]);
+            }
         }
-        else
-            memset(_Network->rkf[5] + vert->nidx, 0, vert->datsz);
     }
 
     // Iterate over edges
@@ -262,16 +294,15 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[5] + edge->nidx, 0, edge->datsz);
-    }
 
-    // Update network stage equation and error estimate in same loop
-    for (i = 0; i < _Network->jacn; i++)
-    {
-        _Network->stage_state[0][i] = _Network->state[i] + _Network->h * (__butcherDopriA[15] * _Network->rkf[0][i] + __butcherDopriA[16] * _Network->rkf[2][i] + __butcherDopriA[17] * _Network->rkf[3][i] + __butcherDopriA[18] * _Network->rkf[4][i] + __butcherDopriA[19] * _Network->rkf[5][i]);
-        _Network->rkf[7][i] += (__butcherDopriB[4] * _Network->rkf[5][i]);
+            // Update network stage equation and error estimate in same loop
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->stage_state[0][nidx] = _Network->state[nidx] + _Network->h * (__butcherDopriA[15] * _Network->rkf[0][nidx] + __butcherDopriA[16] * _Network->rkf[2][nidx] + __butcherDopriA[17] * _Network->rkf[3][nidx] + __butcherDopriA[18] * _Network->rkf[4][nidx] + __butcherDopriA[19] * _Network->rkf[5][nidx]);
+                _Network->rkf[7][nidx] += (__butcherDopriB[4] * _Network->rkf[5][nidx]);
+            }
+        }
     }
 
     // Increment stage counter
@@ -290,18 +321,16 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in vertex dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[6] + vert->nidx, 0, vert->datsz);
 
-        // Update network error in same loop
-        atol = (vert->atol ? vert->atol : _Network->atol);
-        rtol = (vert->rtol ? vert->rtol : _Network->rtol);
-        for (j = 0; j < vert->dimension; j++)
-        {
-            nidx = vert->nidx + j;
-            _Network->rkf[7][nidx] = _Network->state[nidx] + _Network->h * (_Network->rkf[7][nidx] + __butcherDopriB[5] * _Network->rkf[6][nidx]);
-            *_Errsum += __ndxlSquare((_Network->stage_state[0][nidx] - _Network->rkf[7][nidx]) / (atol + rtol * fmax(fabs(_Network->stage_state[0][nidx]), fabs(_Network->state[nidx]))));
+            // Update network error in same loop
+            atol = (vert->atol ? vert->atol : _Network->atol);
+            rtol = (vert->rtol ? vert->rtol : _Network->rtol);
+            for (j = 0; j < vert->dimension; j++)
+            {
+                nidx = vert->nidx + j;
+                _Network->rkf[7][nidx] = _Network->state[nidx] + _Network->h * (_Network->rkf[7][nidx] + __butcherDopriB[5] * _Network->rkf[6][nidx]);
+                *_Errsum += __ndxlSquare((_Network->stage_state[0][nidx] - _Network->rkf[7][nidx]) / (atol + rtol * fmax(fabs(_Network->stage_state[0][nidx]), fabs(_Network->state[nidx]))));
+            }
         }
     }
 
@@ -316,22 +345,20 @@ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
                 __ndxlSetLastError(NDXL_SIM_ERR, "ndxlNetworkSimulateDopri: external error encountered in edge dynamics call.");
                 return NDXL_ERR;
             }
-        }
-        else
-            memset(_Network->rkf[6] + edge->nidx, 0, edge->datsz);
 
-        // Update network error in same loop
-        atol = (edge->atol ? edge->atol : _Network->atol);
-        rtol = (edge->rtol ? edge->rtol : _Network->rtol);
-        for (j = 0; j < edge->dimension; j++)
-        {
-            nidx = edge->nidx + j;
-            _Network->rkf[7][nidx] = _Network->state[nidx] + _Network->h * (_Network->rkf[7][nidx] + __butcherDopriB[5] * _Network->rkf[6][nidx]);
-            *_Errsum += __ndxlSquare((_Network->stage_state[0][nidx] - _Network->rkf[7][nidx]) / (atol + rtol * fmax(fabs(_Network->stage_state[0][nidx]), fabs(_Network->state[nidx]))));
+            // Update network error in same loop
+            atol = (edge->atol ? edge->atol : _Network->atol);
+            rtol = (edge->rtol ? edge->rtol : _Network->rtol);
+            for (j = 0; j < edge->dimension; j++)
+            {
+                nidx = edge->nidx + j;
+                _Network->rkf[7][nidx] = _Network->state[nidx] + _Network->h * (_Network->rkf[7][nidx] + __butcherDopriB[5] * _Network->rkf[6][nidx]);
+                *_Errsum += __ndxlSquare((_Network->stage_state[0][nidx] - _Network->rkf[7][nidx]) / (atol + rtol * fmax(fabs(_Network->stage_state[0][nidx]), fabs(_Network->state[nidx]))));
+            }
         }
     }
 
-    // Reset stage counter and exit
+    // Reset stage counter and return success
     _Network->stage = 0;
     return NDXL_OK;
 }

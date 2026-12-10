@@ -27,10 +27,10 @@ ax[2][1].yaxis.tick_right()
 set_mean, set_std, sim_mean, sim_std = np.loadtxt("NDXL/ndxl.csv", delimiter=',', unpack=True)
 ax[0][0].errorbar(p, set_mean[:10], yerr=set_std[:10], lw=0.5, elinewidth=1., capsize=2., marker='o', ms=2.5, c='b')
 ax[1][0].errorbar(p, set_mean[10:20], yerr=set_std[10:20], lw=0.5, elinewidth=1., capsize=2., marker='o', ms=2.5, c='b')
-ax[2][0].errorbar(p[:7], set_mean[20:], yerr=set_std[20:], lw=0.5, elinewidth=1., capsize=2, marker='o', ms=2.5, c='b')
+ax[2][0].errorbar(p, set_mean[20:], yerr=set_std[20:], lw=0.5, elinewidth=1., capsize=2, marker='o', ms=2.5, c='b')
 ax[0][1].errorbar(p, sim_mean[:10], yerr=sim_std[:10], lw=0.5, elinewidth=1., capsize=2., marker='o', ms=2.5, c='b', label="$NDXL$")
 ax[1][1].errorbar(p, sim_mean[10:20], yerr=sim_std[10:20], lw=0.5, elinewidth=1., capsize=2., marker='o', ms=2.5, c='b')
-ax[2][1].errorbar(p[:7], sim_mean[20:], yerr=sim_std[20:], lw=0.5, elinewidth=1., capsize=2., marker='o', ms=2.5, c='b')
+ax[2][1].errorbar(p, sim_mean[20:], yerr=sim_std[20:], lw=0.5, elinewidth=1., capsize=2., marker='o', ms=2.5, c='b')
 
 
 # NetworkDynamics.jl Benchmarks

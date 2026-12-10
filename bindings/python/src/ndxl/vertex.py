@@ -652,6 +652,12 @@ class vertex:
 		"""
 		return self.network.create_edge(self, vert, state, delay, directed, dynamics, noise, channels, cb, atol, rtol, args, cplx)
 
+	def edge(self, idx):
+		_ed = ndxlVertexEdge(self._ptr, idx)
+		if _ed:
+			return self.network._elist[ndxlGetEdgeIndex(_ed)][0]
+		return None
+
 	def has_neighbour(self, vert):
 		"""Gets a bitmask describing the coupling between this vertex and another.
 

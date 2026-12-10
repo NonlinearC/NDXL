@@ -45,7 +45,7 @@ Finally, the <b>[API](topics.html)</b> section provides detailed descriptions on
 ### How do I use NDXL from other programming languages?
 Through language-specific bindings that expose NDXL's compiled `C` library to the target programming language.
 For example, the official `Python` version is available on PyPI <b>[here](https://pypi.org/project/ndxl/)</b>.
-Future work on `NDXL` will involve creating language-specific bindings for other languages like Julia.
+Future work on `NDXL` will involve creating language-specific bindings for other languages like `Julia`.
 
 ### Can I write my own language-specific wrappers?
 Of course! This is one of the intended uses of the API, and why it was written in `C` using only the `C` standard library, primitive, and opaque types.
@@ -59,14 +59,13 @@ Situationally.
 The API is designed to provide the user with as much control as possible over the underlying mechanics of the network.
 Because the `C` API exposes many configuration parameters directly, constructing and configuring objects can become rather verbose, particularly when many optional parameters are set to `0` or `NULL`.
 Languages with features such as default arguments and function overloading can provide more convenient interfaces to the same underlying functionality.
-This is why the library is also designed with cross-language interoperability in mind - it is much easier, from a user perspective, to use the [`Python` version](https://pypi.org/project/ndxl/), for example.
+This is why the library is also designed with cross-language interoperability in mind - it is much easier, from a user perspective, to use the <b>[`Python` version](https://pypi.org/project/ndxl/)</b>, for example.
 With that said, language-specific wrappers can introduce their own significant amount of overhead, depending on how many inter-language translations need to be done during simulation.
 A general rule of thumb would therefore be:
 
-- Use the `NDXL` `C` API when performance is important e.g., simulating a 10<sup>7</sup> node algal cluster with births, deaths, and harvesting.
-- Use an `NDXL` wrapper if the simulation is small and convenience matters more than control e.g., a local power grid with node addition and failure.
-- Use either `NDXL` API when simulating small static networks e.g., a \f$100\f$-node Kuramoto network.
-- Use a package like [NetworkDynamics.jl](https://juliadynamics.github.io/NetworkDynamics.jl/stable/) when simulating large static networks e.g., a \f$10000\f$-node swing equation.
+- Use the `C` API when performance is important e.g., simulating a \f$10^7\f$ node algal cluster with individual cell births, deaths, and harvesting.
+- Use an external wrapper if the simulation is small and convenience matters more than control e.g., a local power grid with node addition and failure.
+- Use either API when simulating small static networks e.g., a \f$100\f$-node Kuramoto network.
 
 ### What kinds of networks can NDXL simulate?
 Almost everything.
@@ -79,3 +78,12 @@ There are also certain solvers that `NDXL` does not directly support (yet), such
 The available explicit stochastic methods may be inefficient or unsuitable for certain stiff stochastic systems, for which implicit methods would be more appropriate.
 
 So, it is often more a case of "some networks might be more difficult to solve than others", and this is something we intend to tackle in future updates.
+
+### How does NDXL perform relative to other packages?
+In terms of computational efficiency, similar or faster.
+
+In terms of memory usage, substantially more.
+
+The reason for this is primarily because vertices store references to the edges that join them, as opposed to checking nearest neighbours via a network-wide construction like an adjacency matrix, all for the sake of user convenience.
+This means memory usage scales quadratically with the number of edges, making large, dense graphs relatively memory intensive compared to other software packages.
+For a more complete image of the relative performance, you can run the <b>[benchmarks](https://github.com/NonlinearC/NDXL/tree/main/benchmarks)</b> in the GitHub repository.

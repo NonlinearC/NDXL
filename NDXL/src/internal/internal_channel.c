@@ -77,8 +77,8 @@ NDXLChannel* __ndxlCreateChannel(NDXLNetwork* _Network, void* _Params)
 	channel->vcap = 7;
 	channel->ne = 0;
 	channel->ecap = 7;
-	channel->vertices = (NDXLChannelVertex**)calloc(channel->vcap, sizeof(NDXLChannelVertex*));
-	channel->edges = (NDXLChannelEdge**)calloc(channel->ecap, sizeof(NDXLChannelEdge*));
+	channel->vertices = (NDXLChannelVertex**)malloc(channel->vcap * sizeof(NDXLChannelVertex*));
+	channel->edges = (NDXLChannelEdge**)malloc(channel->ecap * sizeof(NDXLChannelEdge*));
 	channel->b_head = 0;
 	channel->b_tail = 0;
 	

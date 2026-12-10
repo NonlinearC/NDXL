@@ -45,27 +45,29 @@ NDXLVertex* __ndxlCreateVertex(NDXLNetwork* _Network, const double* const _State
 	vert->time = 0.0;
     vert->rkg[0] = (double*)malloc(_Nchannels * vert->datsz);
     vert->rkg[1] = (double*)malloc(_Nchannels * vert->datsz);
-	vert->edges = (NDXLEdge**)calloc(vert->ecap, sizeof(NDXLEdge*));
-	vert->channels = (NDXLVertexChannel**)calloc(vert->ccap, sizeof(NDXLVertexChannel*));
+	vert->edges = (NDXLEdge**)malloc(vert->ecap * sizeof(NDXLEdge*));
+	vert->channels = (NDXLVertexChannel**)malloc(vert->ccap * sizeof(NDXLVertexChannel*));
 
 	// Add to network vertices array
 	_Network->vidx++;
 	__ndxlNetworkResizeArrays(_Network);
 	_Network->vertices[_Network->nv++] = vert;
 
-	// Add to network stage vectors
+    // Add state to network state vectors based on whether vertex is static or dynamic
     _Network->aidx++;
 	_Network->jacn += _Dimension;
 	__ndxlNetworkResizeVectors(_Network);
     if (_State)
-    {
-        memcpy(_Network->state + vert->nidx, _State, vert->datsz);
         memcpy(vert->state0, _State, vert->datsz);
-    }
     else
-    {
-        memset(_Network->state + vert->nidx, 0, vert->datsz);
         memset(vert->state0, 0, vert->datsz);
+    memcpy(_Network->state + vert->nidx, vert->state0, vert->datsz);
+    if (!_Dynamics)
+    {
+        memcpy(_Network->stage_state[0] + vert->nidx, vert->state0, vert->datsz);
+        memcpy(_Network->stage_state[1] + vert->nidx, vert->state0, vert->datsz);
+        memset(_Network->rkf[0] + vert->nidx, 0, vert->datsz);
+        memset(_Network->rkf[1] + vert->nidx, 0, vert->datsz);
     }
 
     // Add noise channels
@@ -351,13 +353,26 @@ void __ndxlSetVertexCallback(NDXLVertex* _Vertex, NDXLVertexCallback _Callback)
 
 void __ndxlSetVertexDynamics(NDXLVertex* _Vertex, NDXLVertexDynamics _Dynamics)
 {
+    NDXLNetwork* _Network = _Vertex->network;
     _Vertex->dynamics = _Dynamics;
+    if (!_Dynamics)
+    {
+        memcpy(_Network->stage_state[0] + _Vertex->nidx, _Network->state + _Vertex->nidx, _Vertex->datsz);
+        memcpy(_Network->stage_state[1] + _Vertex->nidx, _Network->state + _Vertex->nidx, _Vertex->datsz);
+        memset(_Network->rkf[0] + _Vertex->nidx, 0, _Vertex->datsz);
+        memset(_Network->rkf[1] + _Vertex->nidx, 0, _Vertex->datsz);
+    }
 }
 
 void __ndxlSetVertexNoise(NDXLVertex* _Vertex, NDXLVertexNoise _Noise)
 {
-    if (_Vertex->noise && !_Noise)
-        _Vertex->network->nsv--;
+    if (!_Noise)
+    {
+        memset(_Vertex->rkg[0], 0, _Vertex->datsz * _Vertex->nc);
+        memset(_Vertex->rkg[1], 0, _Vertex->datsz * _Vertex->nc);
+        if (_Vertex->noise)
+            _Vertex->network->nsv--;
+    }
     else if (!_Vertex->noise && _Noise)
         _Vertex->network->nsv++;
     _Vertex->noise = _Noise;

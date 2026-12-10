@@ -67,6 +67,9 @@ for _t in jit_t:
 
 # Plotting
 fig, ax = plt.subplots(4, 2, figsize=(7, 7))
+lbl_ax1 = fig.add_subplot(111, frameon=False)
+lbl_ax1.tick_params(labelcolor="none", which="both", top=False, bottom=False, left=False, right=False)
+
 for i in range(8):
 	t = ts * i
 	x = np.sort(X[i, :])
@@ -79,7 +82,7 @@ for i in range(8):
 	x_pos = -0.5325 if i == 0 else 0.85 * ax[i // 2][i % 2].get_xlim()[1]
 	ax[i // 2][i % 2].text(x_pos, 0.8 * ax[i // 2][i % 2].get_ylim()[1], "$t=" + str(t) + "$", ha='right', va='top')
 
-fig.supxlabel("Position, $x$")
-fig.supylabel("Distribution, $P(x,~t)$")
+lbl_ax1.set_xlabel("Position, $x$")
+lbl_ax1.set_ylabel("Distribution, $P(x,~t)$")
 fig.tight_layout()
 fig.savefig("ou.pdf", bbox_inches='tight')

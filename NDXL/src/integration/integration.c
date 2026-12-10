@@ -45,7 +45,6 @@ const int __ndxlSelectInitialStep(NDXLNetwork* _Network, const double _OrderInv)
 				scale = atol + rtol * fabs(_Network->state[vert->nidx + j]);
 				_D0 += __ndxlSquare(_Network->state[vert->nidx + j] / scale);
 			}
-            memset(_Network->rkf[0] + vert->nidx, 0, vert->datsz);
 		}
 	}
 
@@ -79,7 +78,6 @@ const int __ndxlSelectInitialStep(NDXLNetwork* _Network, const double _OrderInv)
 				scale = atol + rtol * fabs(_Network->state[edge->nidx + j]);
 				_D0 += __ndxlSquare(_Network->state[edge->nidx + j] / scale);
 			}
-            memset(_Network->rkf[0] + edge->nidx, 0, edge->datsz);
 		}
 	}
 
@@ -173,8 +171,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(_Network->rkf[0] + vert->nidx, 0, vert->datsz);
+
 		if (vert->noise)
 		{
 			if (vert->noise(vert, vert->rkg[0], _Network->state + vert->nidx, vert->time, vert->params))
@@ -183,8 +180,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(vert->rkg[0], 0, vert->nc * vert->datsz);
+
 		for (j = 0; j < vert->dimension; j++)
 		{
 			scale = atol + rtol * fabs(_Network->state[vert->nidx + j]);
@@ -213,8 +209,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(_Network->rkf[0] + edge->nidx, 0, edge->datsz);
+
 		if (edge->noise)
 		{
 			if (edge->noise(edge, edge->rkg[0], _Network->state + edge->nidx, edge->time, edge->params))
@@ -223,8 +218,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(edge->rkg[0], 0, edge->nc * edge->datsz);
+
 		for (j = 0; j < edge->dimension; j++)
 		{
 			scale = atol + rtol * fabs(_Network->state[edge->nidx + j]);
@@ -281,8 +275,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(_Network->rkf[1] + vert->nidx, 0, vert->datsz);
+
 		if (vert->noise)
 		{
 			if (vert->noise(vert, vert->rkg[1], _Network->stage_state[1] + vert->nidx, vert->time + h0, vert->params))
@@ -291,8 +284,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(vert->rkg[1], 0, vert->nc * vert->datsz);
+
 		for (j = 0; j < vert->dimension; j++)
 		{
 			scale = atol + rtol * fmax(fabs(_Network->stage_state[1][vert->nidx + j]), fabs(_Network->state[vert->nidx + j]));
@@ -316,8 +308,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(_Network->rkf[1] + edge->nidx, 0, edge->datsz);
+
 		if (edge->noise)
 		{
 			if (edge->noise(edge, edge->rkg[1], _Network->stage_state[1] + edge->nidx, edge->time + h0, edge->params))
@@ -326,8 +317,7 @@ const int __ndxlSelectInitialStepStochastic(NDXLNetwork* _Network, const double 
 				return NDXL_ERR;
 			}
 		}
-		else
-			memset(edge->rkg[1], 0, edge->nc * edge->datsz);
+
 		for (j = 0; j < edge->dimension; j++)
 		{
 			scale = atol + rtol * fmax(fabs(_Network->stage_state[1][edge->nidx + j]), fabs(_Network->state[edge->nidx + j]));

@@ -82,7 +82,7 @@ NDXLEdge* __ndxlCreateEdge(NDXLVertex* _Source, NDXLVertex* _Destination, const 
 	edge->rkg[1] = (double*)malloc(_Nchannels * edge->datsz);
     edge->src_tail = 0;
     edge->dest_tail = 0;
-	edge->channels = (NDXLEdgeChannel**)calloc(edge->ccap, sizeof(NDXLEdgeChannel*));
+	edge->channels = (NDXLEdgeChannel**)malloc(edge->ccap * sizeof(NDXLEdgeChannel*));
 
 	// Add to vertex arrays
 	__ndxlVertexResizeEdgeArray(_Source);
@@ -95,19 +95,21 @@ NDXLEdge* __ndxlCreateEdge(NDXLVertex* _Source, NDXLVertex* _Destination, const 
 	__ndxlNetworkResizeArrays(_Network);
 	_Network->edges[_Network->ne++] = edge;
 
-	// Add to network stage vectors
+    // Add state to network state vectors based on whether edge is static or dynamic
 	_Network->aidx++;
 	_Network->jacn += _Dimension;
 	__ndxlNetworkResizeVectors(_Network);
     if (_State)
-    {
-        memcpy(_Network->state + edge->nidx, _State, edge->datsz);
         memcpy(edge->state0, _State, edge->datsz);
-    }
     else
-    {
-        memset(_Network->state + edge->nidx, 0, edge->datsz);
         memset(edge->state0, 0, edge->datsz);
+    memcpy(_Network->state + edge->nidx, edge->state0, edge->datsz);
+    if (!_Dynamics)
+    {
+        memcpy(_Network->stage_state[0] + edge->nidx, edge->state0, edge->datsz);
+        memcpy(_Network->stage_state[1] + edge->nidx, edge->state0, edge->datsz);
+        memset(_Network->rkf[0] + edge->nidx, 0, edge->datsz);
+        memset(_Network->rkf[1] + edge->nidx, 0, edge->datsz);
     }
 
 	// Update vertex variables based on directionality
@@ -360,13 +362,26 @@ void __ndxlSetEdgeCallback(NDXLEdge* _Edge, NDXLEdgeCallback _Callback)
 
 void __ndxlSetEdgeDynamics(NDXLEdge* _Edge, NDXLEdgeDynamics _Dynamics)
 {
+    NDXLNetwork* _Network = _Edge->src->network;
 	_Edge->dynamics = _Dynamics;
+    if (!_Dynamics)
+    {
+        memcpy(_Network->stage_state[0] + _Edge->nidx, _Network->state + _Edge->nidx, _Edge->datsz);
+        memcpy(_Network->stage_state[1] + _Edge->nidx, _Network->state + _Edge->nidx, _Edge->datsz);
+        memset(_Network->rkf[0] + _Edge->nidx, 0, _Edge->datsz);
+        memset(_Network->rkf[1] + _Edge->nidx, 0, _Edge->datsz);
+    }
 }
 
 void __ndxlSetEdgeNoise(NDXLEdge* _Edge, NDXLEdgeNoise _Noise)
 {
-	if (_Edge->noise && !_Noise)
-		_Edge->src->network->nse--;
+    if (!_Noise)
+    {
+        memset(_Edge->rkg[0], 0, _Edge->datsz * _Edge->nc);
+        memset(_Edge->rkg[1], 0, _Edge->datsz * _Edge->nc);
+        if (_Edge->noise)
+            _Edge->src->network->nse--;
+    }
 	else if (!_Edge->noise && _Noise)
 		_Edge->src->network->nse++;
 	_Edge->noise = _Noise;

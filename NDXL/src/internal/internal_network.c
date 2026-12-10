@@ -1,7 +1,7 @@
 #include "../integration/integration.h"
 
 // Because users cannot do anything in NDXL without a NDXLNetwork, they are all but guaranteed to use at least one function in this file
-// We therefore do compiler-specific library initialisation here, for example, registering the garbage collection functions
+// We therefore do compiler-specific library initialisation here, for example, registering the garbage collection functions and initialising internal variables
 
 #if UNI_COMPILER == UNI_COMPILER_MSVC
 	#ifdef NDXL_STATIC
@@ -51,9 +51,9 @@ NDXLNetwork* __ndxlCreateNetwork(void* _Params)
 	nwk->cidx = 0;
 	nwk->ccap = 3;
 	nwk->aidx = 0;
-	nwk->vertices = (NDXLVertex**)calloc(nwk->vcap, sizeof(NDXLVertex*));
-	nwk->edges = (NDXLEdge**)calloc(nwk->ecap, sizeof(NDXLEdge*));
-	nwk->channels = (NDXLChannel**)calloc(nwk->ccap, sizeof(NDXLChannel*));
+	nwk->vertices = (NDXLVertex**)malloc(nwk->vcap * sizeof(NDXLVertex*));
+	nwk->edges = (NDXLEdge**)malloc(nwk->ecap * sizeof(NDXLEdge*));
+	nwk->channels = (NDXLChannel**)malloc(nwk->ccap * sizeof(NDXLChannel*));
 
 	// Initialise simulation variables
 	nwk->time = 0.0;
@@ -71,13 +71,13 @@ NDXLNetwork* __ndxlCreateNetwork(void* _Params)
 	nwk->state = (double*)malloc(nwk->jacn_cap * sizeof(double));
 	nwk->rkf[0] = (double*)malloc(nwk->jacn_cap * sizeof(double));
 	nwk->rkf[1] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[2] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[3] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[4] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[5] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[6] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[7] = (double*)malloc(nwk->jacn_cap * sizeof(double));
-	nwk->rkf[8] = (double*)malloc(nwk->jacn_cap * sizeof(double));
+	nwk->rkf[2] = 0;
+	nwk->rkf[3] = 0;
+	nwk->rkf[4] = 0;
+	nwk->rkf[5] = 0;
+	nwk->rkf[6] = 0;
+	nwk->rkf[7] = 0;
+	nwk->rkf[8] = 0;
 	nwk->stage_state[0] = (double*)malloc(nwk->jacn_cap * sizeof(double));
 	nwk->stage_state[1] = (double*)malloc(nwk->jacn_cap * sizeof(double));
 
@@ -94,10 +94,6 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
     NDXLEdge* edge;
     NDXLChannel* channel;
 
-	// Destroy all vertices (automatically destroys associated edges)
-	while (_Network->nv)
-		__ndxlDestroyVertex(_Network->vertices[0]);
-
     // Manually destroy all vertices to bypass channel and edge array back-shifting
     for (i = 0; i < _Network->nv; i++)
     {
@@ -107,7 +103,7 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
         free(vert->rkg[0]);
         free(vert->rkg[1]);
         free(vert->edges);
-        for (j = 0; i < vert->nc; j++)
+        for (j = 0; j < vert->nc; j++)
             __ndxlDestroyVertexChannel(vert->channels[j]);
         free(vert->channels);
         free(vert);
@@ -139,7 +135,7 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
                 __ndxlDestroyVertexState(tmp);
             }
         }
-        for (j = 0; i < edge->nc; j++)
+        for (j = 0; j < edge->nc; j++)
             __ndxlDestroyEdgeChannel(edge->channels[j]);
         free(edge->channels);
         free(edge);
@@ -149,10 +145,10 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
     for (i = 0; i < _Network->nc; i++)
     {
         channel = _Network->channels[i];
-        for (i = 0; i < channel->nv; i++)
-            __ndxlDestroyChannelVertex(channel->vertices[i]);
-        for (i = 0; i < channel->ne; i++)
-            __ndxlDestroyChannelEdge(channel->edges[i]);
+        for (j = 0; j < channel->nv; j++)
+            __ndxlDestroyChannelVertex(channel->vertices[j]);
+        for (j = 0; j < channel->ne; j++)
+            __ndxlDestroyChannelEdge(channel->edges[j]);
         free(channel->vertices);
         free(channel->edges);
     }
@@ -172,13 +168,6 @@ void __ndxlDestroyNetwork(NDXLNetwork* _Network)
 	free(_Network->state);
 	free(_Network->rkf[0]);
 	free(_Network->rkf[1]);
-	free(_Network->rkf[2]);
-	free(_Network->rkf[3]);
-	free(_Network->rkf[4]);
-	free(_Network->rkf[5]);
-	free(_Network->rkf[6]);
-	free(_Network->rkf[7]);
-	free(_Network->rkf[8]);
 	free(_Network->stage_state[0]);
 	free(_Network->stage_state[1]);
 	free(_Network);
@@ -301,19 +290,15 @@ void __ndxlNetworkResizeVectors(NDXLNetwork* _Network)
 	// Verify capacity of state vectors
 	if (_Network->jacn > _Network->jacn_cap)
 	{
-		_Network->jacn_cap = (_Network->jacn_cap << 1) + 1;
-		_Network->state = (double*)realloc(_Network->state, _Network->jacn_cap * sizeof(double));
-		_Network->stage_state[0] = (double*)realloc(_Network->stage_state[0], _Network->jacn_cap * sizeof(double));
-		_Network->stage_state[1] = (double*)realloc(_Network->stage_state[1], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[0] = (double*)realloc(_Network->rkf[0], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[1] = (double*)realloc(_Network->rkf[1], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[2] = (double*)realloc(_Network->rkf[2], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[3] = (double*)realloc(_Network->rkf[3], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[4] = (double*)realloc(_Network->rkf[4], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[5] = (double*)realloc(_Network->rkf[5], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[6] = (double*)realloc(_Network->rkf[6], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[7] = (double*)realloc(_Network->rkf[7], _Network->jacn_cap * sizeof(double));
-		_Network->rkf[8] = (double*)realloc(_Network->rkf[8], _Network->jacn_cap * sizeof(double));
+        do
+            _Network->jacn_cap = (_Network->jacn_cap << 1) + 1;
+        while (_Network->jacn > _Network->jacn_cap);
+        const size_t _Datsz = _Network->jacn_cap * sizeof(double);
+		_Network->state = (double*)realloc(_Network->state, _Datsz);
+		_Network->stage_state[0] = (double*)realloc(_Network->stage_state[0], _Datsz);
+		_Network->stage_state[1] = (double*)realloc(_Network->stage_state[1], _Datsz);
+        _Network->rkf[0] = (double*)realloc(_Network->rkf[0], _Datsz);
+        _Network->rkf[1] = (double*)realloc(_Network->rkf[1], _Datsz);
 	}
 }
 
@@ -345,39 +330,35 @@ const int __ndxlNetworkSimulateRalston(NDXLNetwork* _Network, const double _Time
 	const size_t _Steps = (size_t)(_Time / _Step);
 	const double _Endtime = _Network->time + _Steps * _Step;
 	double _T;
-	size_t i, j;
+    size_t _Jacold = 0;
+	size_t i, j, datsz;
+    double* stemp;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
 	for (i = 1; i <= _Steps; i++)
 	{
-		// Calculate time as integer multiple of step to minimise accumulated floating point rounding errors
+		// Calculate time as integer multiple of step to minimise accumulated floating point rounding errors, and verify capacity of method-specific RK vectors
 		_T = _Network->time + i * _Step;
+        if (_Network->jacn_cap > _Jacold)
+        {
+            _Jacold = _Network->jacn_cap;
+            datsz = _Jacold * sizeof(double);
+            _Network->rkf[2] = (double*)realloc(_Network->rkf[2], datsz);
+            _Network->rkf[3] = (double*)realloc(_Network->rkf[3], datsz);
+        }
 
-		// Ralston is a four stage method
-		if (__ndxlRalstonStage0(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlRalstonStage1(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlRalstonStage2(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlRalstonStage3(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
+		// Integrate and check for return errors
+        if (__ndxlIntegrateRalston(_Network))
+        {
+            _Network->stage = 0;
+            return NDXL_ERR;
+        }
 
-		// Accept new state
-		memcpy(_Network->state, _Network->stage_state[0], _Network->jacn * sizeof(double));
+        // Accept new state
+        stemp = _Network->state;
+        _Network->state = _Network->stage_state[0];
+        _Network->stage_state[0] = stemp;
 
 		// Resolve vertex callbacks
 		for (j = _Network->nv; j > 0; j--)
@@ -417,6 +398,13 @@ const int __ndxlNetworkSimulateRalston(NDXLNetwork* _Network, const double _Time
 				return NDXL_ERR;
 			}
 	}
+
+    // Release rkf memory and update network time before returning success
+    for (i = 2; i < 4; i++)
+    {
+        free(_Network->rkf[i]);
+        _Network->rkf[i] = 0;
+    }
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
@@ -447,49 +435,37 @@ const int __ndxlNetworkSimulateNystrom(NDXLNetwork* _Network, const double _Time
 	const size_t _Steps = (size_t)(_Time / _Step);
 	const double _Endtime = _Network->time + _Steps * _Step;
 	double _T;
-	size_t i, j;
+    size_t _Jacold = 0;
+	size_t i, j, datsz;
+    double* stemp;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
 	for (i = 1; i <= _Steps; i++)
 	{
-		// Calculate time as integer multiple of step to minimise accumulated floating point rounding errors
-		_T = _Network->time + i * _Step;
+        // Calculate time as integer multiple of step to minimise accumulated floating point rounding errors, and verify capacity of method-specific RK vectors
+        _T = _Network->time + i * _Step;
+        if (_Network->jacn_cap > _Jacold)
+        {
+            _Jacold = _Network->jacn_cap;
+            datsz = _Jacold * sizeof(double);
+            _Network->rkf[2] = (double*)realloc(_Network->rkf[2], datsz);
+            _Network->rkf[3] = (double*)realloc(_Network->rkf[3], datsz);
+            _Network->rkf[4] = (double*)realloc(_Network->rkf[4], datsz);
+            _Network->rkf[5] = (double*)realloc(_Network->rkf[5], datsz);
+        }
 
-		// Nystrom is a six stage method
-		if (__ndxlNystromStage0(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlNystromStage1(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlNystromStage2(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlNystromStage3(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlNystromStage4(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
-		if (__ndxlNystromStage5(_Network))
-		{
-			_Network->stage = 0;
-			return NDXL_ERR;
-		}
+        // Integrate and check for return errors
+        if (__ndxlIntegrateNystrom(_Network))
+        {
+            _Network->stage = 0;
+            return NDXL_ERR;
+        }
 
-		// Accept new state
-		memcpy(_Network->state, _Network->stage_state[0], _Network->jacn * sizeof(double));
+        // Accept new state
+        stemp = _Network->state;
+        _Network->state = _Network->stage_state[0];
+        _Network->stage_state[0] = stemp;
 
 		// Resolve vertex callbacks
 		for (j = _Network->nv; j > 0; j--)
@@ -529,6 +505,13 @@ const int __ndxlNetworkSimulateNystrom(NDXLNetwork* _Network, const double _Time
 				return NDXL_ERR;
 			}
 	}
+
+    // Release rkf memory and update network time before returning success
+    for (i = 2; i < 6; i++)
+    {
+        free(_Network->rkf[i]);
+        _Network->rkf[i] = 0;
+    }
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
@@ -561,20 +544,32 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 	// Setup simulatiuon variables
 	const double _Endtime = _Network->time + _Time;
 	double _T = _Network->time;
-	size_t _Tidx = 0;
+	size_t _Tidx = 0, _Jacold = 0;
 	double errsum, hnew, tnext;
     double* stemp;
-	size_t i, j;
+	size_t i, j, datsz;
+    char rejected;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
 	while (_T < _Endtime)
 	{
-		// Reset step rejection
-		char _Rejected = 1;
+		// Reset step rejection and verify capacity of method-specific RK vectors
+        rejected = 1;
+        if (_Network->jacn_cap > _Jacold)
+        {
+            _Jacold = _Network->jacn_cap;
+            datsz = _Jacold * sizeof(double);
+            _Network->rkf[2] = (double*)realloc(_Network->rkf[2], datsz);
+            _Network->rkf[3] = (double*)realloc(_Network->rkf[3], datsz);
+            _Network->rkf[4] = (double*)realloc(_Network->rkf[4], datsz);
+            _Network->rkf[5] = (double*)realloc(_Network->rkf[5], datsz);
+            _Network->rkf[6] = (double*)realloc(_Network->rkf[6], datsz);
+            _Network->rkf[7] = (double*)realloc(_Network->rkf[7], datsz);
+        }
 
 		// Continue until step is successful
-		while (_Rejected)
+		while (rejected)
 		{
 			// Reset error sum
 			errsum = 0.0;
@@ -596,7 +591,7 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 			else
 			{
 				_T += _Network->h;
-				_Rejected = 0;
+                rejected = 0;
 			}
 		}
 
@@ -653,6 +648,13 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 				return NDXL_ERR;
 			}
 	}
+
+    // Release rkf memory and update network time before returning success
+    for (i = 2; i < 8; i++)
+    {
+        free(_Network->rkf[i]);
+        _Network->rkf[i] = 0;
+    }
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
@@ -685,54 +687,41 @@ const int __ndxlNetworkSimulateRkck(NDXLNetwork* _Network, const double _Time, c
 	// Setup simulatiuon variables
 	const double _Endtime = _Network->time + _Time;
 	double _T = _Network->time;
-	size_t _Tidx = 0;
+	size_t _Tidx = 0, _Jacold = 0;
 	double errsum, hnew, tnext;
-	size_t i, j;
+    double* stemp;
+    size_t i, j, datsz;
+    char rejected;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
 	while (_T < _Endtime)
 	{
-		// Reset step rejection
-		char _Rejected = 1;
+        // Reset step rejection and verify capacity of method-specific RK vectors
+        rejected = 1;
+        if (_Network->jacn_cap > _Jacold)
+        {
+            _Jacold = _Network->jacn_cap;
+            datsz = _Jacold * sizeof(double);
+            _Network->rkf[2] = (double*)realloc(_Network->rkf[2], datsz);
+            _Network->rkf[3] = (double*)realloc(_Network->rkf[3], datsz);
+            _Network->rkf[4] = (double*)realloc(_Network->rkf[4], datsz);
+            _Network->rkf[5] = (double*)realloc(_Network->rkf[5], datsz);
+            _Network->rkf[6] = (double*)realloc(_Network->rkf[6], datsz);
+        }
 
-		// Continue until step is successful
-		while (_Rejected)
-		{
-			// Reset error sum
-			errsum = 0.0;
+        // Continue until step is successful
+        while (rejected)
+        {
+            // Reset error sum
+            errsum = 0.0;
 
-			// Cash-Karp is a six stage method
-			if (__ndxlRkckStage0(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlRkckStage1(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlRkckStage2(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlRkckStage3(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlRkckStage4(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlRkckStage5(_Network, &errsum))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
+            // Integrate and check for return errors
+            if (__ndxlIntegrateRkck(_Network, &errsum))
+            {
+                _Network->stage = 0;
+                return NDXL_ERR;
+            }
 
 			// Global tolerance is based on global max error from all agents
 			errsum = fmax(sqrt(errsum / _Network->jacn), EPS);
@@ -744,12 +733,14 @@ const int __ndxlNetworkSimulateRkck(NDXLNetwork* _Network, const double _Time, c
 			else
 			{
 				_T += _Network->h;
-				_Rejected = 0;
+				rejected = 0;
 			}
 		}
 
-		// Accept new state
-		memcpy(_Network->state, _Network->stage_state[0], _Network->jacn * sizeof(double));
+        // Accept new state
+        stemp = _Network->state;
+        _Network->state = _Network->stage_state[0];
+        _Network->stage_state[0] = stemp;
 
 		// Resolve vertex callbacks
 		for (i = _Network->nv; i > 0; i--)
@@ -799,6 +790,13 @@ const int __ndxlNetworkSimulateRkck(NDXLNetwork* _Network, const double _Time, c
 				return NDXL_ERR;
 			}
 	}
+
+    // Release rkf memory and update network time before returning success
+    for (i = 2; i < 7; i++)
+    {
+        free(_Network->rkf[i]);
+        _Network->rkf[i] = 0;
+    }
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
@@ -830,6 +828,7 @@ const int __ndxlNetworkSimulateEuler(NDXLNetwork* _Network, const double _Time, 
 	const double _Endtime = _Network->time + _Steps * _Step;
 	double _T;
 	size_t i, j;
+    double* stemp;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
@@ -838,15 +837,17 @@ const int __ndxlNetworkSimulateEuler(NDXLNetwork* _Network, const double _Time, 
 		// Calculate time as integer multiple of step to minimise accumulated floating point rounding errors
 		_T = _Network->time + i * _Step;
 
-		// Euler is a one stage method
-		if (__ndxlEulerStage0(_Network))
+        // Integrate and check for return errors
+		if (__ndxlIntegrateEuler(_Network))
 		{
 			_Network->stage = 0;
 			return NDXL_ERR;
 		}
 
-		// Accept new state
-		memcpy(_Network->state, _Network->stage_state[0], _Network->jacn * sizeof(double));
+        // Accept new state
+        stemp = _Network->state;
+        _Network->state = _Network->stage_state[0];
+        _Network->stage_state[0] = stemp;
 
 		// Resolve vertex callbacks
 		for (j = _Network->nv; j > 0; j--)
@@ -886,6 +887,8 @@ const int __ndxlNetworkSimulateEuler(NDXLNetwork* _Network, const double _Time, 
 				return NDXL_ERR;
 			}
 	}
+
+    // Update network time before returning success
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
@@ -921,29 +924,26 @@ const int __ndxlNetworkSimulateHeun(NDXLNetwork* _Network, const double _Time, c
 	size_t _Tidx = 0;
 	double errsum, hnew, tnext;
 	size_t i, j;
+    double* stemp;
+    char rejected;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
 	while (_T < _Endtime)
 	{
-		// Reset step rejection
-		char _Rejected = 1;
+		// Reset step rejection and check RSwM stack for Brownian bridge steps
+		rejected = 1;
 		for (i = 0; i < _Network->nc; i++)
 			_Network->h = __ndxlChannelRedraw(_Network->channels[i]);
 
 		// Continue until step is successful
-		while (_Rejected)
+		while (rejected)
 		{
 			// Reset error sum
 			errsum = 0.0;
 
-			// Heun-Euler is a two stage method
-			if (__ndxlHeunStage0(_Network))
-			{
-				_Network->stage = 0;
-				return NDXL_ERR;
-			}
-			if (__ndxlHeunStage1(_Network, &errsum))
+            // Integrate and check for return errors
+			if (__ndxlIntegrateHeun(_Network, &errsum))
 			{
 				_Network->stage = 0;
 				return NDXL_ERR;
@@ -963,12 +963,14 @@ const int __ndxlNetworkSimulateHeun(NDXLNetwork* _Network, const double _Time, c
 			else
 			{
 				_T += _Network->h;
-				_Rejected = 0;
+                rejected = 0;
 			}
 		}
 
-		// Accept new state
-		memcpy(_Network->state, _Network->stage_state[0], _Network->jacn * sizeof(double));
+        // Accept new state
+        stemp = _Network->state;
+        _Network->state = _Network->stage_state[0];
+        _Network->stage_state[0] = stemp;
 
 		// Resolve vertex callbacks
 		for (i = _Network->nv; i > 0; i--)
@@ -1019,6 +1021,8 @@ const int __ndxlNetworkSimulateHeun(NDXLNetwork* _Network, const double _Time, c
 				return NDXL_ERR;
 			}
 	}
+
+    // Update network time before returning success
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
@@ -1052,7 +1056,7 @@ const int __ndxlNetworkSimulateRadau(NDXLNetwork* _Network, const double _Time, 
 	const double _Endtime = _Network->time + _Time;
 	double _T = _Network->time;
 	size_t _Tidx = 0;
-	size_t _Jacn = 0;
+    size_t _Jacold = 0;
 	double* _Jac = 0;
 	double* _Mlhsreal = 0;
 	double* _Mrhsreal = 0;
@@ -1063,38 +1067,48 @@ const int __ndxlNetworkSimulateRadau(NDXLNetwork* _Network, const double _Time, 
 	double* _Erhs = 0;
 	double* _Errloc = 0;
 	size_t* _Pivots[2] = {0, 0};
-	size_t i;
+	size_t i, datsz;
 	int solve;
 	double err, hnew, tnext;
+    double* stemp;
+    char rejected;
 	NDXLVertex* vert;
 	NDXLEdge* edge;
 
 	while (_T < _Endtime)
 	{
-		// Reset step rejection
-		char _Rejected = 1;
+        // Reset step rejection
+        rejected = 1;
 
 		// Prepare Jacobian and network vectors
-		if (_Jacn < _Network->jacn_cap)
+		if (_Network->jacn_cap > _Jacold)
 		{
-			_Jacn = _Network->jacn_cap;
-			_Jac = (double*)realloc(_Jac, _Network->jacn_cap * _Network->jacn_cap * sizeof(double));
-			_Mlhsreal = (double*)realloc(_Mlhsreal, _Network->jacn_cap * _Network->jacn_cap * sizeof(double));
-			_Mrhsreal = (double*)realloc(_Mrhsreal, _Network->jacn_cap * sizeof(double));
-			_Decoupreal = (double*)realloc(_Decoupreal, _Network->jacn_cap * sizeof(double));
-			_Mlhsimag = (complex_t*)realloc(_Mlhsimag, _Network->jacn_cap * _Network->jacn_cap * sizeof(complex_t));
-			_Mrhsimag = (complex_t*)realloc(_Mrhsimag, _Network->jacn_cap * sizeof(complex_t));
-			_Decoupimag = (complex_t*)realloc(_Decoupimag, _Network->jacn_cap * sizeof(complex_t));
-			_Erhs = (double*)realloc(_Erhs, _Network->jacn_cap * sizeof(double));
-			_Errloc = (double*)realloc(_Errloc, _Network->jacn_cap * sizeof(double));
-			_Pivots[0] = (size_t*)realloc(_Pivots[0], (_Network->jacn_cap + 1) * sizeof(size_t));
-			_Pivots[1] = (size_t*)realloc(_Pivots[1], (_Network->jacn_cap + 1) * sizeof(size_t));
+			_Jacold = _Network->jacn_cap;
+            datsz = _Jacold * sizeof(double);
+            _Network->rkf[2] = (double*)realloc(_Network->rkf[2], datsz);
+            _Network->rkf[3] = (double*)realloc(_Network->rkf[3], datsz);
+            _Network->rkf[4] = (double*)realloc(_Network->rkf[4], datsz);
+            _Network->rkf[5] = (double*)realloc(_Network->rkf[5], datsz);
+            _Network->rkf[6] = (double*)realloc(_Network->rkf[6], datsz);
+            _Network->rkf[7] = (double*)realloc(_Network->rkf[7], datsz);
+            _Network->rkf[8] = (double*)realloc(_Network->rkf[8], datsz);
+			_Jac = (double*)realloc(_Jac, _Jacold * datsz);
+			_Mlhsreal = (double*)realloc(_Mlhsreal, _Jacold * datsz);
+			_Mrhsreal = (double*)realloc(_Mrhsreal, datsz);
+			_Decoupreal = (double*)realloc(_Decoupreal, datsz);
+			_Mlhsimag = (complex_t*)realloc(_Mlhsimag, _Jacold * _Jacold * sizeof(complex_t));
+			_Mrhsimag = (complex_t*)realloc(_Mrhsimag, _Jacold * sizeof(complex_t));
+			_Decoupimag = (complex_t*)realloc(_Decoupimag, _Jacold * sizeof(complex_t));
+			_Erhs = (double*)realloc(_Erhs, datsz);
+			_Errloc = (double*)realloc(_Errloc, datsz);
+			_Pivots[0] = (size_t*)realloc(_Pivots[0], (_Jacold + 1) * sizeof(size_t));
+			_Pivots[1] = (size_t*)realloc(_Pivots[1], (_Jacold + 1) * sizeof(size_t));
 		}
 		if (__ndxlRadauSlopes(_Network, _Jac, _Mlhsreal, _Mrhsreal, _Decoupreal, _Mlhsimag, _Mrhsimag, _Decoupimag, _Erhs, _Errloc, _Pivots))
 			return NDXL_ERR;
 
 		// Continue until step is successful
-		while (_Rejected)
+		while (rejected)
 		{
 			// PLU-decompose decoupled mass matrix, and prepare initial stage guesses
 			__ndxlRadauGuesses(_Network, _Jac, _Mlhsreal, _Mlhsimag, _Pivots);
@@ -1117,13 +1131,15 @@ const int __ndxlNetworkSimulateRadau(NDXLNetwork* _Network, const double _Time, 
 				else
 				{
 					_T += _Network->h;
-					_Rejected = 0;
+                    rejected = 0;
 				}
 			}
 		}
 
-		// Accept new state
-		memcpy(_Network->state, _Network->rkf[2], _Network->jacn * sizeof(double));
+        // Accept new state
+        stemp = _Network->state;
+        _Network->state = _Network->rkf[2];
+        _Network->rkf[2] = stemp;
 
 		// Resolve vertex callbacks
 		for (i = _Network->nv; i > 0; i--)
@@ -1173,6 +1189,13 @@ const int __ndxlNetworkSimulateRadau(NDXLNetwork* _Network, const double _Time, 
 				return NDXL_ERR;
 			}
 	}
+
+    // Release rkf memory and update network time before returning success
+    for (i = 2; i < 9; i++)
+    {
+        free(_Network->rkf[i]);
+        _Network->rkf[i] = 0;
+    }
 	_Network->time = _Endtime;
 	return NDXL_OK;
 }
