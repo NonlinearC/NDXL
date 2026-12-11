@@ -84,7 +84,7 @@ class channel:
 	"""
 	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._params = params if params is not None else self.network._Params_channel(self.index)
+		self._params = params if params is not None else self.network._clist[self.index][1].value
 
 	def __del__(self):
 		"""Destroys the channel wrapper without releasing the actual channel memory.
@@ -302,5 +302,51 @@ class channel:
 		from .vertex import vertex
 		_nv = ndxlGetChannelVertexDimension(self._ptr)
 		return [vertex(ndxlChannelVertex(self._ptr, i)) for i in range(_nv)]
+
+	def edge(self, idx):
+		"""Gets the edge affected by this channel by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the edge to look for in the channel's edge array.
+
+		Returns
+		-------
+		edge
+			The edge whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of edges affected by the channel.
+
+		See Also
+		--------
+		[`edge.index`][ndxl.edge.edge.index] : Get the absolute index of a edge.
+		[`edge.position`][ndxl.edge.edge.position] : Get the relative index of a edge.
+		"""
+		_ed = ndxlChannelEdge(self._ptr, idx)
+		if _ed:
+			return self.network._elist[ndxlGetEdgeIndex(_ed)][0]
+		return None
+
+	def vertex(self, idx):
+		"""Gets the vertex affected by this channel by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the vertex to look for in the channel's vertex array.
+
+		Returns
+		-------
+		vertex
+			The vertex whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of vertices affected by the channel.
+
+		See Also
+		--------
+		[`vertex.index`][ndxl.vertex.vertex.index] : Get the absolute index of a vertex.
+		[`vertex.position`][ndxl.vertex.vertex.position] : Get the relative index of a vertex.
+		"""
+		_vert = ndxlChannelVertex(self._ptr, idx)
+		if _vert:
+			return self.network._vlist[ndxlGetVertexIndex(_vert)][0]
+		return None
 
 # ^^^^^ Python wrappers

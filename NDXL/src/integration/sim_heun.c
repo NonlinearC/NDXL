@@ -2,7 +2,7 @@
 
 // Integration vvvvv
 
-const int __ndxlIntegrateHeun(NDXLNetwork* _Network, double* _Errsum)
+const int __ndxlStepHeun(NDXLNetwork* _Network, double* _Errsum)
 {
     // Algorithm variables
     size_t i, j, k, nidx;

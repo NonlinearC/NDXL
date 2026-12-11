@@ -8,7 +8,7 @@ double __butcherRalstonC[4] = { 0.0, 0.4, 0.455737254218789431923, 1.0 };
 
 // ^^^^^ Table initialisation | integration vvvvv
 
-const int __ndxlIntegrateRalston(NDXLNetwork* _Network)
+const int __ndxlStepRalston(NDXLNetwork* _Network)
 {
     // Algorithm variables
     size_t i, j, nidx;

@@ -8,7 +8,7 @@ double __butcherDopriC[7] = { 0.0, 0.2, 0.3, 0.8, 0.888888888888888888889, 1.0, 
 
 // ^^^^^ Table initialisation | integration vvvvv
 
-const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum)
+const int __ndxlStepDopri(NDXLNetwork* _Network, double* _Errsum)
 {
     // Algorithm variables
     size_t i, j, nidx;

@@ -143,7 +143,7 @@ class vertex:
 	"""
 	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._params = params if params is not None else self.network._Params_vertex(self.index)
+		self._params = params if params is not None else self.network._vlist[self.index][1].value
 		self._cplx = self._params[-3]
 
 	def __del__(self):
@@ -652,7 +652,47 @@ class vertex:
 		"""
 		return self.network.create_edge(self, vert, state, delay, directed, dynamics, noise, channels, cb, atol, rtol, args, cplx)
 
+	def channel(self, idx):
+		"""Gets the channel connected to this vertex by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the channel to look for in the vertex's channel array.
+
+		Returns
+		-------
+		channel
+			The channel whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of channels connected to the vertex.
+
+		See Also
+		--------
+		[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.
+		[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.
+		"""
+		_cnl = ndxlVertexChannel(self._ptr, idx)
+		if _cnl:
+			return self.network._clist[ndxlGetChannelIndex(_cnl)][0]
+		return None
+
 	def edge(self, idx):
+		"""Gets the edge connected to this vertex by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the edge to look for in the vertex's edge array.
+
+		Returns
+		-------
+		edge
+			The edge whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of edges connected to the vertex.
+
+		See Also
+		--------
+		[`edge.index`][ndxl.edge.edge.index] : Get the absolute index of a edge.
+		[`edge.position`][ndxl.edge.edge.position] : Get the relative index of a edge.
+		"""
 		_ed = ndxlVertexEdge(self._ptr, idx)
 		if _ed:
 			return self.network._elist[ndxlGetEdgeIndex(_ed)][0]
@@ -697,7 +737,7 @@ class vertex:
 		"""
 		_vert = ndxlGetVertexNeighbour(self._ptr, ed.c_ptr)
 		if _vert:
-			return vertex(_vert)
+			return self.network._vlist[ndxlGetVertexIndex(_vert)][0]
 		return None
 
 	def neighbour_shape(self, ed):
@@ -715,7 +755,7 @@ class vertex:
 		"""
 		_vert = ndxlGetVertexNeighbour(self._ptr, ed.c_ptr)
 		if _vert:
-			return vertex(_vert).shape
+			return self.network._vlist[ndxlGetVertexIndex(_vert)][0].shape
 		return None
 
 	def neighbour_state(self, ed):
@@ -756,18 +796,17 @@ def _vdyn_bridge(vert, dstate, state, time, args):
 	from .network import network as nwk
 	_v = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._vlist[ndxlGetVertexIndex(vert)][0]
 	try:
-		if _v.dynamics:
-			_dim = _v.dimension
-			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
-			_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
-			if _v.cplx:
-				_len = len(_v)
-				_feval = _v.dynamics(_v, _inview.view(complex).reshape(_v.shape), time, *_v.params)
-				_result = np.full(_len, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
-				_outview[:] = _result.view(float)
-			else:
-				_feval = _v.dynamics(_v, _inview.reshape(_v.shape), time, *_v.params)
-				_outview[:] = np.repeat(_feval, _dim) if np.isscalar(_feval) else np.asarray(_feval).flatten()
+		_dim = _v.dimension
+		_inview = np.ctypeslib.as_array(state, shape=(_dim,))
+		_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
+		if _v.cplx:
+			_len = len(_v)
+			_feval = _v.dynamics(_v, _inview.view(complex).reshape(_v.shape), time, *_v.params)
+			_result = np.full(_len, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
+			_outview[:] = _result.view(float)
+		else:
+			_feval = _v.dynamics(_v, _inview.reshape(_v.shape), time, *_v.params)
+			_outview[:] = np.repeat(_feval, _dim) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
 		_v.network._Set_error(err)
@@ -778,19 +817,18 @@ def _vnoise_bridge(vert, dstate, state, time, args):
 	from .network import network as nwk
 	_v = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._vlist[ndxlGetVertexIndex(vert)][0]
 	try:
-		if _v.noise:
-			_dim = _v.dimension
-			_m = _v.noise_dimension
-			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
-			_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
-			if _v.cplx:
-				_len = len(_v)
-				_feval = _v.noise(_v, _inview.view(complex).reshape(_v.shape), time, *_v.params)
-				_result = np.full(_feval, _len * _m) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
-				_outview[:] = _result.view(float)
-			else:
-				_feval = _v.noise(_v, _inview.reshape(_v.shape), time, *_v.params)
-				_outview[:] = np.repeat(_feval, _dim * _m) if np.isscalar(_feval) else np.asarray(_feval).flatten()
+		_dim = _v.dimension
+		_m = _v.noise_dimension
+		_inview = np.ctypeslib.as_array(state, shape=(_dim,))
+		_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
+		if _v.cplx:
+			_len = len(_v)
+			_feval = _v.noise(_v, _inview.view(complex).reshape(_v.shape), time, *_v.params)
+			_result = np.full(_feval, _len * _m) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
+			_outview[:] = _result.view(float)
+		else:
+			_feval = _v.noise(_v, _inview.reshape(_v.shape), time, *_v.params)
+			_outview[:] = np.repeat(_feval, _dim * _m) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
 		_v.network._Set_error(err)
@@ -801,15 +839,14 @@ def _vcb_bridge(vert, state, time, args):
 	from .network import network as nwk
 	_v = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._vlist[ndxlGetVertexIndex(vert)][0]
 	try:
-		if _v.callback:
-			_dim = _v.dimension
-			_view = np.ctypeslib.as_array(state, shape=(_dim,))
-			if _v.cplx:
-				_len = len(_v)
-				_tview = _view.view(complex).reshape(_v.shape)
-				_v.callback(_v, _tview, time, *_v.params)
-			else:
-				_v.callback(_v, _view.reshape(_v.shape), time, *_v.params)
+		_dim = _v.dimension
+		_view = np.ctypeslib.as_array(state, shape=(_dim,))
+		if _v.cplx:
+			_len = len(_v)
+			_tview = _view.view(complex).reshape(_v.shape)
+			_v.callback(_v, _tview, time, *_v.params)
+		else:
+			_v.callback(_v, _view.reshape(_v.shape), time, *_v.params)
 		return 0
 	except BaseException as err:
 		_v.network._Set_error(err)

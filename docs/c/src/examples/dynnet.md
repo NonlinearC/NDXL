@@ -6,18 +6,22 @@
 The focal point of `NDXL`'s architecture is its ability to simulate dynamic networks, which we @ref dyntop "outlined earlier".
 This is facilitated first by constructing the network in the reverse order to convention: instead of defining our vertices and edges, then building a static network, we construct the agents directly on a pre-existing network host object.
 Agents can therefore be added during simulation, though there are general guides for "when in a simulation" to do this.
-For clarity on this process, we distinguish between <b>calculation</b> (something that evolves an agent's state vector) and <b>modification</b> (something that alters the dynamics, noise, `void* params`, or callback of an agent).
+For clarity on this process, we distinguish between <b>calculation</b> (something that evolves an agent's state vector) and <b>modification</b> (something that alters the dynamics, noise, `void* params`, callback, or existence of an agent).
 
 ### Agent dynamics (@ref NDXLVertexDynamics "NDXLVertexDynamics"; @ref NDXLEdgeDynamics "NDXLEdgeDynamics") and noise functions (@ref NDXLVertexNoise "NDXLVertexNoise"; @ref NDXLEdgeNoise "NDXLEdgeNoise") must ONLY be used for calculation
-These functions are called multiple times per step, because all integration methods have multiple stages, and steps in an adaptive stepping algorithm may fail, triggering a retry with a smaller step.
+These functions are called multiple times per step, because all integration methods have multiple stages
+Steps in an adaptive stepping algorithm may also fail, triggering a retry on the same initial time with a smaller step.
 Furthermore, intermediate stages are evaluated at fractional increments of the time step between the previous and next step, meaning any modifications in these functions would happen at different times, on different scales, multiple times per step.
 Such modifications could therefore cause, among other issues: unexpected arithmetic errors, numerical instability, and incorrect error calculations.
+The only direct modifications that should be done in dynamics functions are in-place to the calling agent's state vector (in which case, the derivative should likely return zero as you are effectively providing the analytical solution).
 
-<b>Your program will not necessarily crash, your simulation will just be very, very wrong!</b>
+<b>Your program may crash depending on which guidelines are not followed - and even if it doesn't, your simulation will likely be very, very wrong!</b>
 
-### Agent callbacks (@ref NDXLVertexCallback "NDXLVertexCallback"; @ref NDXLEdgeCallback "NDXLEdgeCallback") can be used for calculation and modification
+### Agent callbacks (@ref NDXLVertexCallback "NDXLVertexCallback"; @ref NDXLEdgeCallback "NDXLEdgeCallback") must ONLY be used for calculation and modification of the calling agent
 Callbacks are only evaluated once at the end of a successful time step, so modifications made will take effect on the next step.
-You could even use the callback of one agent to modify the properties of another agent, or destroy the calling agent (though this should be the last action taken in the callback to avoid dereferencing `NULL`).
+You could even use the callback of one agent to destroy the calling agent (though this should be the last action taken in the callback to avoid dereferencing `NULL`).
+
+<b>NEVER must one agent's callback modify a different agent in any way, as this could cause issues with the internal network array layouts, leading to duplicate evaluations, out-of-bounds reads/writes, and/or crashes.</b>
 
 ### Network callbacks (@ref NDXLNetworkCallback "NDXLNetworkCallback") can be used for calculation and modification
 A network callback is like Annie Oakley: anything the agent callback can do, the network callback can do better.

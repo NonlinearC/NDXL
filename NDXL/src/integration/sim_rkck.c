@@ -9,7 +9,7 @@ double __butcherCashKarpC[6] = { 0.0, 0.2, 0.3, 0.6, 1.0, 0.875 };
 
 // ^^^^^ Table initialisation | integration vvvvv
 
-const int __ndxlIntegrateRkck(NDXLNetwork* _Network, double* _Errsum)
+const int __ndxlStepRkck(NDXLNetwork* _Network, double* _Errsum)
 {
     // Algorithm variables
     size_t i, j, nidx;

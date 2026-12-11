@@ -349,7 +349,7 @@ const int __ndxlNetworkSimulateRalston(NDXLNetwork* _Network, const double _Time
         }
 
 		// Integrate and check for return errors
-        if (__ndxlIntegrateRalston(_Network))
+        if (__ndxlStepRalston(_Network))
         {
             _Network->stage = 0;
             return NDXL_ERR;
@@ -456,7 +456,7 @@ const int __ndxlNetworkSimulateNystrom(NDXLNetwork* _Network, const double _Time
         }
 
         // Integrate and check for return errors
-        if (__ndxlIntegrateNystrom(_Network))
+        if (__ndxlStepNystrom(_Network))
         {
             _Network->stage = 0;
             return NDXL_ERR;
@@ -575,7 +575,7 @@ const int __ndxlNetworkSimulateDopri(NDXLNetwork* _Network, const double _Time, 
 			errsum = 0.0;
 
 			// Integrate and check for return errors
-			if (__ndxlIntegrateDopri(_Network, &errsum))
+			if (__ndxlStepDopri(_Network, &errsum))
 			{
 				_Network->stage = 0;
 				return NDXL_ERR;
@@ -717,7 +717,7 @@ const int __ndxlNetworkSimulateRkck(NDXLNetwork* _Network, const double _Time, c
             errsum = 0.0;
 
             // Integrate and check for return errors
-            if (__ndxlIntegrateRkck(_Network, &errsum))
+            if (__ndxlStepRkck(_Network, &errsum))
             {
                 _Network->stage = 0;
                 return NDXL_ERR;
@@ -838,7 +838,7 @@ const int __ndxlNetworkSimulateEuler(NDXLNetwork* _Network, const double _Time, 
 		_T = _Network->time + i * _Step;
 
         // Integrate and check for return errors
-		if (__ndxlIntegrateEuler(_Network))
+		if (__ndxlStepEuler(_Network))
 		{
 			_Network->stage = 0;
 			return NDXL_ERR;
@@ -943,7 +943,7 @@ const int __ndxlNetworkSimulateHeun(NDXLNetwork* _Network, const double _Time, c
 			errsum = 0.0;
 
             // Integrate and check for return errors
-			if (__ndxlIntegrateHeun(_Network, &errsum))
+			if (__ndxlStepHeun(_Network, &errsum))
 			{
 				_Network->stage = 0;
 				return NDXL_ERR;

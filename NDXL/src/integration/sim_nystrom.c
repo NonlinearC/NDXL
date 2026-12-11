@@ -8,7 +8,7 @@ double __butcherNystromC[6] = { 0.0, 0.333333333333333333333, 0.4, 1.0, 0.666666
 
 // ^^^^^ Table initialisation | integration vvvvv
 
-const int __ndxlIntegrateNystrom(NDXLNetwork* _Network)
+const int __ndxlStepNystrom(NDXLNetwork* _Network)
 {
     // Algorithm variables
     size_t i, j, nidx;

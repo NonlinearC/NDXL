@@ -142,7 +142,7 @@ class edge:
 	"""
 	def __init__(self, ptr, params=None):
 		self._ptr = ptr
-		self._params = params if params is not None else self.network._Params_edge(self.index)
+		self._params = params if params is not None else self.network._elist[self.index][1].value
 		self._cplx = self._params[-3]
 
 	def __del__(self):
@@ -657,6 +657,29 @@ class edge:
 		"""
 		return (self.source, self.destination)
 
+	def channel(self, idx):
+		"""Gets the channel connected to this edge by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the channel to look for in the edge's channel array.
+
+		Returns
+		-------
+		channel
+			The channel whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of channels connected to the edge.
+
+		See Also
+		--------
+		[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.
+		[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.
+		"""
+		_cnl = ndxlEdgexChannel(self._ptr, idx)
+		if _cnl:
+			return self.network._clist[ndxlGetChannelIndex(_cnl)][0]
+		return None
+
 	def connects_vertex(self, vert):
 		"""Gets a bitmask describing the coupling of this edge to a vertex.
 
@@ -686,18 +709,17 @@ def _edyn_bridge(ed, dstate, state, time, args):
 	from .network import network as nwk
 	_e = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._elist[ndxlGetEdgeIndex(ed)][0]
 	try:
-		if _e.dynamics:
-			_dim = _e.dimension
-			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
-			_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
-			if _e.cplx:
-				_len = len(_e)
-				_feval = _e.dynamics(_e, _inview.view(complex).reshape(_e.shape), time, *_e.params)
-				_result = np.full(_len, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
-				_outview[:] = _result.view(float)
-			else:
-				_feval = _e.dynamics(_e, _inview.reshape(_e.shape), time, *_e.params)
-				_outview[:] = np.repeat(_feval, _dim) if np.isscalar(_feval) else np.asarray(_feval).flatten()
+		_dim = _e.dimension
+		_inview = np.ctypeslib.as_array(state, shape=(_dim,))
+		_outview = np.ctypeslib.as_array(dstate, shape=(_dim,))
+		if _e.cplx:
+			_len = len(_e)
+			_feval = _e.dynamics(_e, _inview.view(complex).reshape(_e.shape), time, *_e.params)
+			_result = np.full(_len, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
+			_outview[:] = _result.view(float)
+		else:
+			_feval = _e.dynamics(_e, _inview.reshape(_e.shape), time, *_e.params)
+			_outview[:] = np.repeat(_feval, _dim) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
 		_e.network._Set_error(err)
@@ -708,19 +730,18 @@ def _enoise_bridge(ed, dstate, state, time, args):
 	from .network import network as nwk
 	_e = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._elist[ndxlGetEdgeIndex(ed)][0]
 	try:
-		if _e.noise:
-			_dim = _e.dimension
-			_m = _e.noise_dimension
-			_inview = np.ctypeslib.as_array(state, shape=(_dim,))
-			_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
-			if _e.cplx:
-				_len = len(_e)
-				_feval = _e.noise(_e, _inview.view(complex).reshape(_e.shape), time, *_e.params)
-				_result = np.full(_len * _m, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
-				_outview[:] = _result.view(float)
-			else:
-				_feval = _e.noise(_e, _inview.reshape(_e.shape), time, *_e.params)
-				_outview[:] = np.repeat(_feval, _dim * _m) if np.isscalar(_feval) else np.asarray(_feval).flatten()
+		_dim = _e.dimension
+		_m = _e.noise_dimension
+		_inview = np.ctypeslib.as_array(state, shape=(_dim,))
+		_outview = np.ctypeslib.as_array(dstate, shape=(_dim * _m,))
+		if _e.cplx:
+			_len = len(_e)
+			_feval = _e.noise(_e, _inview.view(complex).reshape(_e.shape), time, *_e.params)
+			_result = np.full(_len * _m, _feval, dtype=complex) if np.isscalar(_feval) else np.asarray(_feval, dtype=complex).flatten()
+			_outview[:] = _result.view(float)
+		else:
+			_feval = _e.noise(_e, _inview.reshape(_e.shape), time, *_e.params)
+			_outview[:] = np.repeat(_feval, _dim * _m) if np.isscalar(_feval) else np.asarray(_feval).flatten()
 		return 0
 	except BaseException as err:
 		_e.network._Set_error(err)
@@ -731,15 +752,14 @@ def _ecb_bridge(ed, state, time, args):
 	from .network import network as nwk
 	_e = nwk._nwklist[ndxlGetNetworkIndex(args)][0]._elist[ndxlGetEdgeIndex(ed)][0]
 	try:
-		if _e.callback:
-			_dim = _e.dimension
-			_view = np.ctypeslib.as_array(state, shape=(_dim,))
-			if _e.cplx:
-				_len = len(_e)
-				_tview = _view.view(complex).reshape(_e.shape)
-				_e.callback(_e, _tview, time, *_e.params)
-			else:
-				_e.callback(_e, _view.reshape(_e.shape), time, *_e.params)
+		_dim = _e.dimension
+		_view = np.ctypeslib.as_array(state, shape=(_dim,))
+		if _e.cplx:
+			_len = len(_e)
+			_tview = _view.view(complex).reshape(_e.shape)
+			_e.callback(_e, _tview, time, *_e.params)
+		else:
+			_e.callback(_e, _view.reshape(_e.shape), time, *_e.params)
 		return 0
 	except BaseException as err:
 		_e.network._Set_error(err)

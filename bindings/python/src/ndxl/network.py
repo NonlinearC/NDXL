@@ -321,63 +321,6 @@ class network:
 		"""
 		self._vlist[idx] = None
 
-	def _Params_channel(self, idx):
-		"""Gets the Python metadata associated with a noise channel in this network. Sets the metadata to a provided default if none exists yet.
-
-		Parameters
-		----------
-		idx : int
-			Index of the NDXLChannel pointer whose parameters must be accessed.
-
-		Returns
-		-------
-		list
-			The Python metadata of the noise channel.
-
-		Notes
-		-----
-		This function is for internal use only, and should not be called by the user!
-		"""
-		return self._clist[idx][1].value
-
-	def _Params_edge(self, idx):
-		"""Gets the Python metadata associated with a edge in this network. Sets the metadata to a proeided default if none exists yet.
-
-		Parameters
-		----------
-		idx : int
-			Index of the NDXLEdge pointer whose parameters must be accessed.
-
-		Returns
-		-------
-		list
-			The Python metadata of the edge.
-
-		Notes
-		-----
-		This function is for internal use only, and should not be called by the user!
-		"""
-		return self._elist[idx][1].value
-
-	def _Params_vertex(self, idx):
-		"""Gets the Python metadata associated with a vertex in this network. Sets the metadata to a provided default if none exists yet.
-
-		Parameters
-		----------
-		idx : int
-			Index of the NDXLVertex pointer whose parameters must be accessed.
-
-		Returns
-		-------
-		list
-			The Python metadata of the vertex.
-
-		Notes
-		-----
-		This function is for internal use only, and should not be called by the user!
-		"""
-		return self._vlist[idx][1].value
-
 	def _Set_error(self, err):
 		"""Sets the internal error state of this network.
 
@@ -589,13 +532,6 @@ class network:
 		"""
 		return ndxlGetNetworkTime(self._ptr)
 
-	def vertex_by_index(self, idx):
-		from .vertex import vertex
-		_vert = ndxlNetworkVertexByIndex(self._ptr, idx)
-		if _vert:
-			return vertex(_vert)
-		return None
-
 	@property
 	def vertices(self):
 		"""Gets a list of all the vertices in this network.
@@ -610,154 +546,6 @@ class network:
 		The returned list can be safely iterated over, its elements modified and/or destroyed, without affecting the list indexing.
 		"""
 		return [_v[0] for _v in self._vlist if _v is not None]
-
-	def simulate(self, tspan, method=None, **simkwargs):
-		"""Simulates a network over a given time span using a specified numerical method.
-
-		Parameters
-		----------
-		tspan : float
-			Duration of the simulation, starting at `self.time` (which is zero if no simulations have been run yet). Must be greater than zero.
-		method : str or simulationmethod, optional
-			Which numerical method to use. Default is 'dopri' (ndxl.methods.dopri).
-		**simkwargs : dict, optional
-			Method-specific arguments passed to the underlying solver; see 'Other Parameters'.
-
-		Other Parameters
-		----------------
-		h, step, stepsize, step_size : None or float
-			Fixed step-size used by static stepping algorithms like 'ralston' (ndxl.methods.ralston). If `None`, uses the default of `0.1` for deterministic methods, and `0.05` for for stochastic methods.
-		atol, abstol : None or float
-			Absolute tolerance (no. correct decimal places) used by adaptive algorithms like 'dopri' (ndxl.methods.dopri). If `None`, uses the default of `1e-6` for explicit methods, `1e-8` for implicit methods, and `1e-3` for stochastic methods.
-		rtol, reltol : None or float
-			Relative tolerance (no. correct digits) used by adaptive algorithms. If `None`, uses the default of `1e-3` for explicit methods, `1e-6` for implicit methods, and `1e-3` for stochastic methods.
-		tstops, t_stops, timestops, time_stops : None or float or iterable of float
-			Time points adaptive algorithms must evaluate, in addition to that which is automatically determined by the solver. Must be sorted and lie within `[self.time, self.time + tspan]`. Default is `None`.
-		cb, callback : None or callable
-			If provided, must have the signature `cb(net, t, *args)`, which is called once at `t=0`, then again after each successful time step. Repeated simulations on the same network do not perform the initial call again. Default is `None`.
-
-		Returns
-		-------
-		int
-			NDXL_OK if the simulation completed successfully, or NDXL_ERR if the simulation failed prematurely.
-
-		Raises
-		------
-		TypeError
-			If any of the parameters are not of the correct type (or of a type convertible to the required type).
-		ValueError
-			If an unkown method name is provided, or the simulation fails due to an external error.
-		KeyError
-			If an unknown or repeated keyword is passed to `**simkwargs`.
-
-		Examples
-		--------
-		>>> # Simulate `nwk` object using default integrator
-		>>> nwk.simulate(5.)
-		>>>
-		>>> # Simulate `nwk` by specifying a method
-		>>> nwk.simulate(5., method="dopri")
-		>>> nwk.simulate(5., method=ndxl.methods.dopri)
-		>>>
-		>>> # Some methods have multiple aliases
-		>>> nwk.simulate(5., method=ndxl.methods.rkck)
-		>>> nwk.simulate(5., method="rkck")
-		>>> nwk.simulate(5., method=ndxl.methods.cashkarp)
-		>>> nwk.simulate(5., method="cash karp")
-		>>>
-		>>> # **simkwargs for static methods
-		>>> nwk.simulate(5., method="ralston", h=0.05, cb=lambda n, t: print(f"Time = {t}"))
-		>>> nwk.simulate(5., method=ndxl.methods.nystrom, h=1e-3)
-		>>>
-		>>> # **simkwargs for adaptive methods
-		>>> nwk.simulate(5., method="radau", atol=1e-5 rtol=1e-7)
-		>>> nwk.simulate(5., method=ndxl.methods.heun, tstops=[1., 3.])
-		>>> nwk.simulate(5., cb=lambda n, t: print(f"Time = {t}"))
-		"""
-		# Ensure tspan is a numeric, non-complex value
-		if (not isinstance(tspan, float)) and (not isinstance(tspan, int)):
-			raise TypeError(f"Expected numeric value for tspan, got {tspan} of type {type(tspan)}.")
-
-		# Use DOPRI method by default, ensure passed method is one of the NDXL options
-		if method is None:
-			_method = methods.dopri
-		elif isinstance(method, simulationmethod):
-			_method = method
-		elif isinstance(method, str):
-			_method = methods._Get_method_by_name(method.strip().lower())
-			if _method is None:
-				raise ValueError(f"Unknown method name '{method}'.")
-		else:
-			raise TypeError(f"Expected simulation method or string for method, got {method} of type {type(method)}.")
-
-		# Extract simkwargs based on whether method is static or adaptive, ensure passed parameters are of correct type
-		if _method.static:
-			_step = simkwargs.pop("h", simkwargs.pop("step", simkwargs.pop("stepsize", simkwargs.pop("step_size", _method.kwdef[0]))))
-			if (not isinstance(_step, float)) and (not isinstance(_step, int)):
-				raise TypeError(f"Expected numeric value for step size, got {_span} of type {type(_span)}.")
-		else:
-			_atol = simkwargs.pop("atol", simkwargs.pop("abstol", _method.kwdef[0]))
-			if (not isinstance(_atol, float)) and (not isinstance(_atol, int)):
-				raise TypeError(f"Expected numeric value for absolute tolerance, got {_atol} of type {type(_atol)}.")
-			_rtol = simkwargs.pop("rtol", simkwargs.pop("reltol", _method.kwdef[1]))
-			if (not isinstance(_rtol, float)) and (not isinstance(_rtol, int)):
-				raise TypeError(f"Expected numeric value for relative tolerance, got {_rtol} of type {type(_rtol)}.")
-			_tstops = simkwargs.pop("tstops", simkwargs.pop("t_stops", simkwargs.pop("timestops", simkwargs.pop("time_stops", None))))
-			if _tstops is None:
-				_nstops = 0
-			else:
-				_stops = [_tstops] if np.isscalar(_tstops) else list(_tstops)
-				for i, _stop in enumerate(_stops):
-					if (not isinstance(_stop, float)) and (not isinstance(_stop, int)):
-						raise TypeError(f"Expected numeric values for time stops, got {_stop} of type {type(_stop)} at index {i}.")
-					_stops[i] = float(_stop)
-				_nstops = len(_stops)
-				_tstops = (ctypes.c_double * _nstops)(*_stops)
-
-		# Validate callback
-		_cb = simkwargs.pop("cb", simkwargs.pop("callback", None))
-		if _cb is not None:
-			if not inspect.isfunction(_cb):
-				raise TypeError(f"Expected function for callback, got {_cb} of type {type(_cb)}.")
-			_sig = inspect.signature(_cb)
-			if not _sig.bind(self, 0., *self._params[-1]):
-				raise TypeError(f"Callback must have signature cb(nwk, t, *args).")
-
-		# Ensure no remaining keywords after extraction
-		if len(simkwargs) > 0:
-			raise KeyError(f"Got unexpected or unsupported keyword argument '{next(iter(simkwargs))}'.")
-
-		# Run simulation
-		self._params[0] = _cb
-		if _method.static:
-			_result = _method.func(self._ptr, tspan, _step, NoneNCb if _cb is None else _ncb_bridge)
-		else:
-			_result = _method.func(self._ptr, tspan, _atol, _rtol, _tstops, _nstops, NoneNCb if _cb is None else _ncb_bridge)
-		if self._params[-2] is not None:
-			_err = self._params[-2]
-			self._params[-2] = None
-			try:
-				raise _err
-			except BaseException as _simerr:
-				traceback.print_exc()
-		if _result != NDXL_OK:
-			print_error()
-			try:
-				raise ValueError(f"Simulation exited with code {get_last_error_code()}: {get_last_error_msg()}")
-			except ValueError as _simerr:
-				traceback.print_exc()
-		self._params[0] = None
-		return _result
-
-	def edge(self, idx):
-		if idx < len(self._vdict):
-			return self._vdict[idx][0]
-		return None
-
-	def vertex(self, idx):
-		if idx < len(self._vdict):
-			return self._vdict[idx][0]
-		return None
 
 	def create_channel(self, args=None):
 		"""Creates a new noise channel on this network, representing an independent Wiener process that can affect vertices and edges via a noise function.
@@ -921,6 +709,285 @@ class network:
 		self._elist.append((_edge, ctypes.py_object(_eparams)))
 		return _edge
 
+	def simulate(self, tspan, method=None, **simkwargs):
+		"""Simulates a network over a given time span using a specified numerical method.
+
+		Parameters
+		----------
+		tspan : float
+			Duration of the simulation, starting at `self.time` (which is zero if no simulations have been run yet). Must be greater than zero.
+		method : str or simulationmethod, optional
+			Which numerical method to use. Default is 'dopri' (ndxl.methods.dopri).
+		**simkwargs : dict, optional
+			Method-specific arguments passed to the underlying solver; see 'Other Parameters'.
+
+		Other Parameters
+		----------------
+		h, step, stepsize, step_size : None or float
+			Fixed step-size used by static stepping algorithms like 'ralston' (ndxl.methods.ralston). If `None`, uses the default of `0.1` for deterministic methods, and `0.05` for for stochastic methods.
+		atol, abstol : None or float
+			Absolute tolerance (no. correct decimal places) used by adaptive algorithms like 'dopri' (ndxl.methods.dopri). If `None`, uses the default of `1e-6` for explicit methods, `1e-8` for implicit methods, and `1e-3` for stochastic methods.
+		rtol, reltol : None or float
+			Relative tolerance (no. correct digits) used by adaptive algorithms. If `None`, uses the default of `1e-3` for explicit methods, `1e-6` for implicit methods, and `1e-3` for stochastic methods.
+		tstops, t_stops, timestops, time_stops : None or float or iterable of float
+			Time points adaptive algorithms must evaluate, in addition to that which is automatically determined by the solver. Must be sorted and lie within `[self.time, self.time + tspan]`. Default is `None`.
+		cb, callback : None or callable
+			If provided, must have the signature `cb(net, t, *args)`, which is called once at `t=0`, then again after each successful time step. Repeated simulations on the same network do not perform the initial call again. Default is `None`.
+
+		Returns
+		-------
+		int
+			NDXL_OK if the simulation completed successfully, or NDXL_ERR if the simulation failed prematurely.
+
+		Raises
+		------
+		TypeError
+			If any of the parameters are not of the correct type (or of a type convertible to the required type).
+		ValueError
+			If an unkown method name is provided, or the simulation fails due to an external error.
+		KeyError
+			If an unknown or repeated keyword is passed to `**simkwargs`.
+
+		Examples
+		--------
+		>>> # Simulate `nwk` object using default integrator
+		>>> nwk.simulate(5.)
+		>>>
+		>>> # Simulate `nwk` by specifying a method
+		>>> nwk.simulate(5., method="dopri")
+		>>> nwk.simulate(5., method=ndxl.methods.dopri)
+		>>>
+		>>> # Some methods have multiple aliases
+		>>> nwk.simulate(5., method=ndxl.methods.rkck)
+		>>> nwk.simulate(5., method="rkck")
+		>>> nwk.simulate(5., method=ndxl.methods.cashkarp)
+		>>> nwk.simulate(5., method="cash karp")
+		>>>
+		>>> # **simkwargs for static methods
+		>>> nwk.simulate(5., method="ralston", h=0.05, cb=lambda n, t: print(f"Time = {t}"))
+		>>> nwk.simulate(5., method=ndxl.methods.nystrom, h=1e-3)
+		>>>
+		>>> # **simkwargs for adaptive methods
+		>>> nwk.simulate(5., method="radau", atol=1e-5 rtol=1e-7)
+		>>> nwk.simulate(5., method=ndxl.methods.heun, tstops=[1., 3.])
+		>>> nwk.simulate(5., cb=lambda n, t: print(f"Time = {t}"))
+		"""
+		# Ensure tspan is a numeric, non-complex value
+		if (not isinstance(tspan, float)) and (not isinstance(tspan, int)):
+			raise TypeError(f"Expected numeric value for tspan, got {tspan} of type {type(tspan)}.")
+
+		# Use DOPRI method by default, ensure passed method is one of the NDXL options
+		if method is None:
+			_method = methods.dopri
+		elif isinstance(method, simulationmethod):
+			_method = method
+		elif isinstance(method, str):
+			_method = methods._Get_method_by_name(method.strip().lower())
+			if _method is None:
+				raise ValueError(f"Unknown method name '{method}'.")
+		else:
+			raise TypeError(f"Expected simulation method or string for method, got {method} of type {type(method)}.")
+
+		# Extract simkwargs based on whether method is static or adaptive, ensure passed parameters are of correct type
+		if _method.static:
+			_step = simkwargs.pop("h", simkwargs.pop("step", simkwargs.pop("stepsize", simkwargs.pop("step_size", _method.kwdef[0]))))
+			if (not isinstance(_step, float)) and (not isinstance(_step, int)):
+				raise TypeError(f"Expected numeric value for step size, got {_span} of type {type(_span)}.")
+		else:
+			_atol = simkwargs.pop("atol", simkwargs.pop("abstol", _method.kwdef[0]))
+			if (not isinstance(_atol, float)) and (not isinstance(_atol, int)):
+				raise TypeError(f"Expected numeric value for absolute tolerance, got {_atol} of type {type(_atol)}.")
+			_rtol = simkwargs.pop("rtol", simkwargs.pop("reltol", _method.kwdef[1]))
+			if (not isinstance(_rtol, float)) and (not isinstance(_rtol, int)):
+				raise TypeError(f"Expected numeric value for relative tolerance, got {_rtol} of type {type(_rtol)}.")
+			_tstops = simkwargs.pop("tstops", simkwargs.pop("t_stops", simkwargs.pop("timestops", simkwargs.pop("time_stops", None))))
+			if _tstops is None:
+				_nstops = 0
+			else:
+				_stops = [_tstops] if np.isscalar(_tstops) else list(_tstops)
+				for i, _stop in enumerate(_stops):
+					if (not isinstance(_stop, float)) and (not isinstance(_stop, int)):
+						raise TypeError(f"Expected numeric values for time stops, got {_stop} of type {type(_stop)} at index {i}.")
+					_stops[i] = float(_stop)
+				_nstops = len(_stops)
+				_tstops = (ctypes.c_double * _nstops)(*_stops)
+
+		# Validate callback
+		_cb = simkwargs.pop("cb", simkwargs.pop("callback", None))
+		if _cb is not None:
+			if not inspect.isfunction(_cb):
+				raise TypeError(f"Expected function for callback, got {_cb} of type {type(_cb)}.")
+			_sig = inspect.signature(_cb)
+			if not _sig.bind(self, 0., *self._params[-1]):
+				raise TypeError(f"Callback must have signature cb(nwk, t, *args).")
+
+		# Ensure no remaining keywords after extraction
+		if len(simkwargs) > 0:
+			raise KeyError(f"Got unexpected or unsupported keyword argument '{next(iter(simkwargs))}'.")
+
+		# Run simulation
+		self._params[0] = _cb
+		if _method.static:
+			_result = _method.func(self._ptr, tspan, _step, NoneNCb if _cb is None else _ncb_bridge)
+		else:
+			_result = _method.func(self._ptr, tspan, _atol, _rtol, _tstops, _nstops, NoneNCb if _cb is None else _ncb_bridge)
+		if self._params[-2] is not None:
+			_err = self._params[-2]
+			self._params[-2] = None
+			try:
+				raise _err
+			except BaseException as _simerr:
+				traceback.print_exc()
+		if _result != NDXL_OK:
+			print_error()
+			try:
+				raise ValueError(f"Simulation exited with code {get_last_error_code()}: {get_last_error_msg()}")
+			except ValueError as _simerr:
+				traceback.print_exc()
+		self._params[0] = None
+		return _result
+
+	def channel(self, idx):
+		"""Gets the channel in this network by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the channel to look for.
+
+		Returns
+		-------
+		channel
+			The channel whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of channels in the network.
+
+		See Also
+		--------
+		[`channel_by_index`][ndxl.network.network.channel_by_index] : Get the channel whose index (order of creation) is specified.
+		[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.
+		[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.
+		"""
+		if idx < len(self._clist):
+			return self._clist[idx][0]
+		return None
+
+	def channel_by_index(self, idx):
+		"""Gets the channel in this network with a specific absolute index.
+
+		Parameters
+		----------
+		idx : int
+			The absolute index of the channel to look for.
+
+		Returns
+		-------
+		channel
+			The channel whose absolute index is `idx`, or `None` if no such channel exists.
+
+		See Also
+		--------
+		[`channel`][ndxl.network.network.channel] : Get the channel at a specific position in the network's channel array.
+		[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.
+		[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.
+		"""
+		for _cnl in self._clist:
+			if _cnl[0].index == idx:
+				return _cnl[0]
+		return None
+
+	def edge(self, idx):
+		"""Gets the edge in this network by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the edge to look for.
+
+		Returns
+		-------
+		edge
+			The edge whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of edges in the network.
+
+		See Also
+		--------
+		[`edge_by_index`][ndxl.network.network.edge_by_index] : Get the edge whose index (order of creation) is specified.
+		[`edge.index`][ndxl.edge.edge.index] : Get the absolute index of a edge.
+		[`edge.position`][ndxl.edge.edge.position] : Get the relative index of a edge.
+		"""
+		if idx < len(self._elist):
+			return self._elist[idx][0]
+		return None
+
+	def edge_by_index(self, idx):
+		"""Gets the edge in this network with a specific absolute index.
+
+		Parameters
+		----------
+		idx : int
+			The absolute index of the edge to look for.
+
+		Returns
+		-------
+		edge
+			The edge whose absolute index is `idx`, or `None` if no such edge exists.
+
+		See Also
+		--------
+		[`edge`][ndxl.network.network.edge] : Get the edge at a specific position in the network's edge array.
+		[`edge.index`][ndxl.edge.edge.index] : Get the absolute index of a edge.
+		[`edge.position`][ndxl.edge.edge.position] : Get the relative index of a edge.
+		"""
+		for _ed in self._elist:
+			if _ed[0].index == idx:
+				return _ed[0]
+		return None
+
+	def vertex(self, idx):
+		"""Gets the vertex in this network by a specific relative index.
+
+		Parameters
+		----------
+		idx : int
+			The relative index of the vertex to look for.
+
+		Returns
+		-------
+		vertex
+			The vertex whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of vertices in the network.
+
+		See Also
+		--------
+		[`vertex_by_index`][ndxl.network.network.vertex_by_index] : Get the vertex whose index (order of creation) is specified.
+		[`vertex.index`][ndxl.vertex.vertex.index] : Get the absolute index of a vertex.
+		[`vertex.position`][ndxl.vertex.vertex.position] : Get the relative index of a vertex.
+		"""
+		if idx < len(self._vlist):
+			return self._vlist[idx][0]
+		return None
+
+	def vertex_by_index(self, idx):
+		"""Gets the vertex in this network with a specific absolute index.
+
+		Parameters
+		----------
+		idx : int
+			The absolute index of the vertex to look for.
+
+		Returns
+		-------
+		vertex
+			The vertex whose absolute index is `idx`, or `None` if no such vertex exists.
+
+		See Also
+		--------
+		[`vertex`][ndxl.network.network.vertex] : Get the vertex at a specific position in the network's vertex array.
+		[`vertex.index`][ndxl.vertex.vertex.index] : Get the absolute index of a vertex.
+		[`vertex.position`][ndxl.vertex.vertex.position] : Get the relative index of a vertex.
+		"""
+		for _vert in self._vlist:
+			if _vert[0].index == idx:
+				return _vert[0]
+		return None
+
 def create_network(*args):
 	"""Creates an empty network (no vertices, edges, or noise channels).
 
@@ -942,8 +1009,7 @@ def create_network(*args):
 def _ncb_bridge(nwk, time, args):
 	_n = network._nwklist[ndxlGetNetworkIndex(nwk)][0]
 	try:
-		if _n._Sim_cb:
-			_n._Sim_cb(_n, time, *_n.params)
+		_n._Sim_cb(_n, time, *_n.params)
 		return 0
 	except BaseException as err:
 		_n._Set_error(err)

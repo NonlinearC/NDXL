@@ -2,7 +2,7 @@
 
 // Integration vvvvv
 
-const int __ndxlIntegrateEuler(NDXLNetwork* _Network)
+const int __ndxlStepEuler(NDXLNetwork* _Network)
 {
     // Algorithm variables
 	size_t i, j, k, nidx;

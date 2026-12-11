@@ -9,7 +9,7 @@ extern double __butcherRalstonA[6];
 extern double __butcherRalstonB[4];
 extern double __butcherRalstonC[4];
 
-_NDXLEXP_ const int __ndxlIntegrateRalston(NDXLNetwork* _Network);
+_NDXLEXP_ const int __ndxlStepRalston(NDXLNetwork* _Network);
 
 // ^^^^^ Ralston | Nystrom vvvvv
 
@@ -17,7 +17,7 @@ extern double __butcherNystromA[14];
 extern double __butcherNystromB[4];
 extern double __butcherNystromC[6];
 
-_NDXLEXP_ const int __ndxlIntegrateNystrom(NDXLNetwork* _Network);
+_NDXLEXP_ const int __ndxlStepNystrom(NDXLNetwork* _Network);
 
 // ^^^^^ Nystrom | Dormand-Prince vvvvv
 
@@ -25,7 +25,7 @@ extern double __butcherDopriA[20];
 extern double __butcherDopriB[6];
 extern double __butcherDopriC[7];
 
-_NDXLEXP_ const int __ndxlIntegrateDopri(NDXLNetwork* _Network, double* _Errsum);
+_NDXLEXP_ const int __ndxlStepDopri(NDXLNetwork* _Network, double* _Errsum);
 
 // ^^^^^ Dormand-Prince | Cash-Karp vvvvv
 
@@ -34,15 +34,15 @@ extern double __butcherCashKarpB5[4];
 extern double __butcherCashKarpB4[5];
 extern double __butcherCashKarpC[6];
 
-_NDXLEXP_ const int __ndxlIntegrateRkck(NDXLNetwork* _Network, double* _Errsum);
+_NDXLEXP_ const int __ndxlStepRkck(NDXLNetwork* _Network, double* _Errsum);
 
 // ^^^^^ Cash-Karp | Euler-Maruyama vvvvv
 
-_NDXLEXP_ const int __ndxlIntegrateEuler(NDXLNetwork* _Network);
+_NDXLEXP_ const int __ndxlStepEuler(NDXLNetwork* _Network);
 
 // Euler-Maruyama | Heun-Euler vvvvv
 
-_NDXLEXP_ const int __ndxlIntegrateHeun(NDXLNetwork* _Network, double* _Errsum);
+_NDXLEXP_ const int __ndxlStepHeun(NDXLNetwork* _Network, double* _Errsum);
 
 // ^^^^^ Heun-Euler | Radau IIA vvvvv
 
