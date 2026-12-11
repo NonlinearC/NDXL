@@ -66,9 +66,9 @@ htmlcov/
 docs/c/build/
 docs/python/site/
 
-# Benchmarks build files
-/benchmarks/NDXL/*.exe
-/benchmarks/NDXL/*.out
+# Build files
+*.exe
+*.out
 
 # Examples build files
 /bindings/python/examples/test.py
