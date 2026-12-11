@@ -85,4 +85,4 @@ for i in range(8):
 lbl_ax1.set_xlabel("Position, $x$")
 lbl_ax1.set_ylabel("Distribution, $P(x,~t)$")
 fig.tight_layout()
-fig.savefig("ou.pdf", bbox_inches='tight')
+fig.savefig("ou.png", bbox_inches='tight')

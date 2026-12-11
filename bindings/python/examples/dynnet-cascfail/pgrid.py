@@ -70,4 +70,4 @@ for i in range(7):
 plt.xlabel("Time, $t$")
 plt.ylabel("Power flow, $A$")
 plt.legend()
-plt.savefig("cascfail.pdf", bbox_inches='tight')
+plt.savefig("cascfail.png", bbox_inches='tight')

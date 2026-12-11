@@ -39,7 +39,6 @@ bin-int/
 *.c.obj.dt.module.json.command
 
 # Python virtual environments
-.venv/
 venv/
 env/
 ENV/
@@ -73,10 +72,6 @@ docs/python/site/
 
 # Examples build files
 /bindings/python/examples/test.py
-/NDXL/examples/*/*.exe
-/NDXL/examples/*/*.out
-/NDXL/examples/*/*.csv
-/NDXL/examples/*/*.png
 
 # Temporary files and logs
 *.log

@@ -83,4 +83,4 @@ for i in range(len(power_grid.params[1])):
 plt.xlabel("Time, $t$")
 plt.ylabel("Power flow, $A$")
 plt.legend()
-plt.savefig("cascfail_restore.pdf", bbox_inches='tight')
+plt.savefig("cascfail_restore.png", bbox_inches='tight')

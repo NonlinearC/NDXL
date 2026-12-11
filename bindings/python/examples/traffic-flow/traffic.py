@@ -131,4 +131,4 @@ ax[2][1].legend(loc="lower right", fontsize=12)
 ax[2][1].set_yscale('log')
 
 fig.tight_layout()
-fig.savefig("traffic.pdf", bbox_inches='tight')
+fig.savefig("traffic.png", bbox_inches='tight')
