@@ -1258,6 +1258,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ndxl.edge.edge.channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ndxl.edge.edge.connects_vertex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1664,6 +1675,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ndxl.edge.edge.channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ndxl.edge.edge.connects_vertex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1955,7 +1977,7 @@ For example, we modify the above example to reset <span class="arithmatex">\(y\)
 <span class="normal">145</span>
 <span class="normal">146</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ptr</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 	<span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span> <span class="o">=</span> <span class="n">ptr</span>
-	<span class="bp">self</span><span class="o">.</span><span class="n">_params</span> <span class="o">=</span> <span class="n">params</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">network</span><span class="o">.</span><span class="n">_Params_edge</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+	<span class="bp">self</span><span class="o">.</span><span class="n">_params</span> <span class="o">=</span> <span class="n">params</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">network</span><span class="o">.</span><span class="n">_elist</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 	<span class="bp">self</span><span class="o">.</span><span class="n">_cplx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_params</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>
                   </details>
@@ -3511,6 +3533,145 @@ Modification should be done before/after integration steps e.g., during a callba
 <div class="doc doc-object doc-function">
 
 
+<h4 id="ndxl.edge.edge.channel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">channel</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the channel connected to this edge by a specific relative index.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>idx</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The relative index of the channel to look for in the edge's channel array.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="channel(idx) (ndxl.edge.edge.channel)" href="#ndxl.edge.edge.channel">channel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The channel whose relative index is <code>idx</code>, or <code>None</code> if <code>idx</code> is greater than or equal to the number of channels connected to the edge.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="index
+
+  
+      property
+  " href="../channel/#ndxl.channel.channel.index"><code>channel.index</code></a> : Get the absolute index of a channel.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../channel/#ndxl.channel.channel.position"><code>channel.position</code></a> : Get the relative index of a channel.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/edge.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">660</span>
+<span class="normal">661</span>
+<span class="normal">662</span>
+<span class="normal">663</span>
+<span class="normal">664</span>
+<span class="normal">665</span>
+<span class="normal">666</span>
+<span class="normal">667</span>
+<span class="normal">668</span>
+<span class="normal">669</span>
+<span class="normal">670</span>
+<span class="normal">671</span>
+<span class="normal">672</span>
+<span class="normal">673</span>
+<span class="normal">674</span>
+<span class="normal">675</span>
+<span class="normal">676</span>
+<span class="normal">677</span>
+<span class="normal">678</span>
+<span class="normal">679</span>
+<span class="normal">680</span>
+<span class="normal">681</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">channel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the channel connected to this edge by a specific relative index.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The relative index of the channel to look for in the edge's channel array.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	channel</span>
+<span class="sd">		The channel whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of channels connected to the edge.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.</span>
+<span class="sd">	[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.</span>
+<span class="sd">	"""</span>
+	<span class="n">_cnl</span> <span class="o">=</span> <span class="n">ndxlEdgexChannel</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">_cnl</span><span class="p">:</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">network</span><span class="o">.</span><span class="n">_clist</span><span class="p">[</span><span class="n">ndxlGetChannelIndex</span><span class="p">(</span><span class="n">_cnl</span><span class="p">)][</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
 <h4 id="ndxl.edge.edge.connects_vertex" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">connects_vertex</span><span class="p">(</span><span class="n">vert</span><span class="p">)</span></code>
 
@@ -3589,29 +3750,29 @@ Modification should be done before/after integration steps e.g., during a callba
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>ndxl/edge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">660</span>
-<span class="normal">661</span>
-<span class="normal">662</span>
-<span class="normal">663</span>
-<span class="normal">664</span>
-<span class="normal">665</span>
-<span class="normal">666</span>
-<span class="normal">667</span>
-<span class="normal">668</span>
-<span class="normal">669</span>
-<span class="normal">670</span>
-<span class="normal">671</span>
-<span class="normal">672</span>
-<span class="normal">673</span>
-<span class="normal">674</span>
-<span class="normal">675</span>
-<span class="normal">676</span>
-<span class="normal">677</span>
-<span class="normal">678</span>
-<span class="normal">679</span>
-<span class="normal">680</span>
-<span class="normal">681</span>
-<span class="normal">682</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">connects_vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vert</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">683</span>
+<span class="normal">684</span>
+<span class="normal">685</span>
+<span class="normal">686</span>
+<span class="normal">687</span>
+<span class="normal">688</span>
+<span class="normal">689</span>
+<span class="normal">690</span>
+<span class="normal">691</span>
+<span class="normal">692</span>
+<span class="normal">693</span>
+<span class="normal">694</span>
+<span class="normal">695</span>
+<span class="normal">696</span>
+<span class="normal">697</span>
+<span class="normal">698</span>
+<span class="normal">699</span>
+<span class="normal">700</span>
+<span class="normal">701</span>
+<span class="normal">702</span>
+<span class="normal">703</span>
+<span class="normal">704</span>
+<span class="normal">705</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">connects_vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vert</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Gets a bitmask describing the coupling of this edge to a vertex.</span>
 
 <span class="sd">	Parameters</span>

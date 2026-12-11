@@ -35,7 +35,7 @@ window.MathJax = {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NDXL<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">NDXL<span id="projectnumber">&#160;v1.0.8</span>
    </div>
   </td>
  </tr>
@@ -139,14 +139,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('installation.h
 <li>Use the static version for faster runtime execution but a larger executable</li>
 <li>Use the dynamic version for a smaller executable but slower runtime execution</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Compiling with MSVC</h1>
 <p>In the solution explorer, right-click your project file, and click "Properties" at the very bottom. At the top of the "Properties" dialogue, ensure the "Configuration" is set to "All Configurations", and "Platform" is set to "All Platforms". On the left, click the "Linker" dropdown, then click on "Input". At the top of the page, the "Additional Dependencies" field will likely contain:</p>
 <div class="fragment"><div class="line">$(CoreLibraryDependencies);%(AdditionalDependencies)</div>
 </div><!-- fragment --><p>If your project uses other libraries, they will likely already be linked here too. Add <span class="tt">NDXL.lib</span> to the end preceeded by a semicolon:</p>
 <div class="fragment"><div class="line">$(CoreLibraryDependencies);%(AdditionalDependencies);NDXL.lib</div>
 </div><!-- fragment --><p>If the field is empty, simply set it to <span class="tt">NDXL.lib</span>, then click onto another field so that Visual Studio processes the input.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Linking against the static version (.lib)</h2>
 <p>Again under "Linker", navigate to "General", and search for the "Additional Library Directories" field. If it is empty, simply paste:</p>
 <div class="fragment"><div class="line">$(ProjectDir)lib\x64\Static\</div>
@@ -163,17 +163,17 @@ Linking against the static version (.lib)</h2>
 <div class="line">    ndxlInit();</div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Linking against the dynamic version (.dll)</h2>
 <p>Repeat the first step of the prebvious section, but under "Additional Library Directories", instead paste:</p>
 <div class="fragment"><div class="line">$(ProjectDir)lib\x64\Dynamic\</div>
 </div><!-- fragment --><p><b>Do not</b> define the <span class="tt">NDXL_STATIC</span> preprocessor definition as it will attempt to import static symbols. Finally, ensure that <span class="tt">NDXL.dll</span> is in the same path as your executable at runtime, otherwise you will run into a "dll not found error". Either copy the file manually to your target directory, or automate the process using a <a href="https://learn.microsoft.com/en-us/cpp/build/how-to-use-build-events-in-msbuild-projects?view=msvc-170">build event</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Compiling with gcc</h1>
 <p>Ensure your terminal is currently in the root directory of your project:</p>
 <div class="fragment"><div class="line">user@pc:~$ cd path/to/my-project</div>
 </div><!-- fragment --><p>Always remember to link against the standard math library <span class="tt">-lm</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Linking against the static version (.a)</h2>
 <p>In your source code file, add the <span class="tt">NDXL_STATIC</span> preprocessor definition before including the library:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define NDXL_STATIC</span></div>
@@ -192,7 +192,7 @@ Linking against the static version (.a)</h2>
 <li>macOS x86-64: <span class="tt">gcc -o my-project.out src/main.c -Llib/macOS/Static -lNDXL -lm</span></li>
 <li>Note that arm64 macOS (Apple M1, M2, etc) are currently <b>unsupported</b>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Linking against the dynamic version (.so/.dylib)</h2>
 <p>In your terminal, depending on your operating system:</p>
 <ul>
@@ -202,7 +202,7 @@ Linking against the dynamic version (.so/.dylib)</h2>
 <li>Note that arm64 macOS (Apple M1, M2, etc) are currently <b>unsupported</b>.</li>
 </ul>
 <p>Ensure that the dynamic library (<span class="tt">ndxl.dll</span>, <span class="tt">libNDXL.so</span>, <span class="tt">libNDXL.dylib</span>) is discoverable by your runtime loader when you execute the program. The easiest way to do this is to copy the file into the same directory as <span class="tt">my-project.out</span> and run the executable from that directory.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 References</h1>
 <p>For a detailed guide on linking libraries in <span class="tt">MSVC</span>, see the <b><a href="https://learn.microsoft.com/en-us/cpp/build/walkthrough-creating-and-using-a-static-library-cpp?view=msvc-170">MSVC documentation</a></b>.</p>
 <p>For a detailed guide on linking libraries in <span class="tt">gcc</span>, see the <b><a href="https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html">gcc website</a></b>. </p>

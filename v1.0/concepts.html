@@ -35,7 +35,7 @@ window.MathJax = {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NDXL<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">NDXL<span id="projectnumber">&#160;v1.0.8</span>
    </div>
   </td>
  </tr>
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepts.html'
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_src_2concepts"></a></p>
 <p>This section provides detailed descriptions of the broader terminology used to describe network dynamics, agent-based modelling, and numerical integration. The <a class="el" href="nd.html" title="Network Dynamics">Network Dynamics</a> section details API-specific terminology and implementation details.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 What is a Network?</h1>
 <p>A "network" is an abstraction of a (often) real/physical system to a graph, where vertices represent the resident components of the system, and edges represent the coupling/interactions between those components. Three important network variables arise when discussing its layout:</p>
 <ul>
@@ -141,16 +141,16 @@ What is a Network?</h1>
 <li>Higher order (second, third, fourth, etc time derivatives): see <a class="el" href="nd.html#higherorder" title="Higher-Order Dynamics">Higher-Order Dynamics</a></li>
 </ul>
 <p><span class="tt">NDXL</span> is built to simulate networks whose dynamics are any combination of the above, as shown in the <a class="el" href="examples.html" title="Examples">Examples</a> section. Simulation is done by means of numerical integration, which is detailed in the <a class="el" href="#integration" title="Numerical Integration">Numerical Integration</a> section below.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 How many agents can a network have?</h2>
 <p>Theoretically, an infinite amount.</p>
 <p>In practice, software is limited by hardware, particularly RAM. Larger networks also take longer to simulate because the effective size of the network state vector grows proportional to the number of agents therein. In <span class="tt">NDXL</span>, the theoretical limit is around 10<sup>8</sup> nodes, though this will require a substantial amount of RAM (on the order of terrabytes).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Can the number of agents in a network change?</h2>
 <p>Theoretically, yes.</p>
 <p>In practice, this is often impossible (or at least, exceedingly difficult), so networks are treated as having static topologies. The reason for this is that agent state vectors are combined into one large, contiguous state vector, and the network dynamics are written as a set of differential equations over that one vector. This means that once the network is defined, its layout in memory is fixed, and the whole network state vector is passed to a dedicated differential equation solver (see <a class="el" href="#integration" title="Numerical Integration">Numerical Integration</a>).</p>
 <p><span class="tt">NDXL</span> targets this gap in numerical simulation specifically, by implementing custom integrator logic that operates over individual agents' satte vectors, rather than the whole network at once. This allows vertices and edges to be added, removed, and reconfigured during simulation, resulting in a <a class="el" href="nd.html#dyntop" title="Dynamic Topologies">Dynamic Topology</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Can agent dynamics change during simulation?</h2>
 <p>Hypothetically yes, though this comes with the caveat of changing the numerical guarantees of the underlying integration method (see <a class="el" href="#integration" title="Numerical Integration">Numerical Integration</a>).</p>
 <p>As with the number of agents, changing agent dynamics during simulation in practice is often difficult, if not impossible. NDXL's <a class="el" href="nd.html#dyntop" title="Dynamic Topologies">Dynamic Topologies</a> approach makes this process seamless; one simply updates the dynamics according to which an agent evolves in a discrete callback event (see <a class="el" href="group__network__callbacks.html" title="Callbacks">Network Callbacks</a>).</p>

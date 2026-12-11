@@ -1000,17 +1000,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ndxl.network.network.simulate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        simulate
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#ndxl.network.network.create_channel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1037,6 +1026,83 @@
     <span class="md-ellipsis">
       
         create_edge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.channel_by_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        channel_by_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        edge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.edge_by_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        edge_by_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.vertex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.vertex_by_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex_by_index
       
     </span>
   </a>
@@ -1358,17 +1424,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ndxl.network.network.simulate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        simulate
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#ndxl.network.network.create_channel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1395,6 +1450,83 @@
     <span class="md-ellipsis">
       
         create_edge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.channel_by_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        channel_by_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        edge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.edge_by_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        edge_by_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.vertex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndxl.network.network.vertex_by_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex_by_index
       
     </span>
   </a>
@@ -1869,26 +2001,26 @@ If the goal is to release the handle on the memory rather than outright destroy 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>ndxl/network.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">440</span>
-<span class="normal">441</span>
-<span class="normal">442</span>
-<span class="normal">443</span>
-<span class="normal">444</span>
-<span class="normal">445</span>
-<span class="normal">446</span>
-<span class="normal">447</span>
-<span class="normal">448</span>
-<span class="normal">449</span>
-<span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span>
-<span class="normal">453</span>
-<span class="normal">454</span>
-<span class="normal">455</span>
-<span class="normal">456</span>
-<span class="normal">457</span>
-<span class="normal">458</span>
-<span class="normal">459</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span><span class="nb">int</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span><span class="nb">int</span><span class="p">:</span>
 <span class="w">	</span><span class="sd">"""Destroys the network and its wrapped NDXLNetwork pointer.</span>
 
 <span class="sd">	Returns</span>
@@ -2475,6 +2607,897 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <div class="doc doc-object doc-function">
 
 
+<h4 id="ndxl.network.network.create_channel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_channel</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Creates a new noise channel on this network, representing an independent Wiener process that can affect vertices and edges via a noise function.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>args</code>
+            </td>
+            <td>
+                  <code>None or scalar or iterable</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Extra parameters used by this channel, converted into a tuple before use. Default is `None`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">550</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span>
+<span class="normal">554</span>
+<span class="normal">555</span>
+<span class="normal">556</span>
+<span class="normal">557</span>
+<span class="normal">558</span>
+<span class="normal">559</span>
+<span class="normal">560</span>
+<span class="normal">561</span>
+<span class="normal">562</span>
+<span class="normal">563</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_channel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Creates a new noise channel on this network, representing an independent Wiener process that can affect vertices and edges via a noise function.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	args : None or scalar or iterable, optional</span>
+<span class="sd">		Extra parameters used by this channel, converted into a tuple before use. Default is `None`.</span>
+<span class="sd">	"""</span>
+	<span class="kn">from</span><span class="w"> </span><span class="nn">.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">channel</span>
+	<span class="n">_args</span> <span class="o">=</span> <span class="p">()</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">((</span><span class="n">args</span><span class="p">,)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+	<span class="n">_cparams</span> <span class="o">=</span> <span class="p">[</span><span class="n">_args</span><span class="p">]</span>
+	<span class="n">_channel</span> <span class="o">=</span> <span class="n">channel</span><span class="p">(</span><span class="n">ndxlCreateChannel</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">),</span> <span class="n">_cparams</span><span class="p">)</span>
+	<span class="bp">self</span><span class="o">.</span><span class="n">_clist</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_channel</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span><span class="p">(</span><span class="n">_cparams</span><span class="p">)))</span>
+	<span class="k">return</span> <span class="n">_channel</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.create_vertex" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_vertex</span><span class="p">(</span><span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Creates a new vertex in this network.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>state</code>
+            </td>
+            <td>
+                  <code>None or scalar or iterable</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Initial conditions of this vertex, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the vertex.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>dynamics</code>
+            </td>
+            <td>
+                  <code>None or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(vert, x, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static vertex).
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>noise</code>
+            </td>
+            <td>
+                  <code>None or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Stochastic process driving the state vector of the vertex. If provided, must have the signature `noise(vert, x, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>channels</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this vertex is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this vertex. Default is `None`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cb</code>
+            </td>
+            <td>
+                  <code>None or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>If provided, must have the signature `cb(vert, x, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>atol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rtol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>args</code>
+            </td>
+            <td>
+                  <code>None or scalar or iterable</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Extra parameters used by this vertex, converted to a tuple before use. Default is `None`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cplx</code>
+            </td>
+            <td>
+                  <code>Bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Whether the state vector of this vertex is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this vertex might result in complex values, set this to `True`. Default is `False`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="vertex(idx) (ndxl.network.network.vertex)" href="#ndxl.network.network.vertex">vertex</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new vertex if creation thereof is successful, or <code>None</code> otherwise.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">565</span>
+<span class="normal">566</span>
+<span class="normal">567</span>
+<span class="normal">568</span>
+<span class="normal">569</span>
+<span class="normal">570</span>
+<span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span>
+<span class="normal">580</span>
+<span class="normal">581</span>
+<span class="normal">582</span>
+<span class="normal">583</span>
+<span class="normal">584</span>
+<span class="normal">585</span>
+<span class="normal">586</span>
+<span class="normal">587</span>
+<span class="normal">588</span>
+<span class="normal">589</span>
+<span class="normal">590</span>
+<span class="normal">591</span>
+<span class="normal">592</span>
+<span class="normal">593</span>
+<span class="normal">594</span>
+<span class="normal">595</span>
+<span class="normal">596</span>
+<span class="normal">597</span>
+<span class="normal">598</span>
+<span class="normal">599</span>
+<span class="normal">600</span>
+<span class="normal">601</span>
+<span class="normal">602</span>
+<span class="normal">603</span>
+<span class="normal">604</span>
+<span class="normal">605</span>
+<span class="normal">606</span>
+<span class="normal">607</span>
+<span class="normal">608</span>
+<span class="normal">609</span>
+<span class="normal">610</span>
+<span class="normal">611</span>
+<span class="normal">612</span>
+<span class="normal">613</span>
+<span class="normal">614</span>
+<span class="normal">615</span>
+<span class="normal">616</span>
+<span class="normal">617</span>
+<span class="normal">618</span>
+<span class="normal">619</span>
+<span class="normal">620</span>
+<span class="normal">621</span>
+<span class="normal">622</span>
+<span class="normal">623</span>
+<span class="normal">624</span>
+<span class="normal">625</span>
+<span class="normal">626</span>
+<span class="normal">627</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Creates a new vertex in this network.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	state : None or scalar or iterable, optional</span>
+<span class="sd">		Initial conditions of this vertex, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the vertex.</span>
+<span class="sd">	dynamics : None or callable, optional</span>
+<span class="sd">		How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(vert, x, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static vertex).</span>
+<span class="sd">	noise : None or callable, optional</span>
+<span class="sd">		Stochastic process driving the state vector of the vertex. If provided, must have the signature `noise(vert, x, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.</span>
+<span class="sd">	channels: None or channel or iterable of channel, optional</span>
+<span class="sd">		Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this vertex is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this vertex. Default is `None`.</span>
+<span class="sd">	cb : None or callable, optional</span>
+<span class="sd">		If provided, must have the signature `cb(vert, x, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.</span>
+<span class="sd">	atol : float</span>
+<span class="sd">		Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.</span>
+<span class="sd">	rtol : float</span>
+<span class="sd">		Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.</span>
+<span class="sd">	args : None or scalar or iterable, optional</span>
+<span class="sd">		Extra parameters used by this vertex, converted to a tuple before use. Default is `None`.</span>
+<span class="sd">	cplx : Bool, optional</span>
+<span class="sd">		Whether the state vector of this vertex is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this vertex might result in complex values, set this to `True`. Default is `False`.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	vertex</span>
+<span class="sd">		A new vertex if creation thereof is successful, or `None` otherwise.</span>
+<span class="sd">	"""</span>
+	<span class="kn">from</span><span class="w"> </span><span class="nn">.vertex</span><span class="w"> </span><span class="kn">import</span> <span class="n">vertex</span><span class="p">,</span> <span class="n">_vdyn_bridge</span><span class="p">,</span> <span class="n">_vnoise_bridge</span><span class="p">,</span> <span class="n">_vcb_bridge</span><span class="p">,</span> <span class="n">NoneVFn</span><span class="p">,</span> <span class="n">NoneVNz</span><span class="p">,</span> <span class="n">NoneVCb</span>
+	<span class="n">_state0</span> <span class="o">=</span> <span class="mf">0.</span> <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">state</span>
+	<span class="n">_nstate</span> <span class="o">=</span> <span class="mi">1</span>
+	<span class="n">_sstate</span> <span class="o">=</span> <span class="p">()</span>
+	<span class="n">_cplx</span> <span class="o">=</span> <span class="n">cplx</span>
+	<span class="n">_args</span> <span class="o">=</span> <span class="p">()</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">((</span><span class="n">args</span><span class="p">,)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+	<span class="n">_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_state0</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span>
+	<span class="n">_sstate</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">shape</span>
+	<span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">_arr</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">complexfloating</span><span class="p">)</span> <span class="ow">or</span> <span class="n">cplx</span><span class="p">:</span>
+		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">complex</span><span class="p">)</span>
+		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+		<span class="n">_cplx</span> <span class="o">=</span> <span class="kc">True</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
+		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">channels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span>
+			<span class="n">_cn</span> <span class="o">=</span> <span class="kc">None</span>
+		<span class="k">else</span><span class="p">:</span>
+			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">_state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">_state</span><span class="p">)</span>
+			<span class="n">_carr</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_nchannels</span><span class="p">)]</span>
+			<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">_carr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">channels</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+		<span class="n">_carr</span> <span class="o">=</span> <span class="p">[(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">_x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_x</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">)</span> <span class="k">for</span> <span class="n">_x</span> <span class="ow">in</span> <span class="n">_carr</span><span class="p">]</span>
+		<span class="n">_nchannels</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_carr</span><span class="p">)</span>
+		<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
+	<span class="n">_vparams</span> <span class="o">=</span> <span class="p">[</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">cb</span><span class="p">,</span> <span class="n">_cplx</span><span class="p">,</span> <span class="n">_sstate</span><span class="p">,</span> <span class="n">_args</span><span class="p">]</span>
+	<span class="n">_vert</span> <span class="o">=</span> <span class="n">vertex</span><span class="p">(</span><span class="n">ndxlCreateVertex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">_state</span><span class="p">,</span> <span class="n">_nstate</span><span class="p">,</span> <span class="n">NoneVFn</span> <span class="k">if</span> <span class="n">dynamics</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_vdyn_bridge</span><span class="p">,</span> <span class="n">NoneVNz</span> <span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_vnoise_bridge</span><span class="p">,</span> <span class="n">_cn</span><span class="p">,</span> <span class="n">_nchannels</span><span class="p">,</span> <span class="n">NoneVCb</span> <span class="k">if</span> <span class="n">cb</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_vcb_bridge</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">),</span> <span class="n">_vparams</span><span class="p">)</span>
+	<span class="bp">self</span><span class="o">.</span><span class="n">_vlist</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_vert</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span><span class="p">(</span><span class="n">_vparams</span><span class="p">)))</span>
+	<span class="k">return</span> <span class="n">_vert</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.create_edge" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_edge</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Creates a new edge between two vertices in this network.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>src</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="vertex(idx) (ndxl.network.network.vertex)" href="#ndxl.network.network.vertex">vertex</a> or <span title="ndxl.core.NDXLVertex_p">NDXLVertex_p</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The source vertex.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>dest</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="vertex(idx) (ndxl.network.network.vertex)" href="#ndxl.network.network.vertex">vertex</a> or <span title="ndxl.core.NDXLVertex_p">NDXLVertex_p</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The destination vertex. Must be part of the same network as `src` i.e., `src.network == dest.network`. If `src` and `dest` are the same vertex, creates a self-loop.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>state</code>
+            </td>
+            <td>
+                  <code>None or scalar or iterable</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Initial conditions of this edge, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the edge.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>delay</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>How long information takes to travel from `src` to `dest`. If `directed` is `False`, this is also the time taken for information to travel the opposite direction. Historical state information for `src` and `dest` is stored up to `t - delay`. Default is `0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>directed</code>
+            </td>
+            <td>
+                  <code>Bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>If True, information only flows from `src` to `dest` (directed edge), and in both directions if `False` (undirected edge). Default is `False`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>dynamics</code>
+            </td>
+            <td>
+                  <code>None or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(edge, y, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static edge).
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>noise</code>
+            </td>
+            <td>
+                  <code>None or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Stochastic process driving the state vector of the edge. If provided, must have the signature `noise(edge, y, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>channels</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this edge is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this edge. Default is `None`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cb</code>
+            </td>
+            <td>
+                  <code>None or <span title="callable">callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>If provided, must have the signature `cb(edge, y, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>atol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rtol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>args</code>
+            </td>
+            <td>
+                  <code>None or scalar or iterable</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Extra parameters used by this edge, converted to a tuple before use. Default is `None`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cplx</code>
+            </td>
+            <td>
+                  <code>Bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>Whether the state vector of this edge is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this edge might result in complex values, set this to `True`. Default is `False`.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="edge(idx) (ndxl.network.network.edge)" href="#ndxl.network.network.edge">edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new edge if creation thereof is successful, or <code>None</code> otherwise.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Edges can also be created directly on the source vertex using <code>src.create_edge(dest, ...)</code>.</p>
+</details>
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="network
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.network">vertex.network</a> : Get the owning network of a vertex.</p>
+<p><a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">vertex.create_edge</a> : Create an edge from the source vertex.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">629</span>
+<span class="normal">630</span>
+<span class="normal">631</span>
+<span class="normal">632</span>
+<span class="normal">633</span>
+<span class="normal">634</span>
+<span class="normal">635</span>
+<span class="normal">636</span>
+<span class="normal">637</span>
+<span class="normal">638</span>
+<span class="normal">639</span>
+<span class="normal">640</span>
+<span class="normal">641</span>
+<span class="normal">642</span>
+<span class="normal">643</span>
+<span class="normal">644</span>
+<span class="normal">645</span>
+<span class="normal">646</span>
+<span class="normal">647</span>
+<span class="normal">648</span>
+<span class="normal">649</span>
+<span class="normal">650</span>
+<span class="normal">651</span>
+<span class="normal">652</span>
+<span class="normal">653</span>
+<span class="normal">654</span>
+<span class="normal">655</span>
+<span class="normal">656</span>
+<span class="normal">657</span>
+<span class="normal">658</span>
+<span class="normal">659</span>
+<span class="normal">660</span>
+<span class="normal">661</span>
+<span class="normal">662</span>
+<span class="normal">663</span>
+<span class="normal">664</span>
+<span class="normal">665</span>
+<span class="normal">666</span>
+<span class="normal">667</span>
+<span class="normal">668</span>
+<span class="normal">669</span>
+<span class="normal">670</span>
+<span class="normal">671</span>
+<span class="normal">672</span>
+<span class="normal">673</span>
+<span class="normal">674</span>
+<span class="normal">675</span>
+<span class="normal">676</span>
+<span class="normal">677</span>
+<span class="normal">678</span>
+<span class="normal">679</span>
+<span class="normal">680</span>
+<span class="normal">681</span>
+<span class="normal">682</span>
+<span class="normal">683</span>
+<span class="normal">684</span>
+<span class="normal">685</span>
+<span class="normal">686</span>
+<span class="normal">687</span>
+<span class="normal">688</span>
+<span class="normal">689</span>
+<span class="normal">690</span>
+<span class="normal">691</span>
+<span class="normal">692</span>
+<span class="normal">693</span>
+<span class="normal">694</span>
+<span class="normal">695</span>
+<span class="normal">696</span>
+<span class="normal">697</span>
+<span class="normal">698</span>
+<span class="normal">699</span>
+<span class="normal">700</span>
+<span class="normal">701</span>
+<span class="normal">702</span>
+<span class="normal">703</span>
+<span class="normal">704</span>
+<span class="normal">705</span>
+<span class="normal">706</span>
+<span class="normal">707</span>
+<span class="normal">708</span>
+<span class="normal">709</span>
+<span class="normal">710</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Creates a new edge between two vertices in this network.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	src : vertex or NDXLVertex_p</span>
+<span class="sd">		The source vertex.</span>
+<span class="sd">	dest : vertex or NDXLVertex_p</span>
+<span class="sd">		The destination vertex. Must be part of the same network as `src` i.e., `src.network == dest.network`. If `src` and `dest` are the same vertex, creates a self-loop.</span>
+<span class="sd">	state : None or scalar or iterable, optional</span>
+<span class="sd">		Initial conditions of this edge, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the edge.</span>
+<span class="sd">	delay : float, optional</span>
+<span class="sd">		How long information takes to travel from `src` to `dest`. If `directed` is `False`, this is also the time taken for information to travel the opposite direction. Historical state information for `src` and `dest` is stored up to `t - delay`. Default is `0`.</span>
+<span class="sd">	directed : Bool, optional</span>
+<span class="sd">		If True, information only flows from `src` to `dest` (directed edge), and in both directions if `False` (undirected edge). Default is `False`.</span>
+<span class="sd">	dynamics : None or callable, optional</span>
+<span class="sd">		How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(edge, y, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static edge).</span>
+<span class="sd">	noise : None or callable, optional</span>
+<span class="sd">		Stochastic process driving the state vector of the edge. If provided, must have the signature `noise(edge, y, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.</span>
+<span class="sd">	channels: None or channel or iterable of channel, optional</span>
+<span class="sd">		Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this edge is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this edge. Default is `None`.</span>
+<span class="sd">	cb : None or callable, optional</span>
+<span class="sd">		If provided, must have the signature `cb(edge, y, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.</span>
+<span class="sd">	atol : float</span>
+<span class="sd">		Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.</span>
+<span class="sd">	rtol : float</span>
+<span class="sd">		Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.</span>
+<span class="sd">	args : None or scalar or iterable, optional</span>
+<span class="sd">		Extra parameters used by this edge, converted to a tuple before use. Default is `None`.</span>
+<span class="sd">	cplx : Bool, optional</span>
+<span class="sd">		Whether the state vector of this edge is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this edge might result in complex values, set this to `True`. Default is `False`.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	edge</span>
+<span class="sd">		A new edge if creation thereof is successful, or `None` otherwise.</span>
+
+<span class="sd">	Notes</span>
+<span class="sd">	-----</span>
+<span class="sd">	Edges can also be created directly on the source vertex using `src.create_edge(dest, ...)`.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[vertex.network][ndxl.vertex.vertex.network] : Get the owning network of a vertex.</span>
+
+<span class="sd">	[vertex.create_edge][ndxl.vertex.vertex.create_edge] : Create an edge from the source vertex.</span>
+<span class="sd">	"""</span>
+	<span class="kn">from</span><span class="w"> </span><span class="nn">.edge</span><span class="w"> </span><span class="kn">import</span> <span class="n">edge</span><span class="p">,</span> <span class="n">_edyn_bridge</span><span class="p">,</span> <span class="n">_enoise_bridge</span><span class="p">,</span> <span class="n">_ecb_bridge</span><span class="p">,</span> <span class="n">NoneEFn</span><span class="p">,</span> <span class="n">NoneENz</span><span class="p">,</span> <span class="n">NoneECb</span>
+	<span class="n">_state0</span> <span class="o">=</span> <span class="mf">0.</span> <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">state</span>
+	<span class="n">_state</span> <span class="o">=</span> <span class="kc">None</span>
+	<span class="n">_nstate</span> <span class="o">=</span> <span class="mi">1</span>
+	<span class="n">_sstate</span> <span class="o">=</span> <span class="p">()</span>
+	<span class="n">_cplx</span> <span class="o">=</span> <span class="n">cplx</span>
+	<span class="n">_args</span> <span class="o">=</span> <span class="p">()</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">((</span><span class="n">args</span><span class="p">,)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+	<span class="n">_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_state0</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span>
+	<span class="n">_sstate</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">shape</span>
+	<span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">_arr</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">complexfloating</span><span class="p">)</span> <span class="ow">or</span> <span class="n">cplx</span><span class="p">:</span>
+		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">complex</span><span class="p">)</span>
+		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+		<span class="n">_cplx</span> <span class="o">=</span> <span class="kc">True</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
+		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">channels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span>
+			<span class="n">_cn</span> <span class="o">=</span> <span class="kc">None</span>
+		<span class="k">else</span><span class="p">:</span>
+			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">_state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">_state</span><span class="p">)</span>
+			<span class="n">_carr</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_nchannels</span><span class="p">)]</span>
+			<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">_carr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">channels</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+		<span class="n">_carr</span> <span class="o">=</span> <span class="p">[(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">_x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_x</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">)</span> <span class="k">for</span> <span class="n">_x</span> <span class="ow">in</span> <span class="n">_carr</span><span class="p">]</span>
+		<span class="n">_nchannels</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_carr</span><span class="p">)</span>
+		<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
+	<span class="n">_eparams</span> <span class="o">=</span> <span class="p">[</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">cb</span><span class="p">,</span> <span class="n">_cplx</span><span class="p">,</span> <span class="n">_sstate</span><span class="p">,</span> <span class="n">_args</span><span class="p">]</span>
+	<span class="n">_edge</span> <span class="o">=</span> <span class="n">edge</span><span class="p">(</span><span class="n">ndxlCreateEdge</span><span class="p">(</span><span class="n">src</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">NDXLVertex_p</span><span class="p">)</span> <span class="k">else</span> <span class="n">src</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">,</span> <span class="n">dest</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">NDXLVertex_p</span><span class="p">)</span> <span class="k">else</span> <span class="n">dest</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">,</span> <span class="n">_state</span><span class="p">,</span> <span class="n">_nstate</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">directed</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span> <span class="n">NoneEFn</span> <span class="k">if</span> <span class="n">dynamics</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_edyn_bridge</span><span class="p">,</span> <span class="n">NoneENz</span> <span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_enoise_bridge</span><span class="p">,</span> <span class="n">_cn</span><span class="p">,</span> <span class="n">_nchannels</span><span class="p">,</span> <span class="n">NoneECb</span> <span class="k">if</span> <span class="n">cb</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_ecb_bridge</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">),</span> <span class="n">_eparams</span><span class="p">)</span>
+	<span class="bp">self</span><span class="o">.</span><span class="n">_elist</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_edge</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span><span class="p">(</span><span class="n">_eparams</span><span class="p">)))</span>
+	<span class="k">return</span> <span class="n">_edge</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
 <h4 id="ndxl.network.network.simulate" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">simulate</span><span class="p">(</span><span class="n">tspan</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">simkwargs</span><span class="p">)</span></code>
 
@@ -2827,105 +3850,7 @@ If the goal is to release the handle on the memory rather than outright destroy 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>ndxl/network.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">614</span>
-<span class="normal">615</span>
-<span class="normal">616</span>
-<span class="normal">617</span>
-<span class="normal">618</span>
-<span class="normal">619</span>
-<span class="normal">620</span>
-<span class="normal">621</span>
-<span class="normal">622</span>
-<span class="normal">623</span>
-<span class="normal">624</span>
-<span class="normal">625</span>
-<span class="normal">626</span>
-<span class="normal">627</span>
-<span class="normal">628</span>
-<span class="normal">629</span>
-<span class="normal">630</span>
-<span class="normal">631</span>
-<span class="normal">632</span>
-<span class="normal">633</span>
-<span class="normal">634</span>
-<span class="normal">635</span>
-<span class="normal">636</span>
-<span class="normal">637</span>
-<span class="normal">638</span>
-<span class="normal">639</span>
-<span class="normal">640</span>
-<span class="normal">641</span>
-<span class="normal">642</span>
-<span class="normal">643</span>
-<span class="normal">644</span>
-<span class="normal">645</span>
-<span class="normal">646</span>
-<span class="normal">647</span>
-<span class="normal">648</span>
-<span class="normal">649</span>
-<span class="normal">650</span>
-<span class="normal">651</span>
-<span class="normal">652</span>
-<span class="normal">653</span>
-<span class="normal">654</span>
-<span class="normal">655</span>
-<span class="normal">656</span>
-<span class="normal">657</span>
-<span class="normal">658</span>
-<span class="normal">659</span>
-<span class="normal">660</span>
-<span class="normal">661</span>
-<span class="normal">662</span>
-<span class="normal">663</span>
-<span class="normal">664</span>
-<span class="normal">665</span>
-<span class="normal">666</span>
-<span class="normal">667</span>
-<span class="normal">668</span>
-<span class="normal">669</span>
-<span class="normal">670</span>
-<span class="normal">671</span>
-<span class="normal">672</span>
-<span class="normal">673</span>
-<span class="normal">674</span>
-<span class="normal">675</span>
-<span class="normal">676</span>
-<span class="normal">677</span>
-<span class="normal">678</span>
-<span class="normal">679</span>
-<span class="normal">680</span>
-<span class="normal">681</span>
-<span class="normal">682</span>
-<span class="normal">683</span>
-<span class="normal">684</span>
-<span class="normal">685</span>
-<span class="normal">686</span>
-<span class="normal">687</span>
-<span class="normal">688</span>
-<span class="normal">689</span>
-<span class="normal">690</span>
-<span class="normal">691</span>
-<span class="normal">692</span>
-<span class="normal">693</span>
-<span class="normal">694</span>
-<span class="normal">695</span>
-<span class="normal">696</span>
-<span class="normal">697</span>
-<span class="normal">698</span>
-<span class="normal">699</span>
-<span class="normal">700</span>
-<span class="normal">701</span>
-<span class="normal">702</span>
-<span class="normal">703</span>
-<span class="normal">704</span>
-<span class="normal">705</span>
-<span class="normal">706</span>
-<span class="normal">707</span>
-<span class="normal">708</span>
-<span class="normal">709</span>
-<span class="normal">710</span>
-<span class="normal">711</span>
-<span class="normal">712</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">712</span>
 <span class="normal">713</span>
 <span class="normal">714</span>
 <span class="normal">715</span>
@@ -2963,7 +3888,105 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <span class="normal">747</span>
 <span class="normal">748</span>
 <span class="normal">749</span>
-<span class="normal">750</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tspan</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">simkwargs</span><span class="p">):</span>
+<span class="normal">750</span>
+<span class="normal">751</span>
+<span class="normal">752</span>
+<span class="normal">753</span>
+<span class="normal">754</span>
+<span class="normal">755</span>
+<span class="normal">756</span>
+<span class="normal">757</span>
+<span class="normal">758</span>
+<span class="normal">759</span>
+<span class="normal">760</span>
+<span class="normal">761</span>
+<span class="normal">762</span>
+<span class="normal">763</span>
+<span class="normal">764</span>
+<span class="normal">765</span>
+<span class="normal">766</span>
+<span class="normal">767</span>
+<span class="normal">768</span>
+<span class="normal">769</span>
+<span class="normal">770</span>
+<span class="normal">771</span>
+<span class="normal">772</span>
+<span class="normal">773</span>
+<span class="normal">774</span>
+<span class="normal">775</span>
+<span class="normal">776</span>
+<span class="normal">777</span>
+<span class="normal">778</span>
+<span class="normal">779</span>
+<span class="normal">780</span>
+<span class="normal">781</span>
+<span class="normal">782</span>
+<span class="normal">783</span>
+<span class="normal">784</span>
+<span class="normal">785</span>
+<span class="normal">786</span>
+<span class="normal">787</span>
+<span class="normal">788</span>
+<span class="normal">789</span>
+<span class="normal">790</span>
+<span class="normal">791</span>
+<span class="normal">792</span>
+<span class="normal">793</span>
+<span class="normal">794</span>
+<span class="normal">795</span>
+<span class="normal">796</span>
+<span class="normal">797</span>
+<span class="normal">798</span>
+<span class="normal">799</span>
+<span class="normal">800</span>
+<span class="normal">801</span>
+<span class="normal">802</span>
+<span class="normal">803</span>
+<span class="normal">804</span>
+<span class="normal">805</span>
+<span class="normal">806</span>
+<span class="normal">807</span>
+<span class="normal">808</span>
+<span class="normal">809</span>
+<span class="normal">810</span>
+<span class="normal">811</span>
+<span class="normal">812</span>
+<span class="normal">813</span>
+<span class="normal">814</span>
+<span class="normal">815</span>
+<span class="normal">816</span>
+<span class="normal">817</span>
+<span class="normal">818</span>
+<span class="normal">819</span>
+<span class="normal">820</span>
+<span class="normal">821</span>
+<span class="normal">822</span>
+<span class="normal">823</span>
+<span class="normal">824</span>
+<span class="normal">825</span>
+<span class="normal">826</span>
+<span class="normal">827</span>
+<span class="normal">828</span>
+<span class="normal">829</span>
+<span class="normal">830</span>
+<span class="normal">831</span>
+<span class="normal">832</span>
+<span class="normal">833</span>
+<span class="normal">834</span>
+<span class="normal">835</span>
+<span class="normal">836</span>
+<span class="normal">837</span>
+<span class="normal">838</span>
+<span class="normal">839</span>
+<span class="normal">840</span>
+<span class="normal">841</span>
+<span class="normal">842</span>
+<span class="normal">843</span>
+<span class="normal">844</span>
+<span class="normal">845</span>
+<span class="normal">846</span>
+<span class="normal">847</span>
+<span class="normal">848</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tspan</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">simkwargs</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Simulates a network over a given time span using a specified numerical method.</span>
 
 <span class="sd">	Parameters</span>
@@ -3114,15 +4137,15 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <div class="doc doc-object doc-function">
 
 
-<h4 id="ndxl.network.network.create_channel" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">create_channel</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+<h4 id="ndxl.network.network.channel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">channel</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
 
 </h4>
 
 
     <div class="doc doc-contents ">
 
-        <p>Creates a new noise channel on this network, representing an independent Wiener process that can affect vertices and edges via a noise function.</p>
+        <p>Gets the channel in this network by a specific relative index.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -3138,240 +4161,19 @@ If the goal is to release the handle on the memory rather than outright destroy 
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>args</code>
+                <code>idx</code>
             </td>
             <td>
-                  <code>None or scalar or iterable</code>
+                  <code><span title="int">int</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <pre><code>Extra parameters used by this channel, converted into a tuple before use. Default is `None`.
+                <pre><code>The relative index of the channel to look for.
 </code></pre>
               </div>
             </td>
             <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>ndxl/network.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">762</span>
-<span class="normal">763</span>
-<span class="normal">764</span>
-<span class="normal">765</span>
-<span class="normal">766</span>
-<span class="normal">767</span>
-<span class="normal">768</span>
-<span class="normal">769</span>
-<span class="normal">770</span>
-<span class="normal">771</span>
-<span class="normal">772</span>
-<span class="normal">773</span>
-<span class="normal">774</span>
-<span class="normal">775</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_channel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Creates a new noise channel on this network, representing an independent Wiener process that can affect vertices and edges via a noise function.</span>
-
-<span class="sd">	Parameters</span>
-<span class="sd">	----------</span>
-<span class="sd">	args : None or scalar or iterable, optional</span>
-<span class="sd">		Extra parameters used by this channel, converted into a tuple before use. Default is `None`.</span>
-<span class="sd">	"""</span>
-	<span class="kn">from</span><span class="w"> </span><span class="nn">.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">channel</span>
-	<span class="n">_args</span> <span class="o">=</span> <span class="p">()</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">((</span><span class="n">args</span><span class="p">,)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
-	<span class="n">_cparams</span> <span class="o">=</span> <span class="p">[</span><span class="n">_args</span><span class="p">]</span>
-	<span class="n">_channel</span> <span class="o">=</span> <span class="n">channel</span><span class="p">(</span><span class="n">ndxlCreateChannel</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">),</span> <span class="n">_cparams</span><span class="p">)</span>
-	<span class="bp">self</span><span class="o">.</span><span class="n">_clist</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_channel</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span><span class="p">(</span><span class="n">_cparams</span><span class="p">)))</span>
-	<span class="k">return</span> <span class="n">_channel</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
-
-
-
-
-
-<div class="doc doc-object doc-function">
-
-
-<h4 id="ndxl.network.network.create_vertex" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">create_vertex</span><span class="p">(</span><span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
-
-</h4>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Creates a new vertex in this network.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>state</code>
-            </td>
-            <td>
-                  <code>None or scalar or iterable</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Initial conditions of this vertex, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the vertex.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>dynamics</code>
-            </td>
-            <td>
-                  <code>None or <span title="callable">callable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(vert, x, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static vertex).
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>noise</code>
-            </td>
-            <td>
-                  <code>None or <span title="callable">callable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Stochastic process driving the state vector of the vertex. If provided, must have the signature `noise(vert, x, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>channels</code>
-            </td>
-            <td>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this vertex is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this vertex. Default is `None`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>cb</code>
-            </td>
-            <td>
-                  <code>None or <span title="callable">callable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>If provided, must have the signature `cb(vert, x, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>atol</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>0.0</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>rtol</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>0.0</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>args</code>
-            </td>
-            <td>
-                  <code>None or scalar or iterable</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Extra parameters used by this vertex, converted to a tuple before use. Default is `None`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>cplx</code>
-            </td>
-            <td>
-                  <code>Bool</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Whether the state vector of this vertex is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this vertex might result in complex values, set this to `True`. Default is `False`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
+                <em>required</em>
             </td>
           </tr>
       </tbody>
@@ -3389,455 +4191,36 @@ If the goal is to release the handle on the memory rather than outright destroy 
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="ndxl.network.network.vertex">vertex</span></code>
+                  <code><a class="autorefs autorefs-internal" title="channel(idx) (ndxl.network.network.channel)" href="#ndxl.network.network.channel">channel</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A new vertex if creation thereof is successful, or <code>None</code> otherwise.</p>
+                <p>The channel whose relative index is <code>idx</code>, or <code>None</code> if <code>idx</code> is greater than or equal to the number of channels in the network.</p>
               </div>
             </td>
           </tr>
       </tbody>
     </table>
 
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>ndxl/network.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">777</span>
-<span class="normal">778</span>
-<span class="normal">779</span>
-<span class="normal">780</span>
-<span class="normal">781</span>
-<span class="normal">782</span>
-<span class="normal">783</span>
-<span class="normal">784</span>
-<span class="normal">785</span>
-<span class="normal">786</span>
-<span class="normal">787</span>
-<span class="normal">788</span>
-<span class="normal">789</span>
-<span class="normal">790</span>
-<span class="normal">791</span>
-<span class="normal">792</span>
-<span class="normal">793</span>
-<span class="normal">794</span>
-<span class="normal">795</span>
-<span class="normal">796</span>
-<span class="normal">797</span>
-<span class="normal">798</span>
-<span class="normal">799</span>
-<span class="normal">800</span>
-<span class="normal">801</span>
-<span class="normal">802</span>
-<span class="normal">803</span>
-<span class="normal">804</span>
-<span class="normal">805</span>
-<span class="normal">806</span>
-<span class="normal">807</span>
-<span class="normal">808</span>
-<span class="normal">809</span>
-<span class="normal">810</span>
-<span class="normal">811</span>
-<span class="normal">812</span>
-<span class="normal">813</span>
-<span class="normal">814</span>
-<span class="normal">815</span>
-<span class="normal">816</span>
-<span class="normal">817</span>
-<span class="normal">818</span>
-<span class="normal">819</span>
-<span class="normal">820</span>
-<span class="normal">821</span>
-<span class="normal">822</span>
-<span class="normal">823</span>
-<span class="normal">824</span>
-<span class="normal">825</span>
-<span class="normal">826</span>
-<span class="normal">827</span>
-<span class="normal">828</span>
-<span class="normal">829</span>
-<span class="normal">830</span>
-<span class="normal">831</span>
-<span class="normal">832</span>
-<span class="normal">833</span>
-<span class="normal">834</span>
-<span class="normal">835</span>
-<span class="normal">836</span>
-<span class="normal">837</span>
-<span class="normal">838</span>
-<span class="normal">839</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Creates a new vertex in this network.</span>
-
-<span class="sd">	Parameters</span>
-<span class="sd">	----------</span>
-<span class="sd">	state : None or scalar or iterable, optional</span>
-<span class="sd">		Initial conditions of this vertex, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the vertex.</span>
-<span class="sd">	dynamics : None or callable, optional</span>
-<span class="sd">		How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(vert, x, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static vertex).</span>
-<span class="sd">	noise : None or callable, optional</span>
-<span class="sd">		Stochastic process driving the state vector of the vertex. If provided, must have the signature `noise(vert, x, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.</span>
-<span class="sd">	channels: None or channel or iterable of channel, optional</span>
-<span class="sd">		Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this vertex is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this vertex. Default is `None`.</span>
-<span class="sd">	cb : None or callable, optional</span>
-<span class="sd">		If provided, must have the signature `cb(vert, x, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.</span>
-<span class="sd">	atol : float</span>
-<span class="sd">		Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.</span>
-<span class="sd">	rtol : float</span>
-<span class="sd">		Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.</span>
-<span class="sd">	args : None or scalar or iterable, optional</span>
-<span class="sd">		Extra parameters used by this vertex, converted to a tuple before use. Default is `None`.</span>
-<span class="sd">	cplx : Bool, optional</span>
-<span class="sd">		Whether the state vector of this vertex is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this vertex might result in complex values, set this to `True`. Default is `False`.</span>
-
-<span class="sd">	Returns</span>
-<span class="sd">	-------</span>
-<span class="sd">	vertex</span>
-<span class="sd">		A new vertex if creation thereof is successful, or `None` otherwise.</span>
-<span class="sd">	"""</span>
-	<span class="kn">from</span><span class="w"> </span><span class="nn">.vertex</span><span class="w"> </span><span class="kn">import</span> <span class="n">vertex</span><span class="p">,</span> <span class="n">_vdyn_bridge</span><span class="p">,</span> <span class="n">_vnoise_bridge</span><span class="p">,</span> <span class="n">_vcb_bridge</span><span class="p">,</span> <span class="n">NoneVFn</span><span class="p">,</span> <span class="n">NoneVNz</span><span class="p">,</span> <span class="n">NoneVCb</span>
-	<span class="n">_state0</span> <span class="o">=</span> <span class="mf">0.</span> <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">state</span>
-	<span class="n">_nstate</span> <span class="o">=</span> <span class="mi">1</span>
-	<span class="n">_sstate</span> <span class="o">=</span> <span class="p">()</span>
-	<span class="n">_cplx</span> <span class="o">=</span> <span class="n">cplx</span>
-	<span class="n">_args</span> <span class="o">=</span> <span class="p">()</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">((</span><span class="n">args</span><span class="p">,)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
-	<span class="n">_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_state0</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span>
-	<span class="n">_sstate</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">shape</span>
-	<span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">_arr</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">complexfloating</span><span class="p">)</span> <span class="ow">or</span> <span class="n">cplx</span><span class="p">:</span>
-		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">complex</span><span class="p">)</span>
-		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
-		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
-		<span class="n">_cplx</span> <span class="o">=</span> <span class="kc">True</span>
-	<span class="k">else</span><span class="p">:</span>
-		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
-		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
-	<span class="k">if</span> <span class="n">channels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-		<span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span>
-			<span class="n">_cn</span> <span class="o">=</span> <span class="kc">None</span>
-		<span class="k">else</span><span class="p">:</span>
-			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">_state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">_state</span><span class="p">)</span>
-			<span class="n">_carr</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_nchannels</span><span class="p">)]</span>
-			<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
-	<span class="k">else</span><span class="p">:</span>
-		<span class="n">_carr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">channels</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
-		<span class="n">_carr</span> <span class="o">=</span> <span class="p">[(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">_x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_x</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">)</span> <span class="k">for</span> <span class="n">_x</span> <span class="ow">in</span> <span class="n">_carr</span><span class="p">]</span>
-		<span class="n">_nchannels</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_carr</span><span class="p">)</span>
-		<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
-	<span class="n">_vparams</span> <span class="o">=</span> <span class="p">[</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">cb</span><span class="p">,</span> <span class="n">_cplx</span><span class="p">,</span> <span class="n">_sstate</span><span class="p">,</span> <span class="n">_args</span><span class="p">]</span>
-	<span class="n">_vert</span> <span class="o">=</span> <span class="n">vertex</span><span class="p">(</span><span class="n">ndxlCreateVertex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">_state</span><span class="p">,</span> <span class="n">_nstate</span><span class="p">,</span> <span class="n">NoneVFn</span> <span class="k">if</span> <span class="n">dynamics</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_vdyn_bridge</span><span class="p">,</span> <span class="n">NoneVNz</span> <span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_vnoise_bridge</span><span class="p">,</span> <span class="n">_cn</span><span class="p">,</span> <span class="n">_nchannels</span><span class="p">,</span> <span class="n">NoneVCb</span> <span class="k">if</span> <span class="n">cb</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_vcb_bridge</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">),</span> <span class="n">_vparams</span><span class="p">)</span>
-	<span class="bp">self</span><span class="o">.</span><span class="n">_vlist</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_vert</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span><span class="p">(</span><span class="n">_vparams</span><span class="p">)))</span>
-	<span class="k">return</span> <span class="n">_vert</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
-
-
-
-
-
-<div class="doc doc-object doc-function">
-
-
-<h4 id="ndxl.network.network.create_edge" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">create_edge</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
-
-</h4>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Creates a new edge between two vertices in this network.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>src</code>
-            </td>
-            <td>
-                  <code><span title="ndxl.network.network.vertex">vertex</span> or <span title="ndxl.core.NDXLVertex_p">NDXLVertex_p</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>The source vertex.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>dest</code>
-            </td>
-            <td>
-                  <code><span title="ndxl.network.network.vertex">vertex</span> or <span title="ndxl.core.NDXLVertex_p">NDXLVertex_p</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>The destination vertex. Must be part of the same network as `src` i.e., `src.network == dest.network`. If `src` and `dest` are the same vertex, creates a self-loop.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>state</code>
-            </td>
-            <td>
-                  <code>None or scalar or iterable</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Initial conditions of this edge, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the edge.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>delay</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>How long information takes to travel from `src` to `dest`. If `directed` is `False`, this is also the time taken for information to travel the opposite direction. Historical state information for `src` and `dest` is stored up to `t - delay`. Default is `0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>0.0</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>directed</code>
-            </td>
-            <td>
-                  <code>Bool</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>If True, information only flows from `src` to `dest` (directed edge), and in both directions if `False` (undirected edge). Default is `False`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>dynamics</code>
-            </td>
-            <td>
-                  <code>None or <span title="callable">callable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(edge, y, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static edge).
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>noise</code>
-            </td>
-            <td>
-                  <code>None or <span title="callable">callable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Stochastic process driving the state vector of the edge. If provided, must have the signature `noise(edge, y, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>channels</code>
-            </td>
-            <td>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this edge is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this edge. Default is `None`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>cb</code>
-            </td>
-            <td>
-                  <code>None or <span title="callable">callable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>If provided, must have the signature `cb(edge, y, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>atol</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>0.0</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>rtol</code>
-            </td>
-            <td>
-                  <code><span title="float">float</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>0.0</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>args</code>
-            </td>
-            <td>
-                  <code>None or scalar or iterable</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Extra parameters used by this edge, converted to a tuple before use. Default is `None`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>cplx</code>
-            </td>
-            <td>
-                  <code>Bool</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <pre><code>Whether the state vector of this edge is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this edge might result in complex values, set this to `True`. Default is `False`.
-</code></pre>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="ndxl.network.network.edge">edge</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>A new edge if creation thereof is successful, or <code>None</code> otherwise.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-<details class="note" open>
-  <summary>Notes</summary>
-  <p>Edges can also be created directly on the source vertex using <code>src.create_edge(dest, ...)</code>.</p>
-</details>
 
 <details class="see-also" open>
   <summary>See Also</summary>
-  <p><a class="autorefs autorefs-internal" title="network
+  <p><a class="autorefs autorefs-internal" title="channel_by_index(idx)" href="#ndxl.network.network.channel_by_index"><code>channel_by_index</code></a> : Get the channel whose index (order of creation) is specified.
+<a class="autorefs autorefs-internal" title="index
 
   
       property
-  " href="../vertex/#ndxl.vertex.vertex.network">vertex.network</a> : Get the owning network of a vertex.</p>
-<p><a class="autorefs autorefs-internal" title="create_edge(vert, state=None, delay=0.0, directed=False, dynamics=None, noise=None, channels=None, cb=None, atol=0.0, rtol=0.0, args=None, cplx=False)" href="../vertex/#ndxl.vertex.vertex.create_edge">vertex.create_edge</a> : Create an edge from the source vertex.</p>
+  " href="../channel/#ndxl.channel.channel.index"><code>channel.index</code></a> : Get the absolute index of a channel.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../channel/#ndxl.channel.channel.position"><code>channel.position</code></a> : Get the relative index of a channel.</p>
 </details>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>ndxl/network.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">841</span>
-<span class="normal">842</span>
-<span class="normal">843</span>
-<span class="normal">844</span>
-<span class="normal">845</span>
-<span class="normal">846</span>
-<span class="normal">847</span>
-<span class="normal">848</span>
-<span class="normal">849</span>
-<span class="normal">850</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">850</span>
 <span class="normal">851</span>
 <span class="normal">852</span>
 <span class="normal">853</span>
@@ -3858,9 +4241,126 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <span class="normal">868</span>
 <span class="normal">869</span>
 <span class="normal">870</span>
-<span class="normal">871</span>
-<span class="normal">872</span>
-<span class="normal">873</span>
+<span class="normal">871</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">channel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the channel in this network by a specific relative index.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The relative index of the channel to look for.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	channel</span>
+<span class="sd">		The channel whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of channels in the network.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[`channel_by_index`][ndxl.network.network.channel_by_index] : Get the channel whose index (order of creation) is specified.</span>
+<span class="sd">	[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.</span>
+<span class="sd">	[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.</span>
+<span class="sd">	"""</span>
+	<span class="k">if</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_clist</span><span class="p">):</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clist</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.channel_by_index" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">channel_by_index</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the channel in this network with a specific absolute index.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>idx</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The absolute index of the channel to look for.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="channel(idx) (ndxl.network.network.channel)" href="#ndxl.network.network.channel">channel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The channel whose absolute index is <code>idx</code>, or <code>None</code> if no such channel exists.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="channel(idx)" href="#ndxl.network.network.channel"><code>channel</code></a> : Get the channel at a specific position in the network's channel array.
+<a class="autorefs autorefs-internal" title="index
+
+  
+      property
+  " href="../channel/#ndxl.channel.channel.index"><code>channel.index</code></a> : Get the absolute index of a channel.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../channel/#ndxl.channel.channel.position"><code>channel.position</code></a> : Get the relative index of a channel.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">873</span>
 <span class="normal">874</span>
 <span class="normal">875</span>
 <span class="normal">876</span>
@@ -3882,9 +4382,127 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <span class="normal">892</span>
 <span class="normal">893</span>
 <span class="normal">894</span>
-<span class="normal">895</span>
-<span class="normal">896</span>
-<span class="normal">897</span>
+<span class="normal">895</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">channel_by_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the channel in this network with a specific absolute index.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The absolute index of the channel to look for.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	channel</span>
+<span class="sd">		The channel whose absolute index is `idx`, or `None` if no such channel exists.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[`channel`][ndxl.network.network.channel] : Get the channel at a specific position in the network's channel array.</span>
+<span class="sd">	[`channel.index`][ndxl.channel.channel.index] : Get the absolute index of a channel.</span>
+<span class="sd">	[`channel.position`][ndxl.channel.channel.position] : Get the relative index of a channel.</span>
+<span class="sd">	"""</span>
+	<span class="k">for</span> <span class="n">_cnl</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clist</span><span class="p">:</span>
+		<span class="k">if</span> <span class="n">_cnl</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="n">idx</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">_cnl</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.edge" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">edge</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the edge in this network by a specific relative index.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>idx</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The relative index of the edge to look for.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="edge(idx) (ndxl.network.network.edge)" href="#ndxl.network.network.edge">edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The edge whose relative index is <code>idx</code>, or <code>None</code> if <code>idx</code> is greater than or equal to the number of edges in the network.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="edge_by_index(idx)" href="#ndxl.network.network.edge_by_index"><code>edge_by_index</code></a> : Get the edge whose index (order of creation) is specified.
+<a class="autorefs autorefs-internal" title="index
+
+  
+      property
+  " href="../edge/#ndxl.edge.edge.index"><code>edge.index</code></a> : Get the absolute index of a edge.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../edge/#ndxl.edge.edge.position"><code>edge.position</code></a> : Get the relative index of a edge.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">897</span>
 <span class="normal">898</span>
 <span class="normal">899</span>
 <span class="normal">900</span>
@@ -3905,92 +4523,452 @@ If the goal is to release the handle on the memory rather than outright destroy 
 <span class="normal">915</span>
 <span class="normal">916</span>
 <span class="normal">917</span>
-<span class="normal">918</span>
-<span class="normal">919</span>
-<span class="normal">920</span>
-<span class="normal">921</span>
-<span class="normal">922</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dynamics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cplx</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Creates a new edge between two vertices in this network.</span>
+<span class="normal">918</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the edge in this network by a specific relative index.</span>
 
 <span class="sd">	Parameters</span>
 <span class="sd">	----------</span>
-<span class="sd">	src : vertex or NDXLVertex_p</span>
-<span class="sd">		The source vertex.</span>
-<span class="sd">	dest : vertex or NDXLVertex_p</span>
-<span class="sd">		The destination vertex. Must be part of the same network as `src` i.e., `src.network == dest.network`. If `src` and `dest` are the same vertex, creates a self-loop.</span>
-<span class="sd">	state : None or scalar or iterable, optional</span>
-<span class="sd">		Initial conditions of this edge, converted to a NumPy.ndarray before use. Default is `None`, which assigns an initial value of `0` to the edge.</span>
-<span class="sd">	delay : float, optional</span>
-<span class="sd">		How long information takes to travel from `src` to `dest`. If `directed` is `False`, this is also the time taken for information to travel the opposite direction. Historical state information for `src` and `dest` is stored up to `t - delay`. Default is `0`.</span>
-<span class="sd">	directed : Bool, optional</span>
-<span class="sd">		If True, information only flows from `src` to `dest` (directed edge), and in both directions if `False` (undirected edge). Default is `False`.</span>
-<span class="sd">	dynamics : None or callable, optional</span>
-<span class="sd">		How the state vector of the agent evolves over time, subject to the initial conditions defined by `state`. If provided, must have the signature `dynamics(edge, y, t, *args)`, and return a scalar or iterable with the same shape as `state`. Default is `None`, meaning the state vector does not evolve over time (static edge).</span>
-<span class="sd">	noise : None or callable, optional</span>
-<span class="sd">		Stochastic process driving the state vector of the edge. If provided, must have the signature `noise(edge, y, t, *args)`, and return a scalar or iterable with shape `(len(state), len(channels))` corresponding to the local diffusion matrix. Default is `None`, meaning the state vector evolution is purely deterministic.</span>
-<span class="sd">	channels: None or channel or iterable of channel, optional</span>
-<span class="sd">		Noise channels driving the stochastic process defined by `noise`. If both `channels` and `noise` are `None`, then a new, independent channel assigned only to this edge is created. If provided as an iterable, `None` elements are allowed, where each `None` entry also creates to a new, independent channel assigned to only this edge. Default is `None`.</span>
-<span class="sd">	cb : None or callable, optional</span>
-<span class="sd">		If provided, must have the signature `cb(edge, y, t, *args)`, which is called once after each successful time step during simulation. Note that unlike network callbacks passed to `simulate()`, this callback is NOT called at `t=0`.</span>
-<span class="sd">	atol : float</span>
-<span class="sd">		Absolute tolerance (no. correct decimal places) used during simulation. If `0`, the absolute tolerance passed to the `simulate()` function is used. Default is `0`.</span>
-<span class="sd">	rtol : float</span>
-<span class="sd">		Relative tolerance (no. correct digits) used during simulation. If `0`, the relative tolerance passed to the `simulate()` function is used. Default is `0`.</span>
-<span class="sd">	args : None or scalar or iterable, optional</span>
-<span class="sd">		Extra parameters used by this edge, converted to a tuple before use. Default is `None`.</span>
-<span class="sd">	cplx : Bool, optional</span>
-<span class="sd">		Whether the state vector of this edge is (or ever will be) complex-valued. If `state` contains complex values, this argument is forced to `True`. If `state` does not contain complex values but the dynamics or noise of this edge might result in complex values, set this to `True`. Default is `False`.</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The relative index of the edge to look for.</span>
 
 <span class="sd">	Returns</span>
 <span class="sd">	-------</span>
 <span class="sd">	edge</span>
-<span class="sd">		A new edge if creation thereof is successful, or `None` otherwise.</span>
-
-<span class="sd">	Notes</span>
-<span class="sd">	-----</span>
-<span class="sd">	Edges can also be created directly on the source vertex using `src.create_edge(dest, ...)`.</span>
+<span class="sd">		The edge whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of edges in the network.</span>
 
 <span class="sd">	See Also</span>
 <span class="sd">	--------</span>
-<span class="sd">	[vertex.network][ndxl.vertex.vertex.network] : Get the owning network of a vertex.</span>
-
-<span class="sd">	[vertex.create_edge][ndxl.vertex.vertex.create_edge] : Create an edge from the source vertex.</span>
+<span class="sd">	[`edge_by_index`][ndxl.network.network.edge_by_index] : Get the edge whose index (order of creation) is specified.</span>
+<span class="sd">	[`edge.index`][ndxl.edge.edge.index] : Get the absolute index of a edge.</span>
+<span class="sd">	[`edge.position`][ndxl.edge.edge.position] : Get the relative index of a edge.</span>
 <span class="sd">	"""</span>
-	<span class="kn">from</span><span class="w"> </span><span class="nn">.edge</span><span class="w"> </span><span class="kn">import</span> <span class="n">edge</span><span class="p">,</span> <span class="n">_edyn_bridge</span><span class="p">,</span> <span class="n">_enoise_bridge</span><span class="p">,</span> <span class="n">_ecb_bridge</span><span class="p">,</span> <span class="n">NoneEFn</span><span class="p">,</span> <span class="n">NoneENz</span><span class="p">,</span> <span class="n">NoneECb</span>
-	<span class="n">_state0</span> <span class="o">=</span> <span class="mf">0.</span> <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">state</span>
-	<span class="n">_state</span> <span class="o">=</span> <span class="kc">None</span>
-	<span class="n">_nstate</span> <span class="o">=</span> <span class="mi">1</span>
-	<span class="n">_sstate</span> <span class="o">=</span> <span class="p">()</span>
-	<span class="n">_cplx</span> <span class="o">=</span> <span class="n">cplx</span>
-	<span class="n">_args</span> <span class="o">=</span> <span class="p">()</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">((</span><span class="n">args</span><span class="p">,)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
-	<span class="n">_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_state0</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_state0</span><span class="p">)</span>
-	<span class="n">_sstate</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">shape</span>
-	<span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">_arr</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">complexfloating</span><span class="p">)</span> <span class="ow">or</span> <span class="n">cplx</span><span class="p">:</span>
-		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">complex</span><span class="p">)</span>
-		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
-		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
-		<span class="n">_cplx</span> <span class="o">=</span> <span class="kc">True</span>
-	<span class="k">else</span><span class="p">:</span>
-		<span class="n">_st</span> <span class="o">=</span> <span class="n">_arr</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-		<span class="n">_nstate</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
-		<span class="n">_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ctypeslib</span><span class="o">.</span><span class="n">as_ctypes</span><span class="p">(</span><span class="n">_st</span><span class="p">)</span>
-	<span class="k">if</span> <span class="n">channels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-		<span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span>
-			<span class="n">_cn</span> <span class="o">=</span> <span class="kc">None</span>
-		<span class="k">else</span><span class="p">:</span>
-			<span class="n">_nchannels</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">_state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">_state</span><span class="p">)</span>
-			<span class="n">_carr</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_nchannels</span><span class="p">)]</span>
-			<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
-	<span class="k">else</span><span class="p">:</span>
-		<span class="n">_carr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">channels</span><span class="p">])</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
-		<span class="n">_carr</span> <span class="o">=</span> <span class="p">[(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">_x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_x</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">)</span> <span class="k">for</span> <span class="n">_x</span> <span class="ow">in</span> <span class="n">_carr</span><span class="p">]</span>
-		<span class="n">_nchannels</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_carr</span><span class="p">)</span>
-		<span class="n">_cn</span> <span class="o">=</span> <span class="p">(</span><span class="n">NDXLChannel_p</span> <span class="o">*</span> <span class="n">_nchannels</span><span class="p">)(</span><span class="o">*</span><span class="n">_carr</span><span class="p">)</span>
-	<span class="n">_eparams</span> <span class="o">=</span> <span class="p">[</span><span class="n">dynamics</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">cb</span><span class="p">,</span> <span class="n">_cplx</span><span class="p">,</span> <span class="n">_sstate</span><span class="p">,</span> <span class="n">_args</span><span class="p">]</span>
-	<span class="n">_edge</span> <span class="o">=</span> <span class="n">edge</span><span class="p">(</span><span class="n">ndxlCreateEdge</span><span class="p">(</span><span class="n">src</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">NDXLVertex_p</span><span class="p">)</span> <span class="k">else</span> <span class="n">src</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">,</span> <span class="n">dest</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="n">NDXLVertex_p</span><span class="p">)</span> <span class="k">else</span> <span class="n">dest</span><span class="o">.</span><span class="n">c_ptr</span><span class="p">,</span> <span class="n">_state</span><span class="p">,</span> <span class="n">_nstate</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">directed</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span> <span class="n">NoneEFn</span> <span class="k">if</span> <span class="n">dynamics</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_edyn_bridge</span><span class="p">,</span> <span class="n">NoneENz</span> <span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_enoise_bridge</span><span class="p">,</span> <span class="n">_cn</span><span class="p">,</span> <span class="n">_nchannels</span><span class="p">,</span> <span class="n">NoneECb</span> <span class="k">if</span> <span class="n">cb</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_ecb_bridge</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">rtol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">),</span> <span class="n">_eparams</span><span class="p">)</span>
-	<span class="bp">self</span><span class="o">.</span><span class="n">_elist</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_edge</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">py_object</span><span class="p">(</span><span class="n">_eparams</span><span class="p">)))</span>
-	<span class="k">return</span> <span class="n">_edge</span>
+	<span class="k">if</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_elist</span><span class="p">):</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elist</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.edge_by_index" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">edge_by_index</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the edge in this network with a specific absolute index.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>idx</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The absolute index of the edge to look for.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="edge(idx) (ndxl.network.network.edge)" href="#ndxl.network.network.edge">edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The edge whose absolute index is <code>idx</code>, or <code>None</code> if no such edge exists.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="edge(idx)" href="#ndxl.network.network.edge"><code>edge</code></a> : Get the edge at a specific position in the network's edge array.
+<a class="autorefs autorefs-internal" title="index
+
+  
+      property
+  " href="../edge/#ndxl.edge.edge.index"><code>edge.index</code></a> : Get the absolute index of a edge.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../edge/#ndxl.edge.edge.position"><code>edge.position</code></a> : Get the relative index of a edge.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">920</span>
+<span class="normal">921</span>
+<span class="normal">922</span>
+<span class="normal">923</span>
+<span class="normal">924</span>
+<span class="normal">925</span>
+<span class="normal">926</span>
+<span class="normal">927</span>
+<span class="normal">928</span>
+<span class="normal">929</span>
+<span class="normal">930</span>
+<span class="normal">931</span>
+<span class="normal">932</span>
+<span class="normal">933</span>
+<span class="normal">934</span>
+<span class="normal">935</span>
+<span class="normal">936</span>
+<span class="normal">937</span>
+<span class="normal">938</span>
+<span class="normal">939</span>
+<span class="normal">940</span>
+<span class="normal">941</span>
+<span class="normal">942</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">edge_by_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the edge in this network with a specific absolute index.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The absolute index of the edge to look for.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	edge</span>
+<span class="sd">		The edge whose absolute index is `idx`, or `None` if no such edge exists.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[`edge`][ndxl.network.network.edge] : Get the edge at a specific position in the network's edge array.</span>
+<span class="sd">	[`edge.index`][ndxl.edge.edge.index] : Get the absolute index of a edge.</span>
+<span class="sd">	[`edge.position`][ndxl.edge.edge.position] : Get the relative index of a edge.</span>
+<span class="sd">	"""</span>
+	<span class="k">for</span> <span class="n">_ed</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elist</span><span class="p">:</span>
+		<span class="k">if</span> <span class="n">_ed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="n">idx</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">_ed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.vertex" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">vertex</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the vertex in this network by a specific relative index.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>idx</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The relative index of the vertex to look for.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="vertex(idx) (ndxl.network.network.vertex)" href="#ndxl.network.network.vertex">vertex</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The vertex whose relative index is <code>idx</code>, or <code>None</code> if <code>idx</code> is greater than or equal to the number of vertices in the network.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="vertex_by_index(idx)" href="#ndxl.network.network.vertex_by_index"><code>vertex_by_index</code></a> : Get the vertex whose index (order of creation) is specified.
+<a class="autorefs autorefs-internal" title="index
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.index"><code>vertex.index</code></a> : Get the absolute index of a vertex.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.position"><code>vertex.position</code></a> : Get the relative index of a vertex.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">944</span>
+<span class="normal">945</span>
+<span class="normal">946</span>
+<span class="normal">947</span>
+<span class="normal">948</span>
+<span class="normal">949</span>
+<span class="normal">950</span>
+<span class="normal">951</span>
+<span class="normal">952</span>
+<span class="normal">953</span>
+<span class="normal">954</span>
+<span class="normal">955</span>
+<span class="normal">956</span>
+<span class="normal">957</span>
+<span class="normal">958</span>
+<span class="normal">959</span>
+<span class="normal">960</span>
+<span class="normal">961</span>
+<span class="normal">962</span>
+<span class="normal">963</span>
+<span class="normal">964</span>
+<span class="normal">965</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the vertex in this network by a specific relative index.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The relative index of the vertex to look for.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	vertex</span>
+<span class="sd">		The vertex whose relative index is `idx`, or `None` if `idx` is greater than or equal to the number of vertices in the network.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[`vertex_by_index`][ndxl.network.network.vertex_by_index] : Get the vertex whose index (order of creation) is specified.</span>
+<span class="sd">	[`vertex.index`][ndxl.vertex.vertex.index] : Get the absolute index of a vertex.</span>
+<span class="sd">	[`vertex.position`][ndxl.vertex.vertex.position] : Get the relative index of a vertex.</span>
+<span class="sd">	"""</span>
+	<span class="k">if</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vlist</span><span class="p">):</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vlist</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ndxl.network.network.vertex_by_index" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">vertex_by_index</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gets the vertex in this network with a specific absolute index.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>idx</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <pre><code>The absolute index of the vertex to look for.
+</code></pre>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="vertex(idx) (ndxl.network.network.vertex)" href="#ndxl.network.network.vertex">vertex</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The vertex whose absolute index is <code>idx</code>, or <code>None</code> if no such vertex exists.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="see-also" open>
+  <summary>See Also</summary>
+  <p><a class="autorefs autorefs-internal" title="vertex(idx)" href="#ndxl.network.network.vertex"><code>vertex</code></a> : Get the vertex at a specific position in the network's vertex array.
+<a class="autorefs autorefs-internal" title="index
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.index"><code>vertex.index</code></a> : Get the absolute index of a vertex.
+<a class="autorefs autorefs-internal" title="position
+
+  
+      property
+  " href="../vertex/#ndxl.vertex.vertex.position"><code>vertex.position</code></a> : Get the relative index of a vertex.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ndxl/network.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">967</span>
+<span class="normal">968</span>
+<span class="normal">969</span>
+<span class="normal">970</span>
+<span class="normal">971</span>
+<span class="normal">972</span>
+<span class="normal">973</span>
+<span class="normal">974</span>
+<span class="normal">975</span>
+<span class="normal">976</span>
+<span class="normal">977</span>
+<span class="normal">978</span>
+<span class="normal">979</span>
+<span class="normal">980</span>
+<span class="normal">981</span>
+<span class="normal">982</span>
+<span class="normal">983</span>
+<span class="normal">984</span>
+<span class="normal">985</span>
+<span class="normal">986</span>
+<span class="normal">987</span>
+<span class="normal">988</span>
+<span class="normal">989</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">vertex_by_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Gets the vertex in this network with a specific absolute index.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	idx : int</span>
+<span class="sd">		The absolute index of the vertex to look for.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	vertex</span>
+<span class="sd">		The vertex whose absolute index is `idx`, or `None` if no such vertex exists.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	[`vertex`][ndxl.network.network.vertex] : Get the vertex at a specific position in the network's vertex array.</span>
+<span class="sd">	[`vertex.index`][ndxl.vertex.vertex.index] : Get the absolute index of a vertex.</span>
+<span class="sd">	[`vertex.position`][ndxl.vertex.vertex.position] : Get the relative index of a vertex.</span>
+<span class="sd">	"""</span>
+	<span class="k">for</span> <span class="n">_vert</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vlist</span><span class="p">:</span>
+		<span class="k">if</span> <span class="n">_vert</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="n">idx</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">_vert</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+	<span class="k">return</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4082,22 +5060,22 @@ If the goal is to release the handle on the memory rather than outright destroy 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>ndxl/network.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">924</span>
-<span class="normal">925</span>
-<span class="normal">926</span>
-<span class="normal">927</span>
-<span class="normal">928</span>
-<span class="normal">929</span>
-<span class="normal">930</span>
-<span class="normal">931</span>
-<span class="normal">932</span>
-<span class="normal">933</span>
-<span class="normal">934</span>
-<span class="normal">935</span>
-<span class="normal">936</span>
-<span class="normal">937</span>
-<span class="normal">938</span>
-<span class="normal">939</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_network</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 991</span>
+<span class="normal"> 992</span>
+<span class="normal"> 993</span>
+<span class="normal"> 994</span>
+<span class="normal"> 995</span>
+<span class="normal"> 996</span>
+<span class="normal"> 997</span>
+<span class="normal"> 998</span>
+<span class="normal"> 999</span>
+<span class="normal">1000</span>
+<span class="normal">1001</span>
+<span class="normal">1002</span>
+<span class="normal">1003</span>
+<span class="normal">1004</span>
+<span class="normal">1005</span>
+<span class="normal">1006</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_network</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Creates an empty network (no vertices, edges, or noise channels).</span>
 
 <span class="sd">	Parameters</span>

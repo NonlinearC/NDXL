@@ -27,15 +27,15 @@ var NAVTREE =
   [ "NDXL", "index.html", [
     [ "Introduction", "index.html", "index" ],
     [ "Acquiring", "installation.html", [
-      [ "Compiling with MSVC", "installation.html#autotoc_md8", [
-        [ "Linking against the static version (.lib)", "installation.html#autotoc_md9", null ],
-        [ "Linking against the dynamic version (.dll)", "installation.html#autotoc_md10", null ]
+      [ "Compiling with MSVC", "installation.html#autotoc_md9", [
+        [ "Linking against the static version (.lib)", "installation.html#autotoc_md10", null ],
+        [ "Linking against the dynamic version (.dll)", "installation.html#autotoc_md11", null ]
       ] ],
-      [ "Compiling with gcc", "installation.html#autotoc_md11", [
-        [ "Linking against the static version (.a)", "installation.html#autotoc_md12", null ],
-        [ "Linking against the dynamic version (.so/.dylib)", "installation.html#autotoc_md13", null ]
+      [ "Compiling with gcc", "installation.html#autotoc_md12", [
+        [ "Linking against the static version (.a)", "installation.html#autotoc_md13", null ],
+        [ "Linking against the dynamic version (.so/.dylib)", "installation.html#autotoc_md14", null ]
       ] ],
-      [ "References", "installation.html#autotoc_md14", null ]
+      [ "References", "installation.html#autotoc_md15", null ]
     ] ],
     [ "Concepts", "concepts.html", "concepts" ],
     [ "Examples", "examples.html", "examples" ],
